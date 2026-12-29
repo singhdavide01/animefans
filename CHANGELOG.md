@@ -1,0 +1,12 @@
+# Changelog
+
+## 2026-12-29
+
+- **Research:** deep research on anime/manga community and online purchasing — market, buyer segments, platforms, discovery, trust/counterfeits, Italy/EU opportunity, community-first plan. See `research/report.md`.
+- **Graphical comparison:** animefans.it vs GitHub Pages version — .it wins attention/trust, GitHub wins cyan identity/cosplay photos.
+- **Combined site:** new improved site merging both sources — Italian copy, hero CTAs "Scopri i manga" / "Figurine e toys" (buy + join on site, no Discord/TikTok/newsletter), sticky header, search/cart, compact cards, trust bar, Brescia shops, clean AnimeFans footer (no placeholders, no dollar prices).
+- **Square AF logo:** AF mark made a true square, 44x44, sharp corners.
+- **100 manga:** every manga from both catalogues — 85 from animefans.it at EUR 10 catalogue price + 15 GitHub-only as "Prezzo su richiesta"; "Mostra altri manga" pagination.
+- **Brescia shop photos:** photos for all 8 listed shops (4 verified real, 4 generic honestly labelled); flagged GB Emporium / Fumetteria In Corso possible closures to confirm.
+- **30 figurines / 16 cosplay:** expanded from 8/4, series filter chips, hover zoom, click lightbox, pagination, lazy loading.
+- **Community poll integrated:** accounts (local on device until backend), visible member wall, anonymous weekly vote (Mon-Sun) for best manga from the 100-title catalogue, public ranking with counts/percentages and Manga of the Week winner highlighted, countdown to Sunday. GitHub connected: anonymous votes can be published as prefilled issues on github.com/singhdavide01/animefans (manga + week only, no username) and all votes/results are viewable there; footer links the repo.

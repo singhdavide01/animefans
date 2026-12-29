@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AnimeFans — Manga, figurine, toys e cosplay</title>
+<meta name="description" content="AnimeFans: manga a €10,00, figurine, toys e cosplay. Scopri il catalogo e i negozi manga di Brescia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cyan:#00a8cc; --cyan-strong:#0077b6; --cyan-soft:#e0f6fc;
+  --ink:#0b2530; --muted:#4c6470; --bg:#f4fbfd; --card:#ffffff;
+  --line:#d7edf4; --accent:#ff7a1a; --radius:16px;
+  --shadow:0 10px 30px rgba(0,119,182,.12);
+}
+@media (prefers-color-scheme:dark){
+  :root{--cyan:#22c3e6;--cyan-strong:#38bdf8;--cyan-soft:#0b2e3d;--ink:#eaf7fb;--muted:#a8c6d2;--bg:#06202c;--card:#0a2f3f;--line:#14465a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input{font:inherit}
+button{min-height:40px;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+/* Header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
+[hidden]{display:none!important}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:1.25rem;letter-spacing:-.02em;white-space:nowrap}
+.logo-mark{background:linear-gradient(135deg,var(--cyan),var(--cyan-strong));color:#fff;border-radius:0;width:44px;min-width:44px;height:44px;min-height:44px;aspect-ratio:1/1;display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0;font-size:1.05rem;font-weight:800;line-height:1;flex:0 0 44px;box-sizing:border-box}
+.logo .fans{color:var(--cyan-strong)}
+nav.main{display:none;gap:4px;margin-left:8px}
+nav.main a{text-decoration:none;font-weight:600;font-size:.92rem;padding:9px 11px;border-radius:999px}
+nav.main a:hover{background:var(--cyan-soft);color:var(--cyan-strong)}
+.search{order:5;flex:1 1 100%;display:flex;align-items:center;gap:6px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:0 6px 0 14px;min-width:0}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);height:40px;outline:none;font-size:.95rem}
+.search button{border:0;background:var(--cyan);color:#fff;border-radius:999px;padding:0 14px;font-weight:600;font-size:.88rem}
+.icon-btn{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--cyan);color:var(--cyan-strong)}
+.cart-count{position:absolute;top:-4px;right:-4px;background:var(--accent);color:#fff;font-size:.7rem;font-weight:700;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.mobile-menu{display:none;border-top:1px solid var(--line);padding:8px 0 14px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;text-decoration:none;font-weight:600;padding:12px 6px;border-bottom:1px solid var(--line)}
+@media(min-width:900px){nav.main{display:flex}#menuBtn{display:none}.search{order:0;flex:1;max-width:340px;margin-left:auto}}
+/* Hero */
+.hero{overflow:hidden;background:radial-gradient(700px 380px at 85% -10%,var(--cyan-soft),transparent 65%)}
+.hero-in{display:grid;gap:28px;padding:38px 0 34px;align-items:center}
+.eyebrow{display:inline-block;background:var(--cyan-soft);color:var(--cyan-strong);font-weight:700;font-size:.8rem;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--cyan-strong)}
+.hero p.lead{color:var(--muted);font-size:1.05rem;line-height:1.6;margin:0 0 22px;max-width:34rem}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 24px;border:2px solid var(--cyan);min-height:48px}
+.btn-primary{background:var(--cyan);color:#fff}
+.btn-primary:hover{background:var(--cyan-strong);border-color:var(--cyan-strong)}
+.btn-ghost{color:var(--cyan-strong);background:transparent}
+.btn-ghost:hover{background:var(--cyan-soft)}
+.hero-art{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end}
+.hero-art img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;box-shadow:var(--shadow)}
+.hero-art img:nth-child(1){transform:rotate(-4deg) translateY(10px)}
+.hero-art img:nth-child(2){transform:rotate(2deg)}
+.hero-art img:nth-child(3){transform:rotate(-2deg) translateY(14px)}
+.hero-art img:nth-child(4){transform:rotate(4deg) translateY(4px)}
+.hero-badge{grid-column:1/-1;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow)}
+.hero-badge img{width:64px;height:48px;aspect-ratio:auto;border-radius:8px;transform:none!important}
+.hero-badge b{display:block;font-size:.95rem}
+.hero-badge small{color:var(--muted)}
+@media(min-width:900px){.hero-in{grid-template-columns:1.05fr .95fr;padding:56px 0 48px}}
+/* Trust bar */
+.trust{background:var(--ink);color:#eaf7fb}
+@media(prefers-color-scheme:dark){.trust{background:#04161f}}
+.trust-in{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;padding:16px 0}
+.trust div{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.trust svg{flex:none;color:#37d0f2;margin-top:2px}
+.trust b{display:block;font-size:.9rem}
+.trust small{color:#b9d6e0;font-size:.8rem;line-height:1.35;display:block}
+@media(min-width:900px){.trust-in{grid-template-columns:repeat(4,1fr)}}
+/* Sections */
+section.block{padding:44px 0 8px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;margin-bottom:18px}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0;letter-spacing:-.02em}
+.sec-head p{color:var(--muted);margin:6px 0 0;max-width:36rem;line-height:1.55}
+.count{font-weight:700;color:var(--cyan-strong);background:var(--cyan-soft);padding:6px 12px;border-radius:999px;font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:18px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .ph{aspect-ratio:2/3;background:var(--cyan-soft)}
+.card .ph.square{aspect-ratio:1/1}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card-body{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.tag{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan-strong)}
+.card h3{margin:0;font-size:.98rem;line-height:1.3}
+.card .desc{color:var(--muted);font-size:.82rem;line-height:1.45;margin:0}
+.price-row{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.price{font-weight:800;font-size:1.05rem}
+.price.ask{font-size:.85rem;color:var(--cyan-strong)}
+.add{border:0;background:var(--cyan);color:#fff;font-weight:700;border-radius:999px;padding:9px 16px;font-size:.88rem}
+.add:hover{background:var(--cyan-strong)}
+.add.ask{background:transparent;border:2px solid var(--cyan);color:var(--cyan-strong);text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+.more-row{text-align:center;padding:22px 0 6px}
+.no-results{display:none;text-align:center;color:var(--muted);padding:28px 0}
+.no-results.show{display:block}
+/* Cosplay lifestyle */
+.life{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.life figure{margin:0;border-radius:14px;overflow:hidden;position:relative}
+.life img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.life figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;color:#fff;font-weight:600;font-size:.85rem;background:linear-gradient(transparent,rgba(4,32,44,.78))}
+@media(min-width:760px){.life{grid-template-columns:repeat(4,1fr)}}
+/* Community / Poll */
+.community{background:linear-gradient(135deg,var(--cyan-soft),var(--card));border:1px solid var(--line);border-radius:22px;padding:26px 20px;margin-top:44px}
+.community h2{margin-bottom:8px}
+.community .lead2{color:var(--muted);line-height:1.6;margin:0 0 18px;max-width:44rem}
+.comm-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.comm-meta span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.85rem;font-weight:700}
+.comm-meta span b{color:var(--cyan-strong)}
+.winner{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--cyan);border-radius:16px;padding:14px 16px;margin-bottom:18px}
+.winner .trophy{font-size:1.8rem;line-height:1}
+.winner b{display:block;font-size:1.05rem}
+.winner small{color:var(--muted);line-height:1.45;display:block}
+.comm-grid{display:grid;gap:16px}
+@media(min-width:900px){.comm-grid{grid-template-columns:1fr 1fr}}
+.comm-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.comm-card h3{margin:0 0 6px;font-size:1.05rem}
+.comm-card p{color:var(--muted);font-size:.88rem;line-height:1.55;margin:0 0 14px}
+.field{margin-bottom:12px}
+.field label{display:block;font-weight:700;font-size:.85rem;margin-bottom:5px}
+.field input,.field select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:9px 12px;font:inherit}
+.field input[type=color]{padding:4px;height:44px;cursor:pointer}
+.field-row{display:grid;grid-template-columns:1fr 92px;gap:10px}
+.comm-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.comm-actions .btn{padding:11px 18px}
+.session{display:none;align-items:center;gap:10px;background:var(--cyan-soft);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-weight:700;font-size:.9rem}
+.session.show{display:flex}
+.session button{margin-left:auto;border:0;background:transparent;color:var(--cyan-strong);font-weight:800;min-height:36px}
+.avatar{flex:none;width:44px;height:44px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.05rem;border-radius:0}
+.member-wall{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+@media(min-width:760px){.member-wall{grid-template-columns:repeat(4,1fr)}}
+.member{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.member .avatar{margin-bottom:9px}
+.member b{display:block;line-height:1.3;word-break:break-word}
+.member small{color:var(--muted);line-height:1.45;display:block}
+.member .pick{margin-top:8px;font-size:.82rem;font-weight:700;color:var(--cyan-strong);line-height:1.4}
+.empty-note{color:var(--muted);line-height:1.6;margin:10px 0 0}
+.rank{display:grid;gap:12px;margin-top:14px}
+.rank-row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rank-row.winner-row{border:2px solid var(--cyan);background:var(--cyan-soft)}
+.rank-top{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.rank-top span:last-child{color:var(--cyan-strong);white-space:nowrap}
+.bar{height:10px;background:var(--cyan-soft);border-radius:999px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--cyan-strong));border-radius:999px;transition:width .5s ease}
+.rank-row small{color:var(--muted);line-height:1.45;display:block}
+.github-box{margin-top:18px;background:var(--ink);color:#eaf7fb;border-radius:16px;padding:18px}
+@media(prefers-color-scheme:dark){.github-box{background:#04161f}}
+.github-box h3{margin:0 0 6px;color:#fff}
+.github-box p{color:#b9d6e0;line-height:1.6;margin:0 0 14px;font-size:.92rem}
+.github-box .btn-ghost{color:#7fe3f7;border-color:#37d0f2}
+.github-box .btn-ghost:hover{background:rgba(55,208,242,.14)}
+/* Shops */
+.shops{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.shops{grid-template-columns:repeat(4,1fr)}}
+.shop{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.shop img{width:100%;height:110px;object-fit:cover;display:block}.shop-body{padding:12px 14px 14px}
+.shop svg{color:var(--cyan-strong)}
+.shop h3{margin:8px 0 3px;font-size:.97rem;line-height:1.3}
+.shop p{margin:0;color:var(--muted);font-size:.83rem}
+/* Footer */
+footer{margin-top:56px;background:var(--ink);color:#dceef4}
+@media(prefers-color-scheme:dark){footer{background:#04161f}}
+.foot-in{display:grid;gap:28px;padding:40px 0 26px}
+@media(min-width:760px){.foot-in{grid-template-columns:1.4fr 1fr 1fr}}
+footer .logo{color:#fff}
+footer p{color:#b9d6e0;line-height:1.6;font-size:.92rem}
+footer h3{color:#fff;margin:0 0 12px;font-size:1rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer ul a{text-decoration:none;color:#dceef4;display:inline-block;padding:6px 0}
+footer ul a:hover{color:#37d0f2}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.16);padding:16px 0 22px;font-size:.85rem;color:#9fc3d1;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+/* Cart drawer */
+.overlay{position:fixed;inset:0;background:rgba(4,32,44,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(400px,92vw);background:var(--card);z-index:61;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.2)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px;border-bottom:1px solid var(--line)}
+.drawer-head h2{font-size:1.25rem}
+.drawer-items{flex:1;overflow:auto;padding:14px 18px;display:grid;gap:14px;align-content:start}
+.cart-item{display:flex;gap:12px;align-items:center}
+.cart-item img{width:48px;height:64px;object-fit:cover;border-radius:8px}
+.cart-item .info{flex:1;min-width:0}
+.cart-item b{display:block;font-size:.92rem;line-height:1.3}
+.cart-item small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:36px;height:36px;min-height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.empty{color:var(--muted);text-align:center;padding:36px 10px;line-height:1.6}
+.drawer-foot{border-top:1px solid var(--line);padding:18px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin-bottom:6px}
+.drawer-foot p{color:var(--muted);font-size:.83rem;line-height:1.5;margin:0 0 14px}
+.drawer-foot .btn{width:100%;justify-content:center}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:999px;font-weight:600;font-size:.92rem;z-index:70;transition:transform .25s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+/* Figurine/cosplay interactivity */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;border-radius:999px;padding:8px 14px;font-size:.85rem;min-height:40px}
+.chip:hover{border-color:var(--cyan)}
+.chip.active{background:var(--cyan);border-color:var(--cyan);color:#fff}
+.card .ph{overflow:hidden;cursor:zoom-in}
+.card .ph img{transition:transform .35s ease}
+.card:hover .ph img{transform:scale(1.08)}
+.lightbox{position:fixed;inset:0;z-index:80;background:rgba(4,32,44,.82);display:none;align-items:center;justify-content:center;padding:18px}
+.lightbox.open{display:flex}
+.lightbox-box{background:var(--card);color:var(--ink);border-radius:18px;max-width:min(560px,94vw);max-height:92dvh;overflow:auto;padding:16px;text-align:center;box-shadow:var(--shadow)}
+.lightbox-box img{width:100%;max-height:62dvh;object-fit:contain;border-radius:12px;background:var(--cyan-soft)}
+.lightbox-box h3{margin:14px 0 4px}
+.lightbox-box p{color:var(--muted);margin:0 0 14px}
+.lightbox-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.hero-art img{transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="header-in">
+      <a class="logo" href="#top" aria-label="AnimeFans — home"><span class="logo-mark">AF</span><span>Anime<span class="fans">Fans</span></span></a>
+      <nav class="main" aria-label="Navigazione principale">
+        <a href="#manga">Manga</a><a href="#figurine">Figurine e toys</a><a href="#cosplay">Cosplay</a><a href="#community">Community</a><a href="#brescia">Brescia</a><a href="#contatti">Contatti</a>
+      </nav>
+      <form class="search" id="searchForm" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Cerca un manga…" aria-label="Cerca un manga">
+        <button type="submit">Cerca</button>
+      </form>
+      <button class="icon-btn" id="cartBtn" aria-label="Apri il carrello">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+      </button>
+      <button class="icon-btn" id="menuBtn" aria-label="Apri il menu" aria-expanded="false">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
+      <a href="#manga">Manga</a><a href="#figurine">Figurine e toys</a><a href="#cosplay">Cosplay</a><a href="#community">Community</a><a href="#brescia">Negozi a Brescia</a><a href="#contatti">Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="eyebrow">Da fan, per i fan — Brescia</span>
+        <h1>Manga, figurine e cosplay: <em>tutto in un unico posto.</em></h1>
+        <p class="lead">AnimeFans nasce da chi ama davvero anime e manga. Sfoglia il catalogo, scopri le figurine e i toys, guarda i cosplay e trova i negozi manga di Brescia — senza uscire da qui.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#manga">Scopri i manga</a>
+          <a class="btn btn-ghost" href="#figurine">Figurine e toys</a>
+          <a class="btn btn-ghost" href="#community">Vota il Manga della Settimana</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="https://www.animefans.it/chainsaw%20man.jpg" alt="">
+        <img src="https://www.animefans.it/one-piece-vol-1.jpg" alt="">
+        <img src="https://www.animefans.it/jujutsu-kaisen-vol-1.jpg" alt="">
+        <img src="https://www.animefans.it/frieren.jpg" alt="">
+        <div class="hero-badge">
+          <img src="https://singhdavide01.github.io/animefans/nur-taufik-zamari-aglMx3nPalw-unsplash.jpg" alt="">
+          <div><b>Non solo shop: una community</b><small>Cosplay, sondaggi e negozi di Brescia, tutto su AnimeFans.</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST BAR -->
+  <div class="trust">
+    <div class="wrap trust-in">
+      <div><span aria-hidden="true" style="color:#37d0f2;font-weight:800;font-size:1.15rem;line-height:1.2">€</span><span><b>Prezzi in euro, chiari</b><small>Manga a €10,00, cosplay da €20,00</small></span></div>
+      <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><span><b>Contatti veri</b><small>Scrivici o chiamaci: rispondiamo noi</small></span></div>
+      <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span><b>Radici a Brescia</b><small>I negozi manga della città, in una lista</small></span></div>
+      <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21C7 16.5 3 13.3 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3c0 4-4 7.2-9 11.7z"/></svg><span><b>Fatto da fan</b><small>Autentico, senza fuffa: solo ciò che amiamo</small></span></div>
+    </div>
+  </div>
+
+  <!-- MANGA -->
+  <section class="block wrap" id="manga">
+    <div class="sec-head">
+      <div><h2>Manga</h2><p>Il catalogo AnimeFans: tutti i titoli del catalogo, la maggior parte a <strong>€10,00</strong>. Aggiungi al carrello e ordina via email o telefono.</p></div>
+      <span class="count" id="mangaCount"></span>
+    </div>
+    <div class="grid" id="mangaGrid"></div>
+    <p class="no-results" id="noResults">Nessun manga trovato con questo nome. Prova con un altro titolo.</p>
+    <div class="more-row"><button class="btn btn-ghost" id="moreBtn" type="button">Mostra altri manga</button></div>
+  </section>
+
+  <!-- FIGURINE -->
+  <section class="block wrap" id="figurine">
+    <div class="sec-head">
+      <div><h2>Figurine e toys</h2><p>Le figurine dei tuoi personaggi preferiti. Il prezzo dipende dal pezzo: chiedicelo e ti rispondiamo subito.</p></div>
+      <span class="count" id="figCount"></span>
+    </div>
+    <div class="chips" id="figChips" role="group" aria-label="Filtra figurine per serie"></div>
+    <div class="grid" id="figGrid"></div>
+    <div class="more-row"><button class="btn btn-ghost" id="moreFigBtn" type="button">Mostra altre figurine</button></div>
+  </section>
+
+  <!-- COSPLAY -->
+  <section class="block wrap" id="cosplay">
+    <div class="sec-head">
+      <div><h2>Cosplay</h2><p>Costumi di qualità, tessuto traspirante. E sotto, il cosplay dal vivo della community.</p></div>
+      <span class="count" id="cosCount"></span>
+    </div>
+    <div class="chips" id="cosChips" role="group" aria-label="Filtra cosplay per serie"></div>
+    <div class="grid" id="cosGrid"></div>
+    <div class="more-row"><button class="btn btn-ghost" id="moreCosBtn" type="button">Mostra altri cosplay</button></div>
+    <div class="life">
+      <figure><img src="https://singhdavide01.github.io/animefans/nur-taufik-zamari-aglMx3nPalw-unsplash.jpg" alt="Cosplayer con parrucca azzurra e basco arancione a un evento" loading="lazy"><figcaption>Cosplay dal vivo</figcaption></figure>
+      <figure><img src="https://singhdavide01.github.io/animefans/qu-nh-le-m-nh-yKPohg3jTJM-unsplash.jpg" alt="Cosplayer a un evento anime" loading="lazy"><figcaption>Eventi e fiere</figcaption></figure>
+      <figure><img src="https://singhdavide01.github.io/animefans/le-anh-_LcwBLXhe60-unsplash.jpg" alt="Cosplayer in costume a un evento" loading="lazy"><figcaption>La community</figcaption></figure>
+      <figure><img src="https://singhdavide01.github.io/animefans/dominic-kurniawan-suryaputra-cC_mwVrPTo0-unsplash.jpg" alt="Cosplayer fotografata durante una convention" loading="lazy"><figcaption>Convention</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- COMMUNITY / POLL -->
+  <section class="wrap" id="community">
+    <div class="community">
+      <h2>Community AnimeFans: Manga della Settimana</h2>
+      <p class="lead2">Crea il tuo account, fatti vedere nel muro dei membri e vota il tuo manga preferito tra i 100 del catalogo: <strong>voto anonimo, risultati pubblici</strong>. Nessuno vede chi ha votato cosa, ma tutti vedono la classifica completa, chi vince e chi perde. Ogni settimana, da lunedì a domenica, il manga più votato diventa il <strong>Manga della Settimana</strong>. Puoi cambiare voto fino a domenica sera.</p>
+      <div class="comm-meta">
+        <span>Settimana: <b id="weekLabel">—</b></span>
+        <span>Chiude tra: <b id="countdown">—</b></span>
+        <span>Membri: <b id="memberCount">0</b></span>
+        <span>Voti questa settimana: <b id="voteCount">0</b></span>
+      </div>
+      <div class="winner" aria-live="polite">
+        <span class="trophy" aria-hidden="true">🏆</span>
+        <div><b id="winnerTitle">Manga della Settimana: in attesa dei primi voti</b>
+        <small id="winnerSub">Sii il primo membro a votare e a decidere il vincitore.</small></div>
+      </div>
+      <div class="comm-grid">
+        <div class="comm-card">
+          <h3>Il tuo account</h3>
+          <p>Account locale su questo dispositivo finché non colleghiamo il backend: i tuoi dati restano in questo browser. Il voto è anonimo: nel muro dei membri si vedono gli account, mai le loro scelte. Per un voto pubblico e contabile da tutti (sempre anonimo), usa anche il voto su GitHub qui sotto.</p>
+          <div class="session" id="sessionBox"><span class="avatar" id="sessionAvatar">?</span><span id="sessionText"></span><button type="button" id="logoutBtn">Esci</button></div>
+          <form id="accountForm">
+            <div class="field"><label for="username">Username</label><input id="username" name="username" autocomplete="username" maxlength="20" placeholder="Es. davinder_bs" required></div>
+            <div class="field-row">
+              <div class="field"><label for="city">Città</label><input id="city" name="city" autocomplete="address-level2" maxlength="40" placeholder="Brescia"></div>
+              <div class="field"><label for="colour">Colore</label><input id="colour" name="colour" type="color" value="#00a8cc"></div>
+            </div>
+            <div class="field"><label for="favManga">Il tuo manga preferito</label><select id="favManga" name="favManga"></select></div>
+            <div class="comm-actions"><button class="btn btn-primary" type="submit">Crea account / Accedi</button></div>
+          </form>
+        </div>
+        <div class="comm-card">
+          <h3>Vota il miglior manga</h3>
+          <p>Un voto per membro a settimana, modificabile. Cerca tra i 100 titoli del catalogo e conferma: la classifica qui sotto si aggiorna subito.</p>
+          <div class="field"><label for="voteSearch">Cerca un manga</label><input id="voteSearch" type="search" placeholder="Es. Berserk, One Piece, Frieren…"></div>
+          <div class="field"><label for="voteSelect">Scegli il manga</label><select id="voteSelect" size="6" aria-label="Scegli il manga da votare"></select></div>
+          <div class="comm-actions">
+            <button class="btn btn-primary" type="button" id="voteBtn">Vota questo manga</button>
+          </div>
+          <p id="myVote" style="margin-top:12px;font-weight:700;color:var(--cyan-strong)"></p>
+        </div>
+      </div>
+
+      <h3 style="margin:24px 0 4px;font-size:1.1rem">Muro dei membri</h3>
+      <p class="lead2" style="margin-bottom:6px">Chi fa parte della community. Le scelte di voto restano anonime.</p>
+      <div class="member-wall" id="memberWall"></div>
+      <p class="empty-note" id="memberEmpty">Ancora nessun membro su questo dispositivo. Crea il primo account qui sopra.</p>
+
+      <h3 style="margin:24px 0 4px;font-size:1.1rem">Classifica in diretta</h3>
+      <p class="lead2" style="margin-bottom:6px">Risultati pubblici di questa settimana: voti, percentuali, vincitore in evidenza e tutti gli altri in classifica. Chi ha votato cosa resta anonimo.</p>
+      <div class="rank" id="ranking"></div>
+      <p class="empty-note" id="rankEmpty">Nessun voto ancora: la classifica apparirà qui.</p>
+
+      <div class="github-box">
+        <h3>Voti pubblici su GitHub</h3>
+        <p>Vuoi che il tuo voto sia pubblico e contabile da tutti, anche da altri dispositivi? Pubblicalo come issue su GitHub: titolo e testo sono già compilati solo con manga e settimana, senza username — voto anonimo, risultati pubblici. Chiunque può vedere e contare i voti nella lista delle issue. Serve un account GitHub gratuito per confermare l'issue.</p>
+        <div class="comm-actions">
+          <a class="btn btn-primary" id="githubVoteBtn" href="https://github.com/singhdavide01/animefans/issues/new" target="_blank" rel="noopener">Vota / vedi i voti su GitHub</a>
+          <a class="btn btn-ghost" href="https://github.com/singhdavide01/animefans/issues?q=is%3Aissue+%22Voto+Manga+della+Settimana%22" target="_blank" rel="noopener">Vedi tutti i voti su GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRESCIA -->
+  <section class="block wrap" id="brescia">
+    <div class="sec-head">
+      <div><h2>Negozi manga a Brescia</h2><p>Le fumetterie e gli store da conoscere in città e dintorni, selezionati da AnimeFans.</p></div>
+      <span class="count">8 negozi</span>
+    </div>
+    <div class="shops" id="shopGrid"></div>
+  </section>
+</main>
+
+<footer id="contatti">
+  <div class="wrap foot-in">
+    <div>
+      <a class="logo" href="#top"><span class="logo-mark">AF</span><span>Anime<span style="color:#37d0f2">Fans</span></span></a>
+      <p>Il tuo punto di riferimento per manga, anime e collezionabili. Fatto da fan, per i fan — a Brescia e ovunque tu sia.</p>
+    </div>
+    <div>
+      <h3>Esplora</h3>
+      <ul>
+        <li><a href="#manga">Manga</a></li>
+        <li><a href="#figurine">Figurine e toys</a></li>
+        <li><a href="#cosplay">Cosplay</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#brescia">Negozi a Brescia</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contatti</h3>
+      <ul>
+        <li><a href="mailto:anifansfeedback@gmail.com">anifansfeedback@gmail.com</a></li>
+        <li><a href="tel:+393516641545">+39 351 664 1545</a></li>
+        <li><a href="#manga">Ordina dal catalogo</a></li>
+        <li><a href="https://github.com/singhdavide01/animefans" target="_blank" rel="noopener">AnimeFans su GitHub — voti e risultati</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom"><span>© 2026 AnimeFans. Tutti i diritti riservati.</span><span>Manga · Figurine · Toys · Cosplay</span></div>
+</footer>
+
+<!-- CART -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Carrello" aria-hidden="true">
+  <div class="drawer-head"><h2>Il tuo carrello</h2>
+    <button class="icon-btn" id="closeCart" aria-label="Chiudi il carrello"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <div class="drawer-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="total"><span>Totale</span><span id="cartTotal">€0,00</span></div>
+    <p>Invia l'ordine via email: ti ricontattiamo per conferma, disponibilità e consegna. Oppure chiamaci al <a href="tel:+393516641545">+39 351 664 1545</a>.</p>
+    <a class="btn btn-primary" id="orderBtn" href="mailto:anifansfeedback@gmail.com">Ordina via email</a>
+  </div>
+</aside>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Dettaglio prodotto">
+  <div class="lightbox-box">
+    <img id="lbImg" src="" alt="">
+    <h3 id="lbName"></h3><p id="lbDesc"></p>
+    <div class="lightbox-actions">
+      <a class="btn btn-primary" id="lbMail" href="mailto:anifansfeedback@gmail.com">Chiedi il prezzo</a>
+      <button class="btn btn-ghost" id="lbClose" type="button">Chiudi</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var MANGA=[["Chainsaw Man", "https://www.animefans.it/chainsaw%20man.jpg", 10], ["Jujutsu Kaisen", "https://www.animefans.it/jujutsu-kaisen-vol-1.jpg", 10], ["One Piece", "https://www.animefans.it/one-piece-vol-1.jpg", 10], ["Berserk", "https://www.animefans.it/berserk.jpg", 10], ["Monthly Girls Nozaki-kun", "https://www.animefans.it/Monthly-Girls-Nozaki-kun-vol-1.jpg", 10], ["Tokyo Revengers", "https://www.animefans.it/Tokyo-revengers-vol-1.jpg", 10], ["Spy x Family", "https://www.animefans.it/spy-family-vol-1.jpg", 10], ["The Promised Neverland", "https://www.animefans.it/the-promised-neverland-667x1000.jpg", 10], ["Hell's Paradise", "https://www.animefans.it/hells-paradise-697x1000.jpg", 10], ["Naruto", "https://www.animefans.it/narutoVol1.jpg", 10], ["My Dress-Up Darling", "https://www.animefans.it/myDressUpDarlingVol1.jpg", 10], ["The Eminence in Shadow", "https://www.animefans.it/theEminenceInShadow.jpg", 10], ["Dragon Ball Super", "https://www.animefans.it/dragonBallSuper.jpg", 10], ["Sakamoto Days", "https://www.animefans.it/sakamotoDays.jpg", 10], ["Solo Leveling", "https://www.animefans.it/soloLeveling.jpg", 10], ["Gachiakuta", "https://www.animefans.it/gachiakuta.jpg", 10], ["Frieren", "https://www.animefans.it/frieren.jpg", 10], ["Kagurabachi", "https://www.animefans.it/Kagurabachi.jpg", 10], ["Clevatess", "https://www.animefans.it/clevatess.jpg", 10], ["Versus", "https://www.animefans.it/versus.jpg", 10], ["Mob Psycho 100", "https://www.animefans.it/mobPsycho100.jpg", 10], ["Steins;Gate", "https://www.animefans.it/Steins;Gate.jpg", 10], ["Blue Lock", "https://www.animefans.it/blueLock.jpg", 10], ["Dandadan", "https://www.animefans.it/dandadan.jpg", 10], ["Fire Force", "https://www.animefans.it/fireForce.jpg", 10], ["Silence", "https://www.animefans.it/silence.jpg", 10], ["Blame!", "https://www.animefans.it/blame.jpg", 10], ["Bleach", "https://www.animefans.it/bleach.jpg", 10], ["7th Time Loop", "https://www.animefans.it/7thTimeLoop.jpg", 10], ["Bungo Stray Dogs", "https://www.animefans.it/bungoStrayDogs.jpg", 10], ["Hunter x Hunter", "https://www.animefans.it/hunterxHunter.jpg", 10], ["Pluto", "https://www.animefans.it/pluto.jpg", 10], ["Blue Period", "https://www.animefans.it/bluePeriod.jpg", 10], ["Made in Abyss", "https://www.animefans.it/madeInAbyss.jpg", 10], ["Black Clover", "https://www.animefans.it/blackClover.jpg", 10], ["Dead Account", "https://www.animefans.it/deadAccount.jpg", 10], ["The Apothecary Diaries", "https://www.animefans.it/theApothecaryDiaries.jpg", 10], ["Blade & Bastard", "https://www.animefans.it/blade&bastard.jpg", 10], ["Last Game", "https://www.animefans.it/lastGame.jpg", 10], ["Black Summoner", "https://www.animefans.it/blackSummoner.jpg", 10], ["Reincarnated as a Sword", "https://www.animefans.it/reincarnatedAsASword.jpg", 10], ["Vinland Saga", "https://www.animefans.it/vinlandSaga.jpg", 10], ["Fairy Tail", "https://www.animefans.it/fairyTail.jpg", 10], ["Boruto", "https://www.animefans.it/boruto.jpg", 10], ["Death Note", "https://www.animefans.it/deathNote.jpg", 10], ["Fullmetal Alchemist", "https://www.animefans.it/fullmetalAlchemist.jpg", 10], ["JoJo's Bizarre Adventure", "https://www.animefans.it/jojoSBizarreAdventure.jpg", 10], ["Gintama", "https://www.animefans.it/gintama.jpg", 10], ["Monster", "https://www.animefans.it/monster.jpg", 10], ["Slam Dunk", "https://www.animefans.it/slamDunk.jpg", 10], ["Code Geass: Lelouch of the Rebellion", "https://www.animefans.it/codeGeass.jpg", 10], ["Kingdom", "https://www.animefans.it/kingdom.jpg", 10], ["Vagabond", "https://www.animefans.it/vagabond.jpg", 10], ["Claymore", "https://www.animefans.it/claymore.jpg", 10], ["Noragami", "https://www.animefans.it/noragami.jpg", 10], ["The Seven Deadly Sins", "https://www.animefans.it/theSevenDeadlySins.jpg", 10], ["Parasyte", "https://www.animefans.it/parasyte.jpg", 10], ["D.Gray-man", "https://www.animefans.it/dGrayMan.jpg", 10], ["Kaguya-sama: Love Is War", "https://www.animefans.it/kaguyaSama.jpg", 10], ["Re:Zero - Starting Life in Another World", "https://www.animefans.it/reZero.jpg", 10], ["The Rising of the Shield Hero", "https://www.animefans.it/shieldHero.jpg", 10], ["Oshi no Ko", "https://www.animefans.it/oshiNoKo.jpg", 10], ["Blue Exorcist", "https://www.animefans.it/blueExorcist.jpg", 10], ["Assassination Classroom", "https://www.animefans.it/assassinationClassroom.jpg", 10], ["Beastars", "https://www.animefans.it/beastars.jpg", 10], ["Inuyasha", "https://www.animefans.it/inuyasha.jpg", 10], ["Classroom of the Elite", "https://www.animefans.it/classroomOfTheElite.jpg", 10], ["Goodnight Punpun", "https://www.animefans.it/goodnightPunpun.jpg", 10], ["The Summer Hikaru Died", "https://www.animefans.it/theSummerHikaruDied.jpg", 10], ["The Fragrant Flower Blooms With Dignity", "https://www.animefans.it/theFragrantFlowerBloomsWithDignity.jpg", 10], ["The Climber", "https://www.animefans.it/theClimber.jpg", 10], ["Ichi the Witch", "https://www.animefans.it/IchiTheWitch.jpg", 10], ["The Guy She Was Interested In Wasn't a Guy At All", "https://www.animefans.it/theguySheWasInterestedInWasntAGuyAtAll.jpg", 10], ["Love Bullet", "https://www.animefans.it/loveBullet.jpg", 10], ["Phantom Busters", "https://www.animefans.it/phantomBusters.jpg", 10], ["Nana", "https://www.animefans.it/nana.jpg", 10], ["Baki the Grappler", "https://www.animefans.it/bakiTheGrappler.jpg", 10], ["Neon Genesis Evangelion", "https://www.animefans.it/neonGenesisEvangelion.jpg", 10], ["Tower Dungeon", "https://www.animefans.it/towerDungeon.jpg", 10], ["Veil", "https://www.animefans.it/veil.jpg", 10], ["Centuria", "https://www.animefans.it/centuria.jpg", 10], ["Battle Angel Alita - Mars Chronicle", "https://www.animefans.it/battleAngelAlita-MarsChronicle.jpg", 10], ["Choujin X", "https://www.animefans.it/choujinX.jpg", 10], ["Ao Haru Ride", "https://www.animefans.it/aoHaruRide.jpg", 10], ["Attack on Titan", "https://www.animefans.it/attack-on-titan.jpg", 10], ["My Hero Academia", "https://singhdavide01.github.io/animefans/my-hero-academia.webp", null], ["Kaiju No. 8", "https://singhdavide01.github.io/animefans/kaiju-no-8.webp", null], ["Mashle", "https://singhdavide01.github.io/animefans/mashle-manga-664x1000.jpg.webp", null], ["The Elusive Samurai", "https://singhdavide01.github.io/animefans/the-elusive-samurai-666x1000.jpg.webp", null], ["Undead Unluck", "https://singhdavide01.github.io/animefans/undead-unluck-manga-664x1000.jpg.webp", null], ["To Your Eternity", "https://singhdavide01.github.io/animefans/to-your-eternity-yoshitoki-oima-700x1000.jpg.webp", null], ["One-Punch Man", "https://singhdavide01.github.io/animefans/one-punch-man-667x1000.webp", null], ["Dr. Stone", "https://singhdavide01.github.io/animefans/doc-stone-645x1000.webp", null], ["Demon Slayer", "https://singhdavide01.github.io/animefans/demon-slayer-667x1000.webp", null], ["Call of the Night", "https://singhdavide01.github.io/animefans/call-of-the-night-667x1000.webp", null], ["Tokyo Ghoul", "https://singhdavide01.github.io/animefans/tokyo-ghoul-697x1000.webp", null], ["Haikyuu!!", "https://singhdavide01.github.io/animefans/Haikyuu-667x1000.webp", null], ["The Limited Zone", "https://singhdavide01.github.io/animefans/the-limited-zone.webp", null], ["The Remarried Empress", "https://singhdavide01.github.io/animefans/the-remarried-empress.webp", null], ["Killing Stalking", "https://singhdavide01.github.io/animefans/killing-stalking-deluxe.webp", null]];
+var FIGS=[
+ ["L seduto","https://singhdavide01.github.io/animefans/L-f-cod1.jpg","Death Note"],["Aki Hayakawa","https://singhdavide01.github.io/animefans/aki-hawa-f-cod1.webp","Chainsaw Man"],
+ ["Denji","https://singhdavide01.github.io/animefans/denji-f-cod1.webp","Chainsaw Man"],["Goku che dorme","https://singhdavide01.github.io/animefans/scott-gummerson-unsplash-rest-assured(goku-sleepping).jpg","Dragon Ball"],
+ ["Nami","https://singhdavide01.github.io/animefans/nami-pose.avif","One Piece"],["Luffy — pugno","https://singhdavide01.github.io/animefans/one-piece%20punch.avif","One Piece"],
+ ["Shoto Todoroki","https://singhdavide01.github.io/animefans/shoto-todoroki-pose.avif","My Hero Academia"],["Zenitsu — spada","https://singhdavide01.github.io/animefans/Zenitsu%20Agatsuma%20pose.avif","Demon Slayer"]
+,
+["Satoru Gojo", "https://itakon.it/wp-content/uploads/2021/12/Jujutsu-Kaisen-Satoru-Gojo-Pop-Up-Parade-da-Good-Smile-Company-11-945x540.jpg", "Jujutsu Kaisen"],
+["Tanjiro Kamado", "https://media.khilonajunction.com/variants/453081f6-8cd0-4fee-b50a-0d0dda1c1f3d/medium-dc1dedc4fdfd.jpeg", "Demon Slayer"],
+["Nezuko Kamado", "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/6433/77363385f7195c80ec5c88268be0c23d.jpg", "Demon Slayer"],
+["Naruto Uzumaki", "https://static-01.daraz.lk/p/541126ce5e380ed25adbd9e8e40252e4.jpg", "Naruto"],
+["Sasuke Uchiha", "https://m.media-amazon.com/images/I/61x0q+1lTDS._AC_SL3840_.jpg", "Naruto"],
+["Levi Ackerman", "https://images.bigbadtoystore.com/images/product/131674/82f6e740-b0d5-4637-945e-24a35e1183bc/original.jpg", "Attack on Titan"],
+["Eren Yeager", "https://img.joomcdn.net/fccb074fd0cfe564734f0c51f9266e7ff1f06053_original.jpeg", "Attack on Titan"],
+["Deku — Izuku Midoriya", "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/33612/yCQM1Du0jzNbHfX9mYrqJhV2kiPEFvgK.jpg", "My Hero Academia"],
+["Katsuki Bakugo", "https://images.goodsmile.info/cgm/images/product/20211002/11856/90619/large/b902c44bf9353b6edbff54a32eb333a9.jpg", "My Hero Academia"],
+["Kakashi Hatake", "https://i.ebayimg.com/images/g/FV8AAOSwiZ9jmZAy/s-l1600.jpg", "Naruto"],
+["Yuji Itadori", "https://m.media-amazon.com/images/I/412CTvGL72L._AC_SL2048_.jpg", "Jujutsu Kaisen"],
+["Megumi Fushiguro", "https://www.japantoysmarket.com/cdn/shop/products/20220610_151716.jpg?v=1657614953&width=1680", "Jujutsu Kaisen"],
+["Nobara Kugisaki", "https://tsurumai-hobby.jp/images/item/kotobukiya/4934054029310.jpg", "Jujutsu Kaisen"],
+["Power", "https://www.comics.kissashop.it/ps/91246/chainsaw-man-pvc-statue-power-aerial.jpg", "Chainsaw Man"],
+["Makima", "https://resize.cdn.otakumode.com/ex/700.932/shop/product/310e778401b54bc5a83a14082cd0d1a3.jpg", "Chainsaw Man"],
+["Anya Forger", "https://images.bigbadtoystore.com/images/product/159665/98fab958-4274-4971-8558-fb9f653c428c/original.jpg", "Spy x Family"],
+["Frieren", "https://www.navitoworld.com/cdn/shop/files/Frieren1-7ScaleFigure_11_800x.jpg?v=1714017537", "Frieren"],
+["Roronoa Zoro", "https://ae04.alicdn.com/kf/Hdae2519f1b7b446780a2a7dc349f80c3f.jpg", "One Piece"],
+["Sanji", "https://static.mercdn.net/item/detail/orig/photos/m91150506659_10.jpg", "One Piece"],
+["Portgas D. Ace", "https://www.masioriginals.com/cdn/shop/files/1_882a71a6-1b68-411d-b018-8dcef3caabac.jpg?v=1737211927&width=533", "One Piece"],
+["Vegeta", "https://www.figfunshop.com/image/cache/catalog/figure/Dragon%20Ball/001/3-800x800.jpg", "Dragon Ball"],
+["Sailor Moon", "https://haruhichan.com/wp-content/uploads/Sailor-Moon-Receives-a-Stunning-Figurine-04.jpg", "Sailor Moon"]
+];
+var COSPLAY=[
+ ["Costume Nezuko","https://m.media-amazon.com/images/I/61T7rZXPRLL._AC_UF894,1000_QL80_.jpg","Demon Slayer · tessuto traspirante",20],
+ ["Costume Tanjiro","https://static.wikia.nocookie.net/p__/images/6/61/Tanjiro.png/revision/latest?cb=20251003062411&amp;path-prefix=protagonist","Demon Slayer · tessuto traspirante",20],
+ ["Costume Todoroki","https://upload.wikimedia.org/wikipedia/it/2/26/Shoto_Todoroki.jpg","My Hero Academia · tessuto traspirante",25],
+ ["Costume Midoriya","https://ae-pic-a1.aliexpress-media.com/kf/Sc27782a40cb6469a90e28a4dc9fcbef53.jpg_720x720q75.jpg_.avif","My Hero Academia · tessuto traspirante",25]
+,
+["Costume Anya Forger", "https://www.pro-costumes.com/cdn/shop/products/1-__0004__1_f3fa1320-1359-4dec-97cc-1b465d1f74e6.jpg?v=1659539299", "Spy x Family · tessuto traspirante", null],
+["Costume David Martinez", "https://ueeshop.ly200-cdn.com/u_file/UPBA/UPBA643/2211/photo/7c92b32dfc.jpg", "Cyberpunk: Edgerunners · tessuto traspirante", null],
+["Costume Gojo", "https://anicossky.com/cdn/shop/products/4_908c069c-41bb-466b-bba8-28dbd46d1287_900x.jpg?v=1624001008", "Jujutsu Kaisen · tessuto traspirante", null],
+["Costume Naruto", "https://litbimg.rightinthebox.com/images/500x500/201909/mvnahr1568254930550.jpg", "Naruto · tessuto traspirante", null],
+["Costume Luffy", "https://coscrew.com/cdn/shop/files/d63a6e2b509c3319dac756d3b93c273a.jpg?v=1767703605&width=550", "One Piece · tessuto traspirante", null],
+["Costume Sailor Moon", "https://ae01.alicdn.com/kf/S0c90787956ce4de891004bc915279c14y.jpg", "Sailor Moon · tessuto traspirante", null],
+["Costume Levi — Corpo di Ricerca", "https://www.gcosplay.com/cdn/shop/products/1_012b34d9-efb2-442d-b39f-7d6162cf6027.jpg?v=1659669222&width=600", "Attack on Titan · tessuto traspirante", null],
+["Mantello Akatsuki", "https://m.media-amazon.com/images/I/613lWY6xtjL.jpg", "Naruto · tessuto traspirante", null],
+["Costume maid anime", "https://www.cosintimate.com/images/202605/japanese-maid-costume-dress-cute-detail-1.jpg", "Stile anime · tessuto traspirante", null],
+["Costume Frieren", "https://skycosplay.de/cdn/shop/files/Frieren_f816098b-a31e-40b7-ad6c-188f585dd054.jpg?v=1701223345", "Frieren · tessuto traspirante", null],
+["Costume Power", "https://www.aitaikuji.com/media/catalog/product/cache/777e28f39a0fa26056b4f7a0d5935fb0/a/p/ap1358730_1.png", "Chainsaw Man · tessuto traspirante", null],
+["Costume Zenitsu", "https://img.frler.com/2023/08/05/4319f31866c9488b84acf1ecf803eb1c.jpg", "Demon Slayer · tessuto traspirante", null]
+];
+var SHOPS=[["Funside Brescia", "Manga, giochi e carte · Corso Palestro 19/B", "https://www.brescia.eu/asset/duc-main-images/funside-main-image-1920x960.jpg", "Foto del negozio Funside Brescia"], ["Fumetteria In Corso", "Fumetti e manga · Corso Martiri della Libertà 54C", "https://www.brescia.eu/asset/duc-main-images/fumetteria-in-corso-main-image-1920x2560.jpg", "Foto della Fumetteria In Corso a Brescia"], ["Comics League of Brixia", "Community nerd · Via Corfù 60", "https://lh5.googleusercontent.com/p/AF1QipPiDS3CPjFZiImCwTCLCaw0r-QQZdtSu7rhwBlf=w426-h240-k-no", "Foto interna di Comics League of Brixia"], ["Madhouse", "Collezionabili · Via del Lapidario 10", "https://lh5.googleusercontent.com/p/AF1QipP8bq7ISsNIcNF6HsTEQJfSC7XbACykd-_1NmF5=w1200-h900-k-no", "Foto generica di un negozio di fumetti e collezionabili"], ["Funside Roncadelle", "Grande store · Elnòs, Via Luigi Einaudi 5", "https://directus.luccacomicsandgames.com/lucca-comics-2021/assets/sb7suyf6fk0w8oww?key=directus-large-contain", "Foto del negozio Funside Elnòs a Roncadelle"], ["Cactus TCG", "Carte e tornei · Concesio", "https://ssmscdn.yp.ca/image/original/fd097611-098d-4bd2-be9b-08d52e42366b.jpg", "Foto generica di un negozio di carte collezionabili"], ["Torii Shop", "Anime e gadget · Montirone", "https://www.animate.co.jp/assets/uploads/2024/08/1728284059-3a49abfcf2f907c39bf23f280e9b4e14.jpg", "Foto generica di un negozio manga e anime"], ["GB Emporium", "Carte collezionabili e giochi · Brescia", "https://cdn.uploads.micro.blog/890/2025/c519cd455b.jpg", "Foto generica di un negozio di carte collezionabili"]];
+function eur(n){return "€"+n.toFixed(2).replace(".",",")}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* Manga grid + search + show more */
+var mangaGrid=document.getElementById("mangaGrid"),shown=12,query="";
+function mangaCard(m){
+  var price=m[2]?'<span class="price">'+eur(m[2])+'</span><button class="add" type="button" data-add="'+esc(m[0])+'" data-price="'+m[2]+'" data-img="'+m[1]+'">Aggiungi</button>'
+    :'<span class="price ask">Prezzo su richiesta</span><a class="add ask" href="mailto:anifansfeedback@gmail.com?subject='+encodeURIComponent("Prezzo manga: "+m[0])+'">Chiedi il prezzo</a>';
+  return '<article class="card"><div class="ph"><img src="'+m[1]+'" alt="Copertina di '+esc(m[0])+'" loading="lazy"></div>'+
+  '<div class="card-body"><span class="tag">Manga</span><h3>'+esc(m[0])+'</h3>'+
+  '<div class="price-row">'+price+'</div></div></article>';
+}
+function renderManga(){
+  var list=MANGA.filter(function(m){return m[0].toLowerCase().indexOf(query)>-1});
+  var visible=query?list:list.slice(0,shown);
+  mangaGrid.innerHTML=visible.map(mangaCard).join("");
+  document.getElementById("noResults").classList.toggle("show",list.length===0);
+  document.getElementById("mangaCount").textContent=list.length+(list.length===1?" titolo":" titoli");
+  document.getElementById("moreBtn").style.display=(!query&&shown<MANGA.length)?"":"none";
+}
+renderManga();
+document.getElementById("moreBtn").addEventListener("click",function(){shown=Math.min(shown+24,MANGA.length);renderManga()});
+var searchInput=document.getElementById("searchInput");
+searchInput.addEventListener("input",function(){query=searchInput.value.trim().toLowerCase();renderManga()});
+document.getElementById("searchForm").addEventListener("submit",function(e){
+  e.preventDefault();query=searchInput.value.trim().toLowerCase();renderManga();
+  document.getElementById("manga").scrollIntoView({behavior:"smooth"});
+});
+
+/* Figurine + Cosplay: filtri, mostra altri, lightbox */
+function mailAsk(kind,name,series){
+  return "mailto:anifansfeedback@gmail.com?subject="+encodeURIComponent("Prezzo "+kind+": "+name)+
+    "&body="+encodeURIComponent("Ciao AnimeFans! Vorrei sapere il prezzo e la disponibilità di \""+name+"\" ("+series+"). Grazie!");
+}
+function makeChips(elId,items,getSeries,onPick){
+  var series=["Tutte"];items.forEach(function(it){var v=getSeries(it);if(series.indexOf(v)<0)series.push(v)});
+  var el=document.getElementById(elId);
+  el.innerHTML=series.map(function(v,i){return '<button type="button" class="chip'+(i===0?" active":"")+'" data-series="'+esc(v)+'">'+esc(v)+'</button>'}).join("");
+  el.addEventListener("click",function(e){
+    var b=e.target.closest(".chip");if(!b)return;
+    el.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("active",c===b)});
+    onPick(b.getAttribute("data-series"));
+  });
+}
+var figFilter="Tutte",figShown=12;
+function figCard(f){
+  return '<article class="card"><div class="ph square" data-lb data-name="'+esc(f[0])+'" data-series="'+esc(f[2])+'" data-img="'+f[1]+'" data-kind="figurina" role="button" tabindex="0" aria-label="Ingrandisci '+esc(f[0])+'"><img src="'+f[1]+'" alt="Figurina di '+esc(f[0])+'" loading="lazy"></div>'+
+  '<div class="card-body"><span class="tag">'+esc(f[2])+'</span><h3>'+esc(f[0])+'</h3>'+
+  '<div class="price-row"><span class="price ask">Prezzo su richiesta</span>'+
+  '<a class="add ask" href="'+mailAsk("figurina",f[0],f[2])+'">Chiedi il prezzo</a></div></div></article>';
+}
+function renderFigs(){
+  var list=FIGS.filter(function(f){return figFilter==="Tutte"||f[2]===figFilter});
+  document.getElementById("figGrid").innerHTML=list.slice(0,figShown).map(figCard).join("");
+  document.getElementById("figCount").textContent=list.length+" figurine";
+  document.getElementById("moreFigBtn").style.display=figShown<list.length?"":"none";
+}
+makeChips("figChips",FIGS,function(f){return f[2]},function(v){figFilter=v;figShown=12;renderFigs()});
+document.getElementById("moreFigBtn").addEventListener("click",function(){figShown+=12;renderFigs()});
+renderFigs();
+
+var cosFilter="Tutte",cosShown=8;
+function cosSeries(c){return c[2].split(" · ")[0]}
+function cosCard(c){
+  var price=c[3]?'<span class="price">'+eur(c[3])+'</span><button class="add" type="button" data-add="'+esc(c[0])+'" data-price="'+c[3]+'" data-img="'+c[1]+'">Aggiungi</button>'
+    :'<span class="price ask">Prezzo su richiesta</span><a class="add ask" href="'+mailAsk("cosplay",c[0],cosSeries(c))+'">Chiedi il prezzo</a>';
+  return '<article class="card"><div class="ph" data-lb data-name="'+esc(c[0])+'" data-series="'+esc(cosSeries(c))+'" data-img="'+c[1]+'" data-kind="cosplay" data-price="'+(c[3]||"")+'" role="button" tabindex="0" aria-label="Ingrandisci '+esc(c[0])+'"><img src="'+c[1]+'" alt="'+esc(c[0])+'" loading="lazy"></div>'+
+  '<div class="card-body"><span class="tag">'+esc(cosSeries(c))+'</span><h3>'+esc(c[0])+'</h3><p class="desc">'+esc(c[2])+'</p>'+
+  '<div class="price-row">'+price+'</div></div></article>';
+}
+function renderCos(){
+  var list=COSPLAY.filter(function(c){return cosFilter==="Tutte"||cosSeries(c)===cosFilter});
+  document.getElementById("cosGrid").innerHTML=list.slice(0,cosShown).map(cosCard).join("");
+  document.getElementById("cosCount").textContent=list.length+" costumi · da €20,00";
+  document.getElementById("moreCosBtn").style.display=cosShown<list.length?"":"none";
+}
+makeChips("cosChips",COSPLAY,cosSeries,function(v){cosFilter=v;cosShown=8;renderCos()});
+document.getElementById("moreCosBtn").addEventListener("click",function(){cosShown+=8;renderCos()});
+renderCos();
+
+/* Lightbox */
+var lightbox=document.getElementById("lightbox");
+function openLb(el){
+  document.getElementById("lbImg").src=el.getAttribute("data-img");
+  document.getElementById("lbImg").alt=el.getAttribute("data-name");
+  document.getElementById("lbName").textContent=el.getAttribute("data-name");
+  var price=el.getAttribute("data-price");
+  document.getElementById("lbDesc").textContent=el.getAttribute("data-series")+(price?" · "+eur(parseFloat(price)):" · Prezzo su richiesta");
+  var mail=document.getElementById("lbMail");
+  mail.href=mailAsk(el.getAttribute("data-kind"),el.getAttribute("data-name"),el.getAttribute("data-series"));
+  mail.textContent=price?"Chiedi disponibilità":"Chiedi il prezzo";
+  lightbox.classList.add("open");lightbox.setAttribute("aria-hidden","false");
+}
+function closeLb(){lightbox.classList.remove("open");lightbox.setAttribute("aria-hidden","true")}
+document.addEventListener("click",function(e){var el=e.target.closest("[data-lb]");if(el)openLb(el)});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")closeLb();
+  if((e.key==="Enter"||e.key===" ")&&e.target.hasAttribute&&e.target.hasAttribute("data-lb")){e.preventDefault();openLb(e.target)}
+});
+document.getElementById("lbClose").addEventListener("click",closeLb);
+lightbox.addEventListener("click",function(e){if(e.target===lightbox)closeLb()});
+
+/* Shops */
+document.getElementById("shopGrid").innerHTML=SHOPS.map(function(s){
+  return '<div class="shop"><img src="'+s[2]+'" alt="'+esc(s[3])+'" loading="lazy">'+
+  '<div class="shop-body"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div></div>';
+}).join("");
+
+/* Cart */
+var cart={};
+var drawer=document.getElementById("drawer"),overlay=document.getElementById("overlay");
+function openCart(o){drawer.classList.toggle("open",o);overlay.classList.toggle("open",o);drawer.setAttribute("aria-hidden",String(!o))}
+document.getElementById("cartBtn").addEventListener("click",function(){openCart(true)});
+document.getElementById("closeCart").addEventListener("click",function(){openCart(false)});
+overlay.addEventListener("click",function(){openCart(false)});
+var toastTimer;
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2400)}
+function renderCart(){
+  var names=Object.keys(cart),box=document.getElementById("cartItems"),total=0,count=0;
+  if(!names.length){box.innerHTML='<p class="empty">Il carrello è vuoto.<br>Aggiungi un manga o un costume dal catalogo.</p>'}
+  else box.innerHTML=names.map(function(n){var it=cart[n];total+=it.price*it.qty;count+=it.qty;
+    return '<div class="cart-item"><img src="'+it.img+'" alt=""><div class="info"><b>'+esc(n)+'</b><small>'+eur(it.price)+' l\'uno</small></div>'+
+    '<div class="qty"><button type="button" data-dec="'+esc(n)+'" aria-label="Riduci quantità di '+esc(n)+'">−</button><span>'+it.qty+'</span>'+
+    '<button type="button" data-inc="'+esc(n)+'" aria-label="Aumenta quantità di '+esc(n)+'">+</button></div></div>';
+  }).join("");
+  document.getElementById("cartTotal").textContent=eur(total);
+  var badge=document.getElementById("cartCount");badge.hidden=count===0;badge.textContent=count;
+  var lines=names.map(function(n){return "- "+n+" x"+cart[n].qty+" = "+eur(cart[n].price*cart[n].qty)});
+  document.getElementById("orderBtn").href="mailto:anifansfeedback@gmail.com?subject="+encodeURIComponent("Ordine AnimeFans")+
+    "&body="+encodeURIComponent("Ciao AnimeFans! Vorrei ordinare:\n"+(lines.join("\n")||"(carrello vuoto)")+"\n\nTotale: "+eur(total)+"\n\nNome:\nTelefono:\nNote:");
+}
+renderCart();
+document.addEventListener("click",function(e){
+  var add=e.target.closest("[data-add]"),inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]");
+  if(add){var n=add.getAttribute("data-add");
+    if(!cart[n])cart[n]={price:parseFloat(add.getAttribute("data-price")),img:add.getAttribute("data-img"),qty:0};
+    cart[n].qty++;renderCart();toast(n+" aggiunto al carrello");}
+  if(inc){cart[inc.getAttribute("data-inc")].qty++;renderCart()}
+  if(dec){var d=dec.getAttribute("data-dec");cart[d].qty--;if(cart[d].qty<1)delete cart[d];renderCart()}
+});
+
+/* Menu */
+var menuBtn=document.getElementById("menuBtn"),mobileMenu=document.getElementById("mobileMenu");
+menuBtn.addEventListener("click",function(){
+  var open=mobileMenu.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open));
+});
+mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobileMenu.classList.remove("open");menuBtn.setAttribute("aria-expanded","false")}});
+
+/* Community: account locale, muro membri, voto settimanale, GitHub */
+(function(){
+  var LS_MEMBERS="animefans_members_v1",LS_VOTES="animefans_votes_v1",LS_SESSION="animefans_session_v1";
+  function load(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+  function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}}
+  var members=load(LS_MEMBERS,{}),votes=load(LS_VOTES,{}),session=load(LS_SESSION,"");
+  function mondayOf(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());var day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return x}
+  function fmt(d){return d.toLocaleDateString("it-IT",{day:"numeric",month:"long"})}
+  function weekInfo(now){
+    var mon=mondayOf(now),sun=new Date(mon);sun.setDate(sun.getDate()+6);
+    var key=mon.getFullYear()+"-"+String(mon.getMonth()+1).padStart(2,"0")+"-"+String(mon.getDate()).padStart(2,"0");
+    var close=new Date(sun.getFullYear(),sun.getMonth(),sun.getDate(),23,59,59);
+    return {key:key,label:fmt(mon)+" – "+fmt(sun),close:close};
+  }
+  var week=weekInfo(new Date());
+  if(!votes[week.key])votes[week.key]={};
+  var favSelect=document.getElementById("favManga"),voteSelect=document.getElementById("voteSelect"),voteSearch=document.getElementById("voteSearch");
+  favSelect.innerHTML=MANGA.map(function(m){return '<option value="'+esc(m[0])+'">'+esc(m[0])+'</option>'}).join("");
+  function renderVoteOptions(){
+    var q=voteSearch.value.trim().toLowerCase(),current=voteSelect.value;
+    var list=MANGA.filter(function(m){return m[0].toLowerCase().indexOf(q)>-1});
+    voteSelect.innerHTML=list.map(function(m){return '<option value="'+esc(m[0])+'">'+esc(m[0])+'</option>'}).join("");
+    if(list.some(function(m){return m[0]===current}))voteSelect.value=current;
+    else if(list.length)voteSelect.value=list[0][0];
+    updateGithub();
+  }
+  function currentMember(){return session&&members[session]?members[session]:null}
+  function updateGithub(){
+    var me=currentMember(),manga=voteSelect.value||(me?me.fav:"")||"";
+    var title="Voto Manga della Settimana: "+manga;
+    var body="Manga votato: "+manga+"\nSettimana: "+week.label+" ("+week.key+")\n\nVoto anonimo pubblicato dalla community AnimeFans. Risultati pubblici, votante anonimo.";
+    document.getElementById("githubVoteBtn").href="https://github.com/singhdavide01/animefans/issues/new?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body);
+  }
+  function ranking(){
+    var byManga={};
+    Object.keys(votes[week.key]).forEach(function(u){
+      var manga=votes[week.key][u];
+      if(!byManga[manga])byManga[manga]=[];
+      byManga[manga].push(members[u]?members[u].username:u);
+    });
+    return Object.keys(byManga).map(function(manga){return {manga:manga,voters:byManga[manga]}})
+      .sort(function(a,b){return b.voters.length-a.voters.length||a.manga.localeCompare(b.manga)});
+  }
+  function renderCommunity(){
+    week=weekInfo(new Date());if(!votes[week.key])votes[week.key]={};
+    document.getElementById("weekLabel").textContent=week.label;
+    var memberList=Object.keys(members).map(function(k){return members[k]})
+      .sort(function(a,b){return a.username.localeCompare(b.username)});
+    var totalVotes=Object.keys(votes[week.key]).length;
+    document.getElementById("memberCount").textContent=memberList.length;
+    document.getElementById("voteCount").textContent=totalVotes;
+    var me=currentMember(),box=document.getElementById("sessionBox");
+    box.classList.toggle("show",!!me);
+    if(me){
+      var av=document.getElementById("sessionAvatar");
+      av.textContent=me.username.charAt(0).toUpperCase();av.style.background=me.colour;
+      document.getElementById("sessionText").textContent="Ciao, "+me.username+(me.city?" · "+me.city:"");
+    }
+    document.getElementById("memberWall").innerHTML=memberList.map(function(m){
+      return '<div class="member"><span class="avatar" style="background:'+esc(m.colour)+'">'+esc(m.username.charAt(0).toUpperCase())+'</span>'+
+        '<b>'+esc(m.username)+'</b><small>'+esc(m.city||"Città non indicata")+'<br>Preferito: '+esc(m.fav)+'</small>'+
+        '<div class="pick">Voto anonimo</div></div>';
+    }).join("");
+    document.getElementById("memberEmpty").style.display=memberList.length?"none":"";
+    var rank=ranking(),max=rank.length?rank[0].voters.length:0;
+    document.getElementById("ranking").innerHTML=rank.map(function(r,i){
+      var barPct=max?Math.round(r.voters.length/max*100):0;
+      var share=totalVotes?Math.round(r.voters.length/totalVotes*100):0;
+      var isWinner=r.voters.length===max;
+      return '<div class="rank-row'+(isWinner?" winner-row":"")+'"><div class="rank-top"><span>'+(i+1)+'. '+esc(r.manga)+(isWinner?" 🏆":"")+'</span><span>'+r.voters.length+(r.voters.length===1?" voto":" voti")+' · '+share+'%</span></div>'+
+        '<div class="bar"><i style="width:'+barPct+'%"></i></div><small>'+(isWinner?"In testa: sta vincendo questa settimana.":"In classifica: per ora dietro al primo.")+' Voto anonimo, risultato pubblico.</small></div>';
+    }).join("");
+    document.getElementById("rankEmpty").style.display=rank.length?"none":"";
+    if(rank.length){
+      var tied=rank.filter(function(r){return r.voters.length===max});
+      document.getElementById("winnerTitle").textContent="Manga della Settimana: "+tied.map(function(r){return r.manga}).join(" · ");
+      document.getElementById("winnerSub").textContent=max+(max===1?" voto":" voti")+" finora"+(tied.length>1?" — pareggio in testa, il prossimo voto decide.":" — in testa fino a domenica sera.");
+    }else{
+      document.getElementById("winnerTitle").textContent="Manga della Settimana: in attesa dei primi voti";
+      document.getElementById("winnerSub").textContent="Sii il primo membro a votare e a decidere il vincitore.";
+    }
+    var myPick=me?votes[week.key][me.username.toLowerCase()]:"";
+    document.getElementById("myVote").textContent=me?(myPick?"Il tuo voto questa settimana: "+myPick+" (puoi cambiarlo)":"Non hai ancora votato questa settimana."):"Accedi con il tuo account per votare.";
+    if(myPick&&MANGA.some(function(m){return m[0]===myPick}))voteSelect.value=myPick;
+    updateGithub();
+  }
+  function tickCountdown(){
+    var now=new Date();week=weekInfo(now);
+    var ms=week.close-now;
+    if(ms<0)ms=0;
+    var d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);
+    document.getElementById("countdown").textContent=d+"g "+h+"h "+m+"m "+sec+"s";
+  }
+  document.getElementById("accountForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var username=document.getElementById("username").value.trim();
+    if(!/^[A-Za-z0-9_.-]{3,20}$/.test(username)){toast("Username: 3-20 caratteri, lettere, numeri, _ . -");return}
+    var key=username.toLowerCase(),isNew=!members[key];
+    members[key]={username:username,city:document.getElementById("city").value.trim(),
+      fav:favSelect.value,colour:document.getElementById("colour").value,
+      created:members[key]?members[key].created:new Date().toISOString()};
+    session=key;save(LS_MEMBERS,members);save(LS_SESSION,session);
+    renderCommunity();
+    toast(isNew?"Benvenuto in AnimeFans, "+username+"!":"Bentornato, "+username+"!");
+  });
+  document.getElementById("logoutBtn").addEventListener("click",function(){
+    session="";save(LS_SESSION,session);renderCommunity();toast("Sei uscito dal tuo account locale");
+  });
+  voteSearch.addEventListener("input",renderVoteOptions);
+  voteSelect.addEventListener("change",updateGithub);
+  document.getElementById("voteBtn").addEventListener("click",function(){
+    var me=currentMember();
+    if(!me){toast("Prima crea il tuo account o accedi");document.getElementById("username").focus();return}
+    if(!voteSelect.value){toast("Scegli un manga dal catalogo");return}
+    votes[week.key][me.username.toLowerCase()]=voteSelect.value;
+    save(LS_VOTES,votes);renderCommunity();
+    toast("Voto registrato: "+voteSelect.value);
+  });
+  renderVoteOptions();renderCommunity();tickCountdown();setInterval(tickCountdown,1000);
+})();
+</script>
+</body>
+</html>
