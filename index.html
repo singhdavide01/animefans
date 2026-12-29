@@ -212,13 +212,15 @@ footer ul a:hover{color:#37d0f2}
 .card .ph{overflow:hidden;cursor:zoom-in}
 .card .ph img{transition:transform .35s ease}
 .card:hover .ph img{transform:scale(1.08)}
-.lightbox{position:fixed;inset:0;z-index:80;background:rgba(4,32,44,.82);display:none;align-items:center;justify-content:center;padding:18px}
+.lightbox{position:fixed;inset:0;z-index:80;background:rgba(4,32,44,.82);display:none;align-items:center;justify-content:center;padding:12px}
 .lightbox.open{display:flex}
-.lightbox-box{background:var(--card);color:var(--ink);border-radius:18px;max-width:min(560px,94vw);max-height:92dvh;overflow:auto;padding:16px;text-align:center;box-shadow:var(--shadow)}
-.lightbox-box img{width:100%;max-height:62dvh;object-fit:contain;border-radius:12px;background:var(--cyan-soft)}
-.lightbox-box h3{margin:14px 0 4px}
-.lightbox-box p{color:var(--muted);margin:0 0 14px}
-.lightbox-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.lightbox-box{background:var(--card);color:var(--ink);border-radius:18px;width:min(480px,94vw);max-height:92dvh;overflow:hidden;padding:14px;text-align:center;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center}
+.lightbox-box img{display:block;width:auto;max-width:100%;height:auto;max-height:min(54dvh,calc(92dvh - 224px));object-fit:contain;border-radius:12px;background:var(--cyan-soft);flex:0 1 auto;min-height:0}
+.lightbox-box h3{margin:10px 0 2px;font-size:1.15rem;line-height:1.25;flex:none}
+.lightbox-box p{color:var(--muted);margin:0 0 10px;font-size:.92rem;line-height:1.35;flex:none}
+.lightbox-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;flex:none}
+.lightbox-actions .btn{padding:10px 18px;min-height:44px;font-size:.92rem}
+@media(max-height:640px){.lightbox{padding:8px}.lightbox-box{max-height:96dvh;padding:10px}.lightbox-box img{max-height:min(46dvh,calc(96dvh - 196px))}.lightbox-box h3{margin:8px 0 2px;font-size:1.05rem}.lightbox-box p{margin-bottom:8px}.lightbox-actions .btn{padding:8px 14px;min-height:40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.hero-art img{transform:none}}
 </style>
 </head>
