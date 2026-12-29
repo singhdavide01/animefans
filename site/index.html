@@ -167,7 +167,7 @@ h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0;letter-spacing:-.02em}
 @media(min-width:760px){.member-wall{grid-template-columns:repeat(4,1fr)}}
 .member{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 .member .avatar{margin-bottom:9px}
-.member b{display:block;line-height:1.3;word-break:break-word}
+.member b{display:block;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .member small{color:var(--muted);line-height:1.45;display:block}
 .member .pick{margin-top:8px;font-size:.82rem;font-weight:700;color:var(--cyan-strong);line-height:1.4}
 .empty-note{color:var(--muted);line-height:1.6;margin:10px 0 0}
@@ -874,9 +874,10 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
     var d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);
     document.getElementById("countdown").textContent=d+"g "+h+"h "+m+"m "+sec+"s";
   }
+  function shortName(name){return name.length>10?name.slice(0,10)+"\u2026":name}
   function renderHeaderAccount(me){
     var label=document.getElementById("accountLabel"),av=document.getElementById("accountAvatar");
-    if(me){label.textContent=me.username;label.title=me.username;document.getElementById("accountBtn").title=me.username;av.textContent=me.username.charAt(0).toUpperCase();av.style.background=me.colour;
+    if(me){label.textContent=shortName(me.username);label.title=me.username;document.getElementById("accountBtn").title=me.username;av.textContent=me.username.charAt(0).toUpperCase();av.style.background=me.colour;
       document.getElementById("accountBtn").setAttribute("aria-label","Account di "+me.username);}
     else{label.textContent="Account";label.title="";document.getElementById("accountBtn").title="";av.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';av.style.background="var(--cyan)";
       document.getElementById("accountBtn").setAttribute("aria-label","Account: crea un account o accedi");}
