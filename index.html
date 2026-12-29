@@ -43,11 +43,11 @@ nav.main a:hover{background:var(--cyan-soft);color:var(--cyan-strong)}
 .search button{border:0;background:var(--cyan);color:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:.9rem;min-height:40px}
 .icon-btn{position:relative;flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center}
 .icon-btn:hover{border-color:var(--cyan);color:var(--cyan-strong)}
-.account-btn{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:.9rem;padding:0 14px 0 10px;max-width:170px}
+.account-btn{flex:0 1 auto;min-width:0;display:inline-flex;flex-wrap:nowrap;align-items:center;gap:6px;height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:.9rem;padding:0 14px 0 10px;max-width:170px;overflow:hidden;white-space:nowrap}
 .account-btn:hover{border-color:var(--cyan);color:var(--cyan-strong)}
-.account-btn .acc-avatar{flex:none;width:26px;height:26px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.85rem;border-radius:0;background:var(--cyan)}
-.account-btn .acc-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:130px}
-@media(max-width:560px){.account-btn{padding:0 10px;max-width:140px}.account-btn .acc-label{max-width:90px}}
+.account-btn .acc-avatar{flex:0 0 26px;width:26px;height:26px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.85rem;border-radius:0;background:var(--cyan)}
+.account-btn .acc-label{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:130px;line-height:1}
+@media(max-width:560px){.header-in{gap:6px}.logo{flex:0 1 auto;min-width:0;font-size:1rem;gap:6px}.account-btn{padding:0 10px 0 8px;max-width:132px}.account-btn .acc-label{max-width:82px}}
 .account-modal{position:fixed;inset:0;z-index:85;background:rgba(4,32,44,.72);display:none;align-items:center;justify-content:center;padding:12px}
 .account-modal.open{display:flex}
 .account-box{background:var(--card);color:var(--ink);border-radius:18px;width:min(440px,94vw);max-height:92dvh;overflow:hidden;padding:18px;box-shadow:var(--shadow)}
