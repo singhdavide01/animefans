@@ -165,7 +165,7 @@ h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0;letter-spacing:-.02em}
 /* Shops */
 .shops{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:760px){.shops{grid-template-columns:repeat(4,1fr)}}
-.shop{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.shop img{width:100%;height:110px;object-fit:cover;display:block}.shop-body{padding:12px 14px 14px}
+.shop{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in}.shop img{width:100%;height:110px;object-fit:cover;display:block;transition:transform .35s ease}.shop:hover img{transform:scale(1.06)}[data-lb]:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}.shop-body{padding:12px 14px 14px}
 .shop svg{color:var(--cyan-strong)}
 .shop h3{margin:8px 0 3px;font-size:.97rem;line-height:1.3}
 .shop p{margin:0;color:var(--muted);font-size:.83rem}
@@ -290,7 +290,7 @@ footer ul a:hover{color:#37d0f2}
   <!-- MANGA -->
   <section class="block wrap" id="manga">
     <div class="sec-head">
-      <div><h2>Manga</h2><p>Il catalogo AnimeFans: tutti i titoli del catalogo, la maggior parte a <strong>€10,00</strong>. Aggiungi al carrello e ordina via email o telefono.</p></div>
+      <div><h2>Manga</h2><p>Il catalogo AnimeFans: tutti i titoli del catalogo, la maggior parte a <strong>€10,00</strong>. Aggiungi al carrello e ordina via email o telefono. Tocca una copertina per vederla in grande.</p></div>
       <span class="count" id="mangaCount"></span>
     </div>
     <div class="grid" id="mangaGrid"></div>
@@ -394,7 +394,7 @@ footer ul a:hover{color:#37d0f2}
   <!-- BRESCIA -->
   <section class="block wrap" id="brescia">
     <div class="sec-head">
-      <div><h2>Negozi manga a Brescia</h2><p>Le fumetterie e gli store da conoscere in città e dintorni, selezionati da AnimeFans.</p></div>
+      <div><h2>Negozi manga a Brescia</h2><p>Le fumetterie e gli store da conoscere in città e dintorni, selezionati da AnimeFans. Tocca un negozio per foto, indirizzo e indicazioni.</p></div>
       <span class="count">8 negozi</span>
     </div>
     <div class="shops" id="shopGrid"></div>
@@ -448,7 +448,9 @@ footer ul a:hover{color:#37d0f2}
     <img id="lbImg" src="" alt="">
     <h3 id="lbName"></h3><p id="lbDesc"></p>
     <div class="lightbox-actions">
+      <button class="btn btn-primary" id="lbAdd" type="button" hidden>Aggiungi al carrello</button>
       <a class="btn btn-primary" id="lbMail" href="mailto:anifansfeedback@gmail.com">Chiedi il prezzo</a>
+      <a class="btn btn-ghost" id="lbVote" href="#community" hidden>Vota questo manga</a>
       <button class="btn btn-ghost" id="lbClose" type="button">Chiudi</button>
     </div>
   </div>
@@ -514,7 +516,7 @@ var mangaGrid=document.getElementById("mangaGrid"),shown=12,query="";
 function mangaCard(m){
   var price=m[2]?'<span class="price">'+eur(m[2])+'</span><button class="add" type="button" data-add="'+esc(m[0])+'" data-price="'+m[2]+'" data-img="'+m[1]+'">Aggiungi</button>'
     :'<span class="price ask">Prezzo su richiesta</span><a class="add ask" href="mailto:anifansfeedback@gmail.com?subject='+encodeURIComponent("Prezzo manga: "+m[0])+'">Chiedi il prezzo</a>';
-  return '<article class="card"><div class="ph"><img src="'+m[1]+'" alt="Copertina di '+esc(m[0])+'" loading="lazy"></div>'+
+  return '<article class="card" data-lb data-kind="manga" data-name="'+esc(m[0])+'" data-series="Manga" data-img="'+esc(m[1])+'" data-price="'+(m[2]||"")+'" role="button" tabindex="0" aria-label="Ingrandisci la copertina di '+esc(m[0])+'"><div class="ph"><img src="'+m[1]+'" alt="Copertina di '+esc(m[0])+'" loading="lazy"></div>'+
   '<div class="card-body"><span class="tag">Manga</span><h3>'+esc(m[0])+'</h3>'+
   '<div class="price-row">'+price+'</div></div></article>';
 }
@@ -589,18 +591,41 @@ renderCos();
 /* Lightbox */
 var lightbox=document.getElementById("lightbox");
 function openLb(el){
+  var kind=el.getAttribute("data-kind"),name=el.getAttribute("data-name"),
+      series=el.getAttribute("data-series"),price=el.getAttribute("data-price");
   document.getElementById("lbImg").src=el.getAttribute("data-img");
-  document.getElementById("lbImg").alt=el.getAttribute("data-name");
-  document.getElementById("lbName").textContent=el.getAttribute("data-name");
-  var price=el.getAttribute("data-price");
-  document.getElementById("lbDesc").textContent=el.getAttribute("data-series")+(price?" · "+eur(parseFloat(price)):" · Prezzo su richiesta");
-  var mail=document.getElementById("lbMail");
-  mail.href=mailAsk(el.getAttribute("data-kind"),el.getAttribute("data-name"),el.getAttribute("data-series"));
-  mail.textContent=price?"Chiedi disponibilità":"Chiedi il prezzo";
+  document.getElementById("lbImg").alt=el.getAttribute("data-alt")||name;
+  document.getElementById("lbName").textContent=name;
+  var mail=document.getElementById("lbMail"),add=document.getElementById("lbAdd"),vote=document.getElementById("lbVote");
+  add.hidden=true;vote.hidden=true;mail.removeAttribute("target");mail.removeAttribute("rel");
+  if(kind==="shop"){
+    document.getElementById("lbDesc").textContent=series;
+    mail.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(name+" "+series.split(" · ").pop()+" Brescia");
+    mail.textContent="Indicazioni su Google Maps";mail.target="_blank";mail.rel="noopener";
+  }else if(kind==="manga"){
+    document.getElementById("lbDesc").textContent="Manga · "+(price?eur(parseFloat(price)):"Prezzo su richiesta");
+    mail.href=mailAsk("manga",name,"catalogo AnimeFans");
+    mail.textContent=price?"Chiedi disponibilità":"Chiedi il prezzo";
+    if(price){add.hidden=false;add.setAttribute("data-add",name);add.setAttribute("data-price",price);add.setAttribute("data-img",el.getAttribute("data-img"))}
+    vote.hidden=false;vote.setAttribute("data-vote-manga",name);
+  }else{
+    document.getElementById("lbDesc").textContent=series+(price?" · "+eur(parseFloat(price)):" · Prezzo su richiesta");
+    mail.href=mailAsk(kind,name,series);
+    mail.textContent=price?"Chiedi disponibilità":"Chiedi il prezzo";
+  }
   lightbox.classList.add("open");lightbox.setAttribute("aria-hidden","false");
 }
 function closeLb(){lightbox.classList.remove("open");lightbox.setAttribute("aria-hidden","true")}
-document.addEventListener("click",function(e){var el=e.target.closest("[data-lb]");if(el)openLb(el)});
+document.addEventListener("click",function(e){
+  if(e.target.closest("[data-add],a,button,input,select,textarea"))return;
+  var el=e.target.closest("[data-lb]");if(el)openLb(el);
+});
+document.getElementById("lbAdd").addEventListener("click",closeLb);
+document.getElementById("lbVote").addEventListener("click",function(){
+  var name=this.getAttribute("data-vote-manga"),search=document.getElementById("voteSearch"),select=document.getElementById("voteSelect");
+  closeLb();
+  if(search&&select){search.value="";search.dispatchEvent(new Event("input",{bubbles:true}));select.value=name;select.dispatchEvent(new Event("change",{bubbles:true}))}
+});
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape")closeLb();
   if((e.key==="Enter"||e.key===" ")&&e.target.hasAttribute&&e.target.hasAttribute("data-lb")){e.preventDefault();openLb(e.target)}
@@ -610,7 +635,7 @@ lightbox.addEventListener("click",function(e){if(e.target===lightbox)closeLb()})
 
 /* Shops */
 document.getElementById("shopGrid").innerHTML=SHOPS.map(function(s){
-  return '<div class="shop"><img src="'+s[2]+'" alt="'+esc(s[3])+'" loading="lazy">'+
+  return '<div class="shop" data-lb data-kind="shop" data-name="'+esc(s[0])+'" data-series="'+esc(s[1])+'" data-img="'+esc(s[2])+'" data-alt="'+esc(s[3])+'" role="button" tabindex="0" aria-label="Ingrandisci la foto di '+esc(s[0])+'"><img src="'+s[2]+'" alt="'+esc(s[3])+'" loading="lazy">'+
   '<div class="shop-body"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div></div>';
 }).join("");
 
