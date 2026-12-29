@@ -376,12 +376,13 @@ footer ul a:hover{color:#37d0f2}
 
       <h3 style="margin:24px 0 4px;font-size:1.1rem">Classifica in diretta</h3>
       <p class="lead2" style="margin-bottom:6px">Risultati pubblici di questa settimana: voti, percentuali, vincitore in evidenza e tutti gli altri in classifica. Chi ha votato cosa resta anonimo.</p>
+      <p class="empty-note" id="voteSources" style="margin:0 0 10px">Fonti dei voti: voti su questo dispositivo + voti GitHub pubblici (caricamento da GitHub in corso…).</p>
       <div class="rank" id="ranking"></div>
       <p class="empty-note" id="rankEmpty">Nessun voto ancora: la classifica apparirà qui.</p>
 
       <div class="github-box">
         <h3>Voti pubblici su GitHub</h3>
-        <p>Vuoi che il tuo voto sia pubblico e contabile da tutti, anche da altri dispositivi? Pubblicalo come issue su GitHub: titolo e testo sono già compilati solo con manga e settimana, senza username — voto anonimo, risultati pubblici. Chiunque può vedere e contare i voti nella lista delle issue. Serve un account GitHub gratuito per confermare l'issue.</p>
+        <p>Vuoi che il tuo voto sia pubblico e contabile da tutti, anche da altri dispositivi? Pubblicalo come issue su GitHub: titolo e testo sono già compilati solo con manga e settimana, senza username — voto anonimo, risultati pubblici. I voti GitHub di questa settimana vengono contati automaticamente nella classifica qui sopra; chiunque può anche vederli nella lista delle issue. Serve un account GitHub gratuito per confermare l'issue.</p>
         <div class="comm-actions">
           <a class="btn btn-primary" id="githubVoteBtn" href="https://github.com/singhdavide01/animefans/issues/new" target="_blank" rel="noopener">Vota / vedi i voti su GitHub</a>
           <a class="btn btn-ghost" href="https://github.com/singhdavide01/animefans/issues?q=is%3Aissue+%22Voto+Manga+della+Settimana%22" target="_blank" rel="noopener">Vedi tutti i voti su GitHub</a>
@@ -659,6 +660,7 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
   function load(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
   function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}}
   var members=load(LS_MEMBERS,{}),votes=load(LS_VOTES,{}),session=load(LS_SESSION,"");
+  var githubVotes={},githubLoaded=false,githubFailed=false;
   function mondayOf(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());var day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return x}
   function fmt(d){return d.toLocaleDateString("it-IT",{day:"numeric",month:"long"})}
   function weekInfo(now){
@@ -686,22 +688,59 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
     var body="Manga votato: "+manga+"\nSettimana: "+week.label+" ("+week.key+")\n\nVoto anonimo pubblicato dalla community AnimeFans. Risultati pubblici, votante anonimo.";
     document.getElementById("githubVoteBtn").href="https://github.com/singhdavide01/animefans/issues/new?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body);
   }
+  function canonicalManga(name){
+    var n=String(name||"").trim();
+    for(var i=0;i<MANGA.length;i++){if(MANGA[i][0].toLowerCase()===n.toLowerCase())return MANGA[i][0]}
+    return n;
+  }
+  function countGithubIssues(issues){
+    var counts={},prefix="Voto Manga della Settimana:";
+    (issues||[]).forEach(function(issue){
+      if(!issue||issue.pull_request)return;
+      var title=String(issue.title||"");
+      if(title.indexOf(prefix)!==0)return;
+      var manga=canonicalManga(title.slice(prefix.length));
+      if(!manga)return;
+      var body=String(issue.body||"");
+      var bodyWeek=body.match(/\((\d{4}-\d{2}-\d{2})\)/);
+      var inWeek;
+      if(bodyWeek){inWeek=bodyWeek[1]===week.key}
+      else{
+        var created=new Date(issue.created_at),mon=mondayOf(new Date()),sunEnd=new Date(mon);
+        sunEnd.setDate(sunEnd.getDate()+7);
+        inWeek=!isNaN(created)&&created>=mon&&created<sunEnd;
+      }
+      if(inWeek)counts[manga]=(counts[manga]||0)+1;
+    });
+    return counts;
+  }
+  function loadGithubVotes(){
+    if(typeof fetch!=="function"){githubFailed=true;renderCommunity();return}
+    fetch("https://api.github.com/repos/singhdavide01/animefans/issues?state=all&per_page=100",{headers:{"Accept":"application/vnd.github+json"}})
+      .then(function(r){if(!r.ok)throw new Error("GitHub "+r.status);return r.json()})
+      .then(function(issues){githubVotes=countGithubIssues(issues);githubLoaded=true;githubFailed=false;renderCommunity()})
+      .catch(function(){githubVotes={};githubLoaded=false;githubFailed=true;renderCommunity()});
+  }
   function ranking(){
     var byManga={};
-    Object.keys(votes[week.key]).forEach(function(u){
-      var manga=votes[week.key][u];
-      if(!byManga[manga])byManga[manga]=[];
-      byManga[manga].push(members[u]?members[u].username:u);
-    });
-    return Object.keys(byManga).map(function(manga){return {manga:manga,voters:byManga[manga]}})
-      .sort(function(a,b){return b.voters.length-a.voters.length||a.manga.localeCompare(b.manga)});
+    function entry(manga){if(!byManga[manga])byManga[manga]={manga:manga,local:0,github:0,total:0};return byManga[manga]}
+    Object.keys(votes[week.key]).forEach(function(u){entry(canonicalManga(votes[week.key][u])).local++});
+    Object.keys(githubVotes).forEach(function(manga){entry(manga).github+=githubVotes[manga]});
+    return Object.keys(byManga).map(function(manga){var r=byManga[manga];r.total=r.local+r.github;return r})
+      .filter(function(r){return r.total>0})
+      .sort(function(a,b){return b.total-a.total||a.manga.localeCompare(b.manga)});
   }
   function renderCommunity(){
     week=weekInfo(new Date());if(!votes[week.key])votes[week.key]={};
     document.getElementById("weekLabel").textContent=week.label;
     var memberList=Object.keys(members).map(function(k){return members[k]})
       .sort(function(a,b){return a.username.localeCompare(b.username)});
-    var totalVotes=Object.keys(votes[week.key]).length;
+    var localVotes=Object.keys(votes[week.key]).length;
+    var githubTotal=Object.keys(githubVotes).reduce(function(n,m){return n+githubVotes[m]},0);
+    var totalVotes=localVotes+githubTotal;
+    document.getElementById("voteSources").textContent=githubFailed
+      ?"Fonti dei voti: voti su questo dispositivo ("+localVotes+"). Voti GitHub pubblici non caricati ora: riprova tra poco, la classifica locale resta valida."
+      :"Fonti dei voti: voti su questo dispositivo ("+localVotes+") + voti GitHub pubblici ("+githubTotal+")"+(githubLoaded?".":" — caricamento da GitHub in corso…");
     document.getElementById("memberCount").textContent=memberList.length;
     document.getElementById("voteCount").textContent=totalVotes;
     var me=currentMember(),box=document.getElementById("sessionBox");
@@ -717,17 +756,17 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
         '<div class="pick">Voto anonimo</div></div>';
     }).join("");
     document.getElementById("memberEmpty").style.display=memberList.length?"none":"";
-    var rank=ranking(),max=rank.length?rank[0].voters.length:0;
+    var rank=ranking(),max=rank.length?rank[0].total:0;
     document.getElementById("ranking").innerHTML=rank.map(function(r,i){
-      var barPct=max?Math.round(r.voters.length/max*100):0;
-      var share=totalVotes?Math.round(r.voters.length/totalVotes*100):0;
-      var isWinner=r.voters.length===max;
-      return '<div class="rank-row'+(isWinner?" winner-row":"")+'"><div class="rank-top"><span>'+(i+1)+'. '+esc(r.manga)+(isWinner?" 🏆":"")+'</span><span>'+r.voters.length+(r.voters.length===1?" voto":" voti")+' · '+share+'%</span></div>'+
-        '<div class="bar"><i style="width:'+barPct+'%"></i></div><small>'+(isWinner?"In testa: sta vincendo questa settimana.":"In classifica: per ora dietro al primo.")+' Voto anonimo, risultato pubblico.</small></div>';
+      var barPct=max?Math.round(r.total/max*100):0;
+      var share=totalVotes?Math.round(r.total/totalVotes*100):0;
+      var isWinner=r.total===max;
+      return '<div class="rank-row'+(isWinner?" winner-row":"")+'"><div class="rank-top"><span>'+(i+1)+'. '+esc(r.manga)+(isWinner?" 🏆":"")+'</span><span>'+r.total+(r.total===1?" voto":" voti")+' · '+share+'%</span></div>'+
+        '<div class="bar"><i style="width:'+barPct+'%"></i></div><small>'+(isWinner?"In testa: sta vincendo questa settimana.":"In classifica: per ora dietro al primo.")+' '+r.local+' su questo dispositivo + '+r.github+' GitHub pubblici. Voto anonimo, risultato pubblico.</small></div>';
     }).join("");
     document.getElementById("rankEmpty").style.display=rank.length?"none":"";
     if(rank.length){
-      var tied=rank.filter(function(r){return r.voters.length===max});
+      var tied=rank.filter(function(r){return r.total===max});
       document.getElementById("winnerTitle").textContent="Manga della Settimana: "+tied.map(function(r){return r.manga}).join(" · ");
       document.getElementById("winnerSub").textContent=max+(max===1?" voto":" voti")+" finora"+(tied.length>1?" — pareggio in testa, il prossimo voto decide.":" — in testa fino a domenica sera.");
     }else{
@@ -771,7 +810,7 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
     save(LS_VOTES,votes);renderCommunity();
     toast("Voto registrato: "+voteSelect.value);
   });
-  renderVoteOptions();renderCommunity();tickCountdown();setInterval(tickCountdown,1000);
+  renderVoteOptions();renderCommunity();loadGithubVotes();tickCountdown();setInterval(tickCountdown,1000);
 })();
 </script>
 </body>
