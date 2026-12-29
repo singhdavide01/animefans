@@ -43,6 +43,29 @@ nav.main a:hover{background:var(--cyan-soft);color:var(--cyan-strong)}
 .search button{border:0;background:var(--cyan);color:#fff;border-radius:999px;padding:0 14px;font-weight:600;font-size:.88rem}
 .icon-btn{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center}
 .icon-btn:hover{border-color:var(--cyan);color:var(--cyan-strong)}
+.account-btn{flex:none;display:inline-flex;align-items:center;gap:7px;height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:.9rem;padding:0 14px 0 10px;max-width:170px}
+.account-btn:hover{border-color:var(--cyan);color:var(--cyan-strong)}
+.account-btn .acc-avatar{flex:none;width:28px;height:28px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.85rem;border-radius:0;background:var(--cyan)}
+.account-btn .acc-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){.account-btn{padding:0 10px}.account-btn .acc-label{max-width:72px}}
+.account-modal{position:fixed;inset:0;z-index:85;background:rgba(4,32,44,.72);display:none;align-items:center;justify-content:center;padding:12px}
+.account-modal.open{display:flex}
+.account-box{background:var(--card);color:var(--ink);border-radius:18px;width:min(440px,94vw);max-height:92dvh;overflow:hidden;padding:18px;box-shadow:var(--shadow)}
+.account-box h2{font-size:1.3rem;margin:0 0 4px}
+.account-box .acc-note{color:var(--muted);font-size:.85rem;line-height:1.45;margin:0 0 12px}
+.account-box .field{margin-bottom:9px}
+.account-box .field input,.account-box .field select{min-height:40px;padding:7px 11px}
+.account-box .field input[type=color]{height:40px}
+.acc-tabs{display:flex;gap:8px;margin-bottom:12px}
+.acc-tabs button{flex:1;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;border-radius:999px;min-height:40px}
+.acc-tabs button.active{background:var(--cyan);border-color:var(--cyan);color:#fff}
+.acc-card{display:flex;gap:12px;align-items:center;background:var(--cyan-soft);border-radius:14px;padding:14px;margin-bottom:12px}
+.acc-card b{display:block;line-height:1.3;word-break:break-word}
+.acc-card small{color:var(--muted);line-height:1.45;display:block}
+.acc-actions{display:flex;gap:8px;flex-wrap:wrap}
+.acc-actions .btn{padding:10px 16px;min-height:42px;font-size:.9rem}
+.acc-close{float:right}
+@media(max-height:640px){.account-box{padding:12px;max-height:96dvh}.account-box .field{margin-bottom:6px}.account-box .acc-note{margin-bottom:8px}}
 .cart-count{position:absolute;top:-4px;right:-4px;background:var(--accent);color:#fff;font-size:.7rem;font-weight:700;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
 .mobile-menu{display:none;border-top:1px solid var(--line);padding:8px 0 14px}
 .mobile-menu.open{display:block}
@@ -241,6 +264,10 @@ footer ul a:hover{color:#37d0f2}
       <button class="icon-btn" id="cartBtn" aria-label="Apri il carrello">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg>
         <span class="cart-count" id="cartCount" hidden>0</span>
+      </button>
+      <button class="account-btn" id="accountBtn" aria-label="Account: crea un account o accedi" aria-haspopup="dialog">
+        <span class="acc-avatar" id="accountAvatar" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+        <span class="acc-label" id="accountLabel">Account</span>
       </button>
       <button class="icon-btn" id="menuBtn" aria-label="Apri il menu" aria-expanded="false">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -454,6 +481,39 @@ footer ul a:hover{color:#37d0f2}
       <a class="btn btn-primary" id="lbMail" href="mailto:anifansfeedback@gmail.com">Chiedi il prezzo</a>
       <a class="btn btn-ghost" id="lbVote" href="#community" hidden>Vota questo manga</a>
       <button class="btn btn-ghost" id="lbClose" type="button">Chiudi</button>
+    </div>
+  </div>
+</div>
+<div class="account-modal" id="accountModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Account AnimeFans">
+  <div class="account-box">
+    <button class="icon-btn acc-close" id="accountClose" aria-label="Chiudi account"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <h2>Il tuo account</h2>
+    <p class="acc-note">Account locale su questo dispositivo finché non colleghiamo il backend: resta in questo browser, voto anonimo e risultati pubblici.</p>
+    <div id="accLogged" hidden>
+      <div class="acc-card"><span class="avatar" id="accCardAvatar">?</span><div><b id="accCardName"></b><small id="accCardMeta"></small></div></div>
+      <div class="acc-actions">
+        <a class="btn btn-primary" href="#community" id="accPollBtn">Vai al sondaggio</a>
+        <button class="btn btn-ghost" type="button" id="accLogoutBtn">Esci</button>
+      </div>
+    </div>
+    <div id="accGuest">
+      <div class="acc-tabs" role="tablist">
+        <button type="button" id="accTabCreate" class="active">Crea account</button>
+        <button type="button" id="accTabSignin">Accedi</button>
+      </div>
+      <form id="headerAccountForm">
+        <div class="field"><label for="haUsername">Username</label><input id="haUsername" autocomplete="username" maxlength="20" placeholder="Es. davinder_bs" required></div>
+        <div class="field-row">
+          <div class="field"><label for="haCity">Città</label><input id="haCity" autocomplete="address-level2" maxlength="40" placeholder="Brescia"></div>
+          <div class="field"><label for="haColour">Colore</label><input id="haColour" type="color" value="#00a8cc"></div>
+        </div>
+        <div class="field"><label for="haFav">Il tuo manga preferito</label><select id="haFav"></select></div>
+        <div class="acc-actions"><button class="btn btn-primary" type="submit">Crea account</button></div>
+      </form>
+      <form id="headerSigninForm" hidden>
+        <div class="field"><label for="hsUsername">Username</label><input id="hsUsername" autocomplete="username" maxlength="20" placeholder="Il tuo username" required></div>
+        <div class="acc-actions"><button class="btn btn-primary" type="submit">Accedi</button></div>
+      </form>
     </div>
   </div>
 </div>
@@ -700,6 +760,7 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
   if(!votes[week.key])votes[week.key]={};
   var favSelect=document.getElementById("favManga"),voteSelect=document.getElementById("voteSelect"),voteSearch=document.getElementById("voteSearch");
   favSelect.innerHTML=MANGA.map(function(m){return '<option value="'+esc(m[0])+'">'+esc(m[0])+'</option>'}).join("");
+  document.getElementById("haFav").innerHTML=favSelect.innerHTML;
   function renderVoteOptions(){
     var q=voteSearch.value.trim().toLowerCase(),current=voteSelect.value;
     var list=MANGA.filter(function(m){return m[0].toLowerCase().indexOf(q)>-1});
@@ -803,6 +864,7 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
     var myPick=me?votes[week.key][me.username.toLowerCase()]:"";
     document.getElementById("myVote").textContent=me?(myPick?"Il tuo voto questa settimana: "+myPick+" (puoi cambiarlo)":"Non hai ancora votato questa settimana."):"Accedi con il tuo account per votare.";
     if(myPick&&MANGA.some(function(m){return m[0]===myPick}))voteSelect.value=myPick;
+    renderHeaderAccount(me);
     updateGithub();
   }
   function tickCountdown(){
@@ -812,21 +874,74 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
     var d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);
     document.getElementById("countdown").textContent=d+"g "+h+"h "+m+"m "+sec+"s";
   }
-  document.getElementById("accountForm").addEventListener("submit",function(e){
-    e.preventDefault();
-    var username=document.getElementById("username").value.trim();
-    if(!/^[A-Za-z0-9_.-]{3,20}$/.test(username)){toast("Username: 3-20 caratteri, lettere, numeri, _ . -");return}
+  function renderHeaderAccount(me){
+    var label=document.getElementById("accountLabel"),av=document.getElementById("accountAvatar");
+    if(me){label.textContent=me.username;av.textContent=me.username.charAt(0).toUpperCase();av.style.background=me.colour;
+      document.getElementById("accountBtn").setAttribute("aria-label","Account di "+me.username);}
+    else{label.textContent="Account";av.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';av.style.background="var(--cyan)";
+      document.getElementById("accountBtn").setAttribute("aria-label","Account: crea un account o accedi");}
+    document.getElementById("accLogged").hidden=!me;
+    document.getElementById("accGuest").hidden=!!me;
+    if(me){
+      var cav=document.getElementById("accCardAvatar");
+      cav.textContent=me.username.charAt(0).toUpperCase();cav.style.background=me.colour;
+      document.getElementById("accCardName").textContent=me.username;
+      document.getElementById("accCardMeta").textContent=(me.city||"Città non indicata")+" · Preferito: "+me.fav+" · Voto anonimo";
+    }
+  }
+  function openAccount(open){
+    var modal=document.getElementById("accountModal");
+    modal.classList.toggle("open",open);modal.setAttribute("aria-hidden",String(!open));
+    if(open){var me=currentMember();renderHeaderAccount(me);
+      var f=me?document.getElementById("accPollBtn"):document.getElementById("haUsername");if(f&&f.focus)f.focus();}
+  }
+  function upsertMember(username,city,fav,colour){
+    if(!/^[A-Za-z0-9_.-]{3,20}$/.test(username)){toast("Username: 3-20 caratteri, lettere, numeri, _ . -");return false}
     var key=username.toLowerCase(),isNew=!members[key];
-    members[key]={username:username,city:document.getElementById("city").value.trim(),
-      fav:favSelect.value,colour:document.getElementById("colour").value,
+    members[key]={username:username,city:city,fav:fav,colour:colour,
       created:members[key]?members[key].created:new Date().toISOString()};
     session=key;save(LS_MEMBERS,members);save(LS_SESSION,session);
     renderCommunity();
     toast(isNew?"Benvenuto in AnimeFans, "+username+"!":"Bentornato, "+username+"!");
+    return true;
+  }
+  function doLogout(){session="";save(LS_SESSION,session);renderCommunity();toast("Sei uscito dal tuo account locale")}
+  document.getElementById("accountBtn").addEventListener("click",function(){openAccount(true)});
+  document.getElementById("accountClose").addEventListener("click",function(){openAccount(false)});
+  document.getElementById("accountModal").addEventListener("click",function(e){if(e.target===this)openAccount(false)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")openAccount(false)});
+  document.getElementById("accPollBtn").addEventListener("click",function(){openAccount(false)});
+  document.getElementById("accLogoutBtn").addEventListener("click",function(){doLogout();openAccount(false)});
+  function accTab(create){
+    document.getElementById("accTabCreate").classList.toggle("active",create);
+    document.getElementById("accTabSignin").classList.toggle("active",!create);
+    document.getElementById("headerAccountForm").hidden=!create;
+    document.getElementById("headerSigninForm").hidden=create;
+  }
+  document.getElementById("accTabCreate").addEventListener("click",function(){accTab(true)});
+  document.getElementById("accTabSignin").addEventListener("click",function(){accTab(false)});
+  document.getElementById("headerAccountForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    if(upsertMember(document.getElementById("haUsername").value.trim(),
+      document.getElementById("haCity").value.trim(),
+      document.getElementById("haFav").value,
+      document.getElementById("haColour").value))openAccount(false);
   });
-  document.getElementById("logoutBtn").addEventListener("click",function(){
-    session="";save(LS_SESSION,session);renderCommunity();toast("Sei uscito dal tuo account locale");
+  document.getElementById("headerSigninForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var username=document.getElementById("hsUsername").value.trim(),key=username.toLowerCase();
+    if(!members[key]){toast("Account non trovato su questo dispositivo: crealo qui");accTab(true);
+      document.getElementById("haUsername").value=username;return}
+    session=key;save(LS_SESSION,session);renderCommunity();
+    toast("Bentornato, "+members[key].username+"!");openAccount(false);
   });
+  document.getElementById("accountForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    upsertMember(document.getElementById("username").value.trim(),
+      document.getElementById("city").value.trim(),favSelect.value,
+      document.getElementById("colour").value);
+  });
+  document.getElementById("logoutBtn").addEventListener("click",doLogout);
   voteSearch.addEventListener("input",renderVoteOptions);
   voteSelect.addEventListener("change",updateGithub);
   document.getElementById("voteBtn").addEventListener("click",function(){
