@@ -22,6 +22,9 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+/* Anchor offset: keep section titles clear of the sticky navbar, with breathing space above */
+section[id],footer[id],main[id]{scroll-margin-top:140px}
+@media(min-width:900px){section[id],footer[id],main[id]{scroll-margin-top:90px}}
 body{margin:0;font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,input{font:inherit}
 button{min-height:40px;cursor:pointer}
