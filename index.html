@@ -60,13 +60,22 @@ nav.main a:hover{background:var(--cyan-soft);color:var(--cyan-strong)}
 @media(max-width:560px){header .wrap{padding:0 12px}.header-in{gap:6px}.logo{flex:0 1 auto;min-width:0;font-size:1rem;gap:6px}.account-btn{padding:0 10px 0 8px;max-width:132px}.account-btn .acc-label{max-width:82px}}
 .account-modal{position:fixed;inset:0;z-index:85;background:rgba(4,32,44,.72);display:none;align-items:center;justify-content:center;padding:12px}
 .account-modal.open{display:flex}
-.account-box{background:var(--card);color:var(--ink);border-radius:18px;width:min(440px,94vw);max-height:92dvh;overflow:hidden;padding:16px;box-shadow:var(--shadow)}
+.account-box{background:var(--card);color:var(--ink);border-radius:18px;width:min(560px,94vw);max-height:92dvh;overflow:hidden;padding:16px;box-shadow:var(--shadow)}
 .account-box h2{font-size:1.3rem;margin:0 0 4px}
 .account-box .acc-note{color:var(--muted);font-size:.82rem;line-height:1.4;margin:0 0 10px}
 .account-box .field{margin-bottom:7px}
 .account-box .field label{font-size:.82rem;margin-bottom:3px}
 .account-box .field input,.account-box .field select{min-height:38px;padding:6px 11px}
 .account-box .field input[type=color]{height:38px}
+.acc-top{display:flex;gap:8px;align-items:stretch;margin-bottom:10px}
+.acc-top .acc-tabs{flex:1 1 auto;margin-bottom:0}
+.acc-google{flex:0 0 auto;display:flex;align-items:stretch;justify-content:flex-end}
+.google-btn{display:inline-flex;align-items:center;gap:9px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:999px;min-height:38px;padding:0 16px;font-weight:600;font-size:.9rem;white-space:nowrap;cursor:pointer}
+.google-btn:hover{background:#f8fafd;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.google-btn svg{flex:none}
+.acc-google .g_id_signin{display:flex;align-items:center}
+.avatar img,.acc-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:560px){.acc-top{flex-wrap:wrap}.acc-top .acc-tabs{flex:1 1 100%}.acc-google{flex:1 1 100%;justify-content:flex-end}}
 .acc-tabs{display:flex;gap:8px;margin-bottom:10px}
 .acc-tabs button{flex:1;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;border-radius:999px;min-height:38px}
 .acc-tabs button.active{background:var(--cyan);border-color:var(--cyan);color:#fff}
@@ -76,7 +85,7 @@ nav.main a:hover{background:var(--cyan-soft);color:var(--cyan-strong)}
 .acc-actions{display:flex;gap:8px;flex-wrap:wrap}
 .acc-actions .btn{padding:10px 16px;min-height:42px;font-size:.9rem}
 .acc-close{float:right}
-@media(max-height:640px){.account-box{padding:12px;max-height:96dvh}.account-box h2{font-size:1.15rem}.account-box .field{margin-bottom:5px}.account-box .field label{margin-bottom:2px}.account-box .field input,.account-box .field select{min-height:34px;padding:4px 10px}.account-box .field input[type=color]{height:34px}.account-box .acc-note{margin-bottom:7px;font-size:.78rem}.acc-tabs{margin-bottom:7px}.acc-tabs button{min-height:34px}.acc-actions .btn{min-height:38px;padding:8px 14px}}
+@media(max-height:640px){.account-box{padding:12px;max-height:96dvh}.account-box h2{font-size:1.15rem}.account-box .field{margin-bottom:5px}.account-box .field label{margin-bottom:2px}.account-box .field input,.account-box .field select{min-height:34px;padding:4px 10px}.account-box .field input[type=color]{height:34px}.account-box .acc-note{margin-bottom:7px;font-size:.78rem}.acc-top{margin-bottom:7px}.google-btn{min-height:34px}.acc-tabs{margin-bottom:7px}.acc-tabs button{min-height:34px}.acc-actions .btn{min-height:38px;padding:8px 14px}}
 .cart-count{position:absolute;top:-4px;right:-4px;background:var(--accent);color:#fff;font-size:.7rem;font-weight:700;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
 .mobile-menu{display:none;border-top:1px solid var(--line);padding:6px 0 10px}
 .mobile-menu.open{display:block}
@@ -510,9 +519,15 @@ footer ul a:hover{color:#37d0f2}
       </div>
     </div>
     <div id="accGuest">
-      <div class="acc-tabs" role="tablist">
-        <button type="button" id="accTabCreate" class="active">Crea account</button>
-        <button type="button" id="accTabSignin">Accedi</button>
+      <div class="acc-top">
+        <div class="acc-tabs" role="tablist">
+          <button type="button" id="accTabCreate" class="active">Crea account</button>
+          <button type="button" id="accTabSignin">Accedi</button>
+        </div>
+        <div class="acc-google">
+          <button type="button" class="google-btn" id="googleBtn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Collegati con Google</button>
+          <div class="g_id_signin" id="googleBtnSlot" hidden></div>
+        </div>
       </div>
       <form id="headerAccountForm">
         <div class="field"><label for="haUsername">Username</label><input id="haUsername" autocomplete="username" maxlength="20" placeholder="Es. davinder_bs" required></div>
@@ -759,6 +774,11 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
 
 /* Community: account locale, muro membri, voto settimanale, GitHub */
 (function(){
+  /* Collegamento Google: incolla qui il Client ID gratuito creato dal proprietario
+     in Google Cloud (console.cloud.google.com > Credenziali > ID client OAuth,
+     origine https://singhdavide01.github.io). Finche' e' vuoto, il bottone
+     "Collegati con Google" spiega onestamente che manca la chiave del sito. */
+  const GOOGLE_CLIENT_ID="";
   var LS_MEMBERS="animefans_members_v1",LS_VOTES="animefans_votes_v1",LS_SESSION="animefans_session_v1";
   function load(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
   function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}}
@@ -851,11 +871,11 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
     box.classList.toggle("show",!!me);
     if(me){
       var av=document.getElementById("sessionAvatar");
-      av.textContent=me.username.charAt(0).toUpperCase();av.style.background=me.colour;
+      av.innerHTML=avatarHTML(me);av.style.background=me.colour;
       document.getElementById("sessionText").textContent="Ciao, "+me.username+(me.city?" · "+me.city:"");
     }
     document.getElementById("memberWall").innerHTML=memberList.map(function(m){
-      return '<div class="member"><span class="avatar" style="background:'+esc(m.colour)+'">'+esc(m.username.charAt(0).toUpperCase())+'</span>'+
+      return '<div class="member"><span class="avatar" style="background:'+esc(m.colour)+'">'+avatarHTML(m)+'</span>'+
         '<b>'+esc(m.username)+'</b><small>'+esc(m.city||"Città non indicata")+'<br>Preferito: '+esc(m.fav)+'</small>'+
         '<div class="pick">Voto anonimo</div></div>';
     }).join("");
@@ -890,10 +910,14 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
     var d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);
     document.getElementById("countdown").textContent=d+"g "+h+"h "+m+"m "+sec+"s";
   }
+  function avatarHTML(m){
+    if(m&&m.picture&&/^https:\/\//.test(m.picture))return '<img src="'+esc(m.picture)+'" alt="" referrerpolicy="no-referrer">';
+    return esc(m?m.username.charAt(0).toUpperCase():"?");
+  }
   function shortName(name){return name.length>10?name.slice(0,10)+"\u2026":name}
   function renderHeaderAccount(me){
     var label=document.getElementById("accountLabel"),av=document.getElementById("accountAvatar");
-    if(me){label.textContent=shortName(me.username);label.title=me.username;document.getElementById("accountBtn").title=me.username;av.textContent=me.username.charAt(0).toUpperCase();av.style.background=me.colour;
+    if(me){label.textContent=shortName(me.username);label.title=me.username;document.getElementById("accountBtn").title=me.username;av.innerHTML=avatarHTML(me);av.style.background=me.colour;
       document.getElementById("accountBtn").setAttribute("aria-label","Account di "+me.username);}
     else{label.textContent="Account";label.title="";document.getElementById("accountBtn").title="";av.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';av.style.background="var(--cyan)";
       document.getElementById("accountBtn").setAttribute("aria-label","Account: crea un account o accedi");}
@@ -901,7 +925,7 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
     document.getElementById("accGuest").hidden=!!me;
     if(me){
       var cav=document.getElementById("accCardAvatar");
-      cav.textContent=me.username.charAt(0).toUpperCase();cav.style.background=me.colour;
+      cav.innerHTML=avatarHTML(me);cav.style.background=me.colour;
       document.getElementById("accCardName").textContent=me.username;
       document.getElementById("accCardMeta").textContent=(me.city||"Città non indicata")+" · Preferito: "+me.fav+" · Voto anonimo";
     }
@@ -973,6 +997,72 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
     toast("Bentornato, "+members[key].username+"!");
     return Promise.resolve({ok:true});
   }
+  function decodeGoogleCredential(jwt){
+    var parts=String(jwt||"").split(".");
+    if(parts.length!==3)throw new Error("bad-credential");
+    var b64=parts[1].replace(/-/g,"+").replace(/_/g,"/");
+    while(b64.length%4)b64+="=";
+    var json=decodeURIComponent(atob(b64).split("").map(function(c){
+      return "%"+("00"+c.charCodeAt(0).toString(16)).slice(-2)}).join(""));
+    return JSON.parse(json);
+  }
+  function googleUsernameBase(name,email){
+    var base=String(name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+      .toLowerCase().replace(/[^a-z0-9_.-]+/g,"_").replace(/^_+|_+$/g,"").slice(0,20);
+    if(base.length<3)base=String(email||"fan").split("@")[0].toLowerCase().replace(/[^a-z0-9_.-]+/g,"_").slice(0,20);
+    if(base.length<3)base="anime_fan";
+    return base;
+  }
+  function memberByGoogleSub(sub){
+    var keys=Object.keys(members);
+    for(var i=0;i<keys.length;i++){if(members[keys[i]].googleSub&&members[keys[i]].googleSub===sub)return{key:keys[i],member:members[keys[i]]}}
+    return null;
+  }
+  function signInWithGoogleProfile(profile){
+    var email=normEmail(profile&&profile.email),sub=String((profile&&profile.sub)||"");
+    if(!sub||!validEmail(email)){toast("Google non ha restituito un account valido: riprova");return false}
+    var picture=(profile.picture&&/^https:\/\//.test(profile.picture))?profile.picture:"";
+    var found=memberByGoogleSub(sub)||memberByEmail(email);
+    if(found){
+      found.member.googleSub=sub;if(picture)found.member.picture=picture;
+      if(!found.member.email)found.member.email=email;
+      startSession(found.key);openAccount(false);
+      toast("Bentornato, "+found.member.username+"!");
+      return true;
+    }
+    var base=googleUsernameBase(profile.name,email),username=base,key=base,n=2;
+    while(members[key]){var suffix="_"+n;username=base.slice(0,20-suffix.length)+suffix;key=username.toLowerCase();n++}
+    members[key]={username:username,email:email,googleSub:sub,picture:picture,city:"",
+      fav:document.getElementById("haFav").value||MANGA[0][0],colour:"#00a8cc",
+      created:new Date().toISOString()};
+    startSession(key);openAccount(false);
+    toast("Benvenuto in AnimeFans, "+username+"!");
+    return true;
+  }
+  function onGoogleCredential(response){
+    try{
+      var profile=decodeGoogleCredential(response&&response.credential);
+      if(profile.aud!==GOOGLE_CLIENT_ID||!profile.exp||profile.exp*1000<Date.now())
+        throw new Error("expired-or-wrong-audience");
+      signInWithGoogleProfile(profile);
+    }catch(e){toast("Collegamento con Google non riuscito: riprova")}
+  }
+  var googleReady=false;
+  function initGoogle(){
+    if(!GOOGLE_CLIENT_ID||googleReady)return;
+    var script=document.createElement("script");
+    script.src="https://accounts.google.com/gsi/client";script.async=true;script.defer=true;
+    script.onload=function(){
+      if(!window.google||!google.accounts||!google.accounts.id)return;
+      google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:onGoogleCredential});
+      var slot=document.getElementById("googleBtnSlot");
+      google.accounts.id.renderButton(slot,{type:"standard",theme:"outline",size:"large",
+        text:"continue_with",shape:"pill",logo_alignment:"left",locale:"it"});
+      document.getElementById("googleBtn").hidden=true;slot.hidden=false;googleReady=true;
+    };
+    script.onerror=function(){toast("Google non raggiungibile ora: usa email e password")};
+    document.head.appendChild(script);
+  }
   function doLogout(){session="";save(LS_SESSION,session);renderCommunity();toast("Sei uscito dal tuo account locale")}
   document.getElementById("accountBtn").addEventListener("click",function(){openAccount(true)});
   document.getElementById("accountClose").addEventListener("click",function(){openAccount(false)});
@@ -986,6 +1076,11 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
     document.getElementById("headerAccountForm").hidden=!create;
     document.getElementById("headerSigninForm").hidden=create;
   }
+  document.getElementById("googleBtn").addEventListener("click",function(){
+    if(!GOOGLE_CLIENT_ID){toast("Collegamento con Google in arrivo: manca la chiave Google del sito");return}
+    initGoogle();toast("Collegamento con Google in caricamento…");
+  });
+  initGoogle();
   document.getElementById("accTabCreate").addEventListener("click",function(){accTab(true)});
   document.getElementById("accTabSignin").addEventListener("click",function(){accTab(false)});
   document.getElementById("headerAccountForm").addEventListener("submit",function(e){
