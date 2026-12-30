@@ -1,5 +1,6 @@
 # Changelog
 
+- style(site): more attractive account and Google panels
 - feat(site): separate Google panel beside account popup
 - feat(site): activate Google sign-in with owner Client ID
 ## 2026-12-29
