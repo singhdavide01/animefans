@@ -162,9 +162,10 @@ h1 em{font-style:normal;color:var(--cyan-strong)}
 .trust{background:var(--ink);color:#eaf7fb}
 @media(prefers-color-scheme:dark){.trust{background:#04161f}}
 .trust-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:16px}
-.trust-in>div{display:flex;gap:8px;align-items:flex-start;padding:6px 0;min-width:0}
+.trust-in>div{display:flex;gap:14px;align-items:flex-start;padding:6px 0;min-width:0}
 .trust-in>div>span{min-width:0;overflow-wrap:break-word}
-.trust svg{flex:none;color:#37d0f2;margin-top:2px}
+.trust svg{flex:none;width:22px;height:22px;color:#37d0f2;margin-top:1px}
+.trust-ico{flex:none;width:22px;text-align:center}
 .trust b{display:block;font-size:.9rem}
 .trust small{color:#b9d6e0;font-size:.8rem;line-height:1.35;display:block}
 @media(max-width:560px){.trust-in{gap:8px 12px;padding:14px 12px}.trust b{font-size:.85rem}.trust small{font-size:.76rem}}
@@ -474,7 +475,7 @@ img,video{max-width:100%}
   <!-- TRUST BAR -->
   <div class="trust">
     <div class="wrap trust-in">
-      <div><span aria-hidden="true" style="color:#37d0f2;font-weight:800;font-size:1.15rem;line-height:1.2">€</span><span><b>Prezzi in euro, chiari</b><small>Usati disponibili da €3,00 · catalogo su ordinazione, prezzo confermato prima del pagamento</small></span></div>
+      <div><span class="trust-ico" aria-hidden="true" style="color:#37d0f2;font-weight:800;font-size:1.15rem;line-height:1.2">€</span><span><b>Prezzi in euro, chiari</b><small>Usati disponibili da €3,00 · catalogo su ordinazione, prezzo confermato prima del pagamento</small></span></div>
       <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><span><b>Contatti veri</b><small>Scrivici o chiamaci: rispondiamo noi</small></span></div>
       <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span><b>Radici a Brescia</b><small>I negozi manga della città, in una lista</small></span></div>
       <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21C7 16.5 3 13.3 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3c0 4-4 7.2-9 11.7z"/></svg><span><b>Fatto da fan</b><small>Autentico, senza fuffa: solo ciò che amiamo</small></span></div>
