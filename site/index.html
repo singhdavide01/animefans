@@ -396,6 +396,8 @@ img,video{max-width:100%}
   .account-btn .acc-avatar{flex-basis:24px;width:24px;height:24px}
   .account-btn .acc-label{max-width:54px;font-size:.84rem}
 }
+.shop{cursor:zoom-in}
+.shop:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -884,6 +886,8 @@ function openLb(el){
       row.appendChild(btn);
     });
     document.getElementById("lbThumbsCap").textContent="Foto 1 di "+photos.length+" \u00b7 "+photos[0].label;
+  }else if(kind==="shop"){thumbs.hidden=true;box.classList.add("has-thumbs");box.classList.remove("has-many");hint.hidden=false;
+    lbIm.setAttribute("role","button");lbIm.setAttribute("tabindex","0");lbIm.setAttribute("aria-label","Ingrandisci la foto a tutto schermo");lbIm.title="Tocca per ingrandire";
   }else{thumbs.hidden=true;box.classList.remove("has-thumbs");box.classList.remove("has-many");hint.hidden=true;
     lbIm.removeAttribute("role");lbIm.removeAttribute("tabindex");lbIm.removeAttribute("aria-label");lbIm.removeAttribute("title")}
   document.getElementById("lbImg").alt=el.getAttribute("data-alt")||name;
@@ -912,7 +916,7 @@ function openLb(el){
   lightbox.classList.add("open");lightbox.setAttribute("aria-hidden","false");
 }
 function closeLb(){closeLbFull();lightbox.classList.remove("open");lightbox.setAttribute("aria-hidden","true")}
-/* Fullscreen extra zoom: only for the used-manga gallery (has-thumbs) */
+/* Fullscreen extra zoom: used-manga gallery and Brescia shop photos (has-thumbs) */
 var lbFull=document.getElementById("lbFull");
 function openLbFull(){
   var box=document.getElementById("lbThumbs").parentNode,im=document.getElementById("lbImg");
