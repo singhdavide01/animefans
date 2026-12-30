@@ -1,0 +1,72 @@
+rules_version = '2';
+
+// AnimeFans — regole Firestore.
+// Incollare in Firebase Console > Firestore Database > Regole > Pubblica.
+// - members/{uid}: profilo pubblico (MAI email), scrive solo il proprietario.
+// - usernames/{nome}: unicita' username, lettura pubblica, crea solo il proprietario.
+// - votes/{settimana_uid}: scheda privata, la legge/scrive solo il votante.
+// - results/{settimana}: conteggi pubblici anonimi, scrivono gli utenti loggati.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function validProfile(d) {
+      return d.keys().hasOnly(['username','city','fav','colour','photoURL','createdAt','updatedAt'])
+        && d.username is string
+        && d.username.matches('^[A-Za-z0-9_.-]{3,20}$')
+        && d.city is string && d.city.size() <= 40
+        && d.fav is string && d.fav.size() >= 1 && d.fav.size() <= 80
+        && d.colour is string && d.colour.matches('^#[0-9a-fA-F]{6}$')
+        && d.photoURL is string && d.photoURL.size() <= 500
+        && (d.photoURL == '' || d.photoURL.matches('^https://.*'));
+    }
+
+    match /members/{uid} {
+      allow read: if true;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && validProfile(request.resource.data);
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /usernames/{name} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid','username','createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.username is string
+        && request.resource.data.username.lower() == name;
+      // merge-set sullo stesso username del proprietario (profilo aggiornato)
+      allow update: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid;
+      allow delete: if false;
+    }
+
+    match /votes/{ballotId} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+      allow create, update: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid','week','manga','updatedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && ballotId == request.resource.data.week + '_' + request.auth.uid
+        && request.resource.data.week.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.manga is string
+        && request.resource.data.manga.size() >= 1
+        && request.resource.data.manga.size() <= 80;
+      allow delete: if false;
+    }
+
+    match /results/{weekId} {
+      allow read: if true;
+      allow create, update: if signedIn()
+        && request.resource.data.keys().hasOnly(['week','counts','updatedAt'])
+        && request.resource.data.week == weekId
+        && weekId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.counts is map
+        && request.resource.data.counts.size() <= 100;
+      allow delete: if false;
+    }
+  }
+}
