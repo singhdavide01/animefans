@@ -161,11 +161,13 @@ h1 em{font-style:normal;color:var(--cyan-strong)}
 /* Trust bar */
 .trust{background:var(--ink);color:#eaf7fb}
 @media(prefers-color-scheme:dark){.trust{background:#04161f}}
-.trust-in{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;padding:16px 0}
-.trust div{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.trust-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:16px}
+.trust-in>div{display:flex;gap:8px;align-items:flex-start;padding:6px 0;min-width:0}
+.trust-in>div>span{min-width:0;overflow-wrap:break-word}
 .trust svg{flex:none;color:#37d0f2;margin-top:2px}
 .trust b{display:block;font-size:.9rem}
 .trust small{color:#b9d6e0;font-size:.8rem;line-height:1.35;display:block}
+@media(max-width:560px){.trust-in{gap:8px 12px;padding:14px 12px}.trust b{font-size:.85rem}.trust small{font-size:.76rem}}
 @media(min-width:900px){.trust-in{grid-template-columns:repeat(4,1fr)}}
 /* Sections */
 section.block{padding:11px 0 8px}
