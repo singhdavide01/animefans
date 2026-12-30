@@ -1,5 +1,6 @@
 # Changelog
 
+- style(site): center Google logo and buttons in panel — Google badge/logo, heading, explanatory text, both Google buttons (official GIS rendered and fallback) and privacy note are now centered attractively in the middle of the Google panel with balanced spacing, on desktop and mobile (small centered badge on phones instead of hidden). CSS/layout only; account/Google logic, IDs and Client ID untouched.
 - feat(site): create or connect account with Google — Google panel now explicitly offers both: 'Crea account con Google' for new people (creates the AnimeFans account from their existing Google account, name/photo, email private) and 'Già registrato? Collegati con Google' for existing members. Both use the same official Google Identity Services flow (signup_with / signin_with buttons); returning sign-in recognised by Google sub or by the email of an existing email+password account connects to that account preserving username, votes and password, with no duplicate member. Toasts distinguish new ('Account creato con Google, benvenuto…') from returning ('Bentornato… Sei collegato con Google.').
 - style(site): more attractive account and Google panels
 - feat(site): separate Google panel beside account popup
