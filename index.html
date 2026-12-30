@@ -182,6 +182,11 @@ h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0;letter-spacing:-.02em}
 .price-row{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .price{font-weight:800;font-size:1.05rem}
 .price.ask{font-size:.85rem;color:var(--cyan-strong)}
+.avail{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;width:fit-content}
+.avail.now{background:#0a7a42;color:#fff}
+.avail.order{background:var(--cyan-soft);color:var(--cyan-strong);border:1px solid var(--line)}
+.card.used{border:2px solid #0a7a42}
+.price small{display:block;font-size:.68rem;font-weight:600;color:var(--muted);line-height:1.35;max-width:11rem}
 .add{border:0;background:var(--cyan);color:#fff;font-weight:700;border-radius:999px;padding:9px 16px;font-size:.88rem}
 .add:hover{background:var(--cyan-strong)}
 .add.ask{background:transparent;border:2px solid var(--cyan);color:var(--cyan-strong);text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
@@ -409,17 +414,32 @@ footer ul a:hover{color:#37d0f2}
   <!-- TRUST BAR -->
   <div class="trust">
     <div class="wrap trust-in">
-      <div><span aria-hidden="true" style="color:#37d0f2;font-weight:800;font-size:1.15rem;line-height:1.2">€</span><span><b>Prezzi in euro, chiari</b><small>Manga a €10,00, cosplay da €20,00</small></span></div>
+      <div><span aria-hidden="true" style="color:#37d0f2;font-weight:800;font-size:1.15rem;line-height:1.2">€</span><span><b>Prezzi in euro, chiari</b><small>Usati disponibili da €3,00 · catalogo su ordinazione, prezzo confermato prima del pagamento</small></span></div>
       <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><span><b>Contatti veri</b><small>Scrivici o chiamaci: rispondiamo noi</small></span></div>
       <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span><b>Radici a Brescia</b><small>I negozi manga della città, in una lista</small></span></div>
       <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21C7 16.5 3 13.3 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3c0 4-4 7.2-9 11.7z"/></svg><span><b>Fatto da fan</b><small>Autentico, senza fuffa: solo ciò che amiamo</small></span></div>
     </div>
   </div>
 
+  <!-- DISPONIBILI SUBITO: USATO REALE -->
+  <section class="block wrap" id="usati">
+    <div class="sec-head">
+      <div><h2>Disponibili subito · Usato</h2><p>Questi volumi li abbiamo <strong>davvero a Brescia</strong>: sono di seconda mano, <strong>usati e tenuti bene</strong>, pronti subito. Tutto il resto del catalogo è <strong>su ordinazione</strong>: lo procuriamo per te e confermiamo il prezzo finale prima che tu paghi.</p></div>
+      <span class="count">4 volumi veri</span>
+    </div>
+    <div class="grid">
+      <article class="card used"><div class="ph"><img src="https://www.animefans.it/Tokyo-revengers-vol-1.jpg" alt="Copertina di Tokyo Revengers vol. 1" loading="lazy"></div><div class="card-body"><span class="avail now">Disponibile subito</span><span class="tag">Manga · Usato, tenuto bene</span><h3>Tokyo Revengers vol. 1</h3><p class="desc">Seconda mano, tenuto bene. Ritiro a Brescia o spedizione da confermare.</p><div class="price-row"><span class="price">€4,00</span><button class="add" type="button" data-add="Tokyo Revengers vol. 1 (usato)" data-price="4" data-img="https://www.animefans.it/Tokyo-revengers-vol-1.jpg">Aggiungi</button></div></div></article>
+      <article class="card used"><div class="ph"><img src="https://www.animefans.it/Tokyo-revengers-vol-1.jpg" alt="Copertina della serie Tokyo Revengers" loading="lazy"></div><div class="card-body"><span class="avail now">Disponibile subito</span><span class="tag">Manga · Usato, tenuto bene</span><h3>Tokyo Revengers vol. 18</h3><p class="desc">Seconda mano, tenuto bene. Ritiro a Brescia o spedizione da confermare.</p><div class="price-row"><span class="price">€4,00</span><button class="add" type="button" data-add="Tokyo Revengers vol. 18 (usato)" data-price="4" data-img="https://www.animefans.it/Tokyo-revengers-vol-1.jpg">Aggiungi</button></div></div></article>
+      <article class="card used"><div class="ph"><img src="https://www.animefans.it/chainsaw%20man.jpg" alt="Copertina della serie Chainsaw Man" loading="lazy"></div><div class="card-body"><span class="avail now">Disponibile subito</span><span class="tag">Manga · Usato, tenuto bene</span><h3>Chainsaw Man vol. 3</h3><p class="desc">Seconda mano, tenuto bene. Ritiro a Brescia o spedizione da confermare.</p><div class="price-row"><span class="price">€3,50</span><button class="add" type="button" data-add="Chainsaw Man vol. 3 (usato)" data-price="3.5" data-img="https://www.animefans.it/chainsaw%20man.jpg">Aggiungi</button></div></div></article>
+      <article class="card used"><div class="ph"><img src="https://www.animefans.it/lastGame.jpg" alt="Copertina della serie Last Game" loading="lazy"></div><div class="card-body"><span class="avail now">Disponibile subito</span><span class="tag">Manga · Usato, tenuto bene</span><h3>Last Game vol. 6</h3><p class="desc">Seconda mano, tenuto bene. Ritiro a Brescia o spedizione da confermare.</p><div class="price-row"><span class="price">€3,00</span><button class="add" type="button" data-add="Last Game vol. 6 (usato)" data-price="3" data-img="https://www.animefans.it/lastGame.jpg">Aggiungi</button></div></div></article>
+      <article class="card used"><div class="ph"><img src="https://www.animefans.it/Tokyo-revengers-vol-1.jpg" alt="Copertina della serie Tokyo Revengers" loading="lazy"></div><div class="card-body"><span class="avail now">Disponibile subito · Pacchetto</span><span class="tag">4 manga usati, tenuti bene</span><h3>Tutti e 4 insieme</h3><p class="desc">Tokyo Revengers vol. 1 e 18, Chainsaw Man vol. 3, Last Game vol. 6. Invece di €14,50.</p><div class="price-row"><span class="price">€12,00</span><button class="add" type="button" data-add="Pacchetto 4 manga usati (Tokyo Revengers 1+18, Chainsaw Man 3, Last Game 6)" data-price="12" data-img="https://www.animefans.it/Tokyo-revengers-vol-1.jpg">Aggiungi</button></div></div></article>
+    </div>
+  </section>
+
   <!-- MANGA -->
   <section class="block wrap" id="manga">
     <div class="sec-head">
-      <div><h2>Manga</h2><p>Il catalogo AnimeFans: tutti i titoli del catalogo, la maggior parte a <strong>€10,00</strong>. Aggiungi al carrello e ordina dal sito: vai alla cassa e salviamo il tuo ordine. Tocca una copertina per vederla in grande.</p></div>
+      <div><h2>Manga</h2><p>Il catalogo AnimeFans, <strong>su ordinazione</strong>: scegli il titolo, ordina dal sito e noi lo procuriamo per te. I prezzi mostrati sono <strong>indicativi (circa €10)</strong>: il prezzo finale te lo confermiamo sempre <strong>prima che tu paghi</strong>. Tocca una copertina per vederla in grande.</p></div>
       <span class="count" id="mangaCount"></span>
     </div>
     <div class="grid" id="mangaGrid"></div>
@@ -430,7 +450,7 @@ footer ul a:hover{color:#37d0f2}
   <!-- FIGURINE -->
   <section class="block wrap" id="figurine">
     <div class="sec-head">
-      <div><h2>Figurine e toys</h2><p>Le figurine dei tuoi personaggi preferiti. Il prezzo dipende dal pezzo: chiedicelo e ti rispondiamo subito.</p></div>
+      <div><h2>Figurine e toys</h2><p>Le figurine dei tuoi personaggi preferiti, <strong>su ordinazione</strong>: le procuriamo per te. Il prezzo dipende dal pezzo: chiedicelo e te lo confermiamo prima che tu paghi.</p></div>
       <span class="count" id="figCount"></span>
     </div>
     <div class="chips" id="figChips" role="group" aria-label="Filtra figurine per serie"></div>
@@ -441,7 +461,7 @@ footer ul a:hover{color:#37d0f2}
   <!-- COSPLAY -->
   <section class="block wrap" id="cosplay">
     <div class="sec-head">
-      <div><h2>Cosplay</h2><p>Costumi di qualità, tessuto traspirante. E sotto, il cosplay dal vivo della community.</p></div>
+      <div><h2>Cosplay</h2><p>Costumi di qualità, tessuto traspirante, <strong>su ordinazione</strong>: prezzi indicativi, prezzo finale confermato prima del pagamento. E sotto, il cosplay dal vivo della community.</p></div>
       <span class="count" id="cosCount"></span>
     </div>
     <div class="chips" id="cosChips" role="group" aria-label="Filtra cosplay per serie"></div>
@@ -657,7 +677,7 @@ footer ul a:hover{color:#37d0f2}
     <button class="icon-btn acc-close" id="checkoutClose" aria-label="Chiudi la cassa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     <div id="checkoutFormWrap">
       <h2>Completa l'ordine</h2>
-      <p class="co-note">Il pagamento online non è ancora attivo: questo è un <strong>ordine-richiesta</strong>. AnimeFans ti ricontatta per confermare disponibilità, totale finale (prezzi di catalogo da confermare) e come pagare.</p>
+      <p class="co-note">Il pagamento online non è ancora attivo: questo è un <strong>ordine-richiesta</strong>. I volumi <strong>usati disponibili subito</strong> hanno il prezzo già fissato; tutto il resto è <strong>su ordinazione</strong>: lo procuriamo per te e ti confermiamo disponibilità e <strong>prezzo finale prima che tu paghi</strong> — i prezzi di catalogo sono solo indicativi.</p>
       <div class="co-summary" id="coSummary"></div>
       <p class="co-error" id="coError" hidden></p>
       <form id="checkoutForm" novalidate>
@@ -745,10 +765,10 @@ function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&
 /* Manga grid + search + show more */
 var mangaGrid=document.getElementById("mangaGrid"),shown=12,query="";
 function mangaCard(m){
-  var price=m[2]?'<span class="price">'+eur(m[2])+'</span><button class="add" type="button" data-add="'+esc(m[0])+'" data-price="'+m[2]+'" data-img="'+m[1]+'">Aggiungi</button>'
+  var price=m[2]?'<span class="price">circa '+eur(m[2])+'<small>prezzo finale confermato prima del pagamento</small></span><button class="add" type="button" data-add="'+esc(m[0])+' (su ordinazione)" data-price="'+m[2]+'" data-img="'+m[1]+'">Aggiungi</button>'
     :'<span class="price ask">Prezzo su richiesta</span><a class="add ask" href="mailto:anifansfeedback@gmail.com?subject='+encodeURIComponent("Prezzo manga: "+m[0])+'">Chiedi il prezzo</a>';
   return '<article class="card" data-lb data-kind="manga" data-name="'+esc(m[0])+'" data-series="Manga" data-img="'+esc(m[1])+'" data-price="'+(m[2]||"")+'" role="button" tabindex="0" aria-label="Ingrandisci la copertina di '+esc(m[0])+'"><div class="ph"><img src="'+m[1]+'" alt="Copertina di '+esc(m[0])+'" loading="lazy"></div>'+
-  '<div class="card-body"><span class="tag">Manga</span><h3>'+esc(m[0])+'</h3>'+
+  '<div class="card-body"><span class="avail order">Su ordinazione</span><span class="tag">Manga</span><h3>'+esc(m[0])+'</h3>'+
   '<div class="price-row">'+price+'</div></div></article>';
 }
 function renderManga(){
@@ -786,7 +806,7 @@ function makeChips(elId,items,getSeries,onPick){
 var figFilter="Tutte",figShown=12;
 function figCard(f){
   return '<article class="card"><div class="ph square" data-lb data-name="'+esc(f[0])+'" data-series="'+esc(f[2])+'" data-img="'+f[1]+'" data-kind="figurina" role="button" tabindex="0" aria-label="Ingrandisci '+esc(f[0])+'"><img src="'+f[1]+'" alt="Figurina di '+esc(f[0])+'" loading="lazy"></div>'+
-  '<div class="card-body"><span class="tag">'+esc(f[2])+'</span><h3>'+esc(f[0])+'</h3>'+
+  '<div class="card-body"><span class="avail order">Su ordinazione</span><span class="tag">'+esc(f[2])+'</span><h3>'+esc(f[0])+'</h3>'+
   '<div class="price-row"><span class="price ask">Prezzo su richiesta</span>'+
   '<a class="add ask" href="'+mailAsk("figurina",f[0],f[2])+'">Chiedi il prezzo</a></div></div></article>';
 }
@@ -803,16 +823,16 @@ renderFigs();
 var cosFilter="Tutte",cosShown=8;
 function cosSeries(c){return c[2].split(" · ")[0]}
 function cosCard(c){
-  var price=c[3]?'<span class="price">'+eur(c[3])+'</span><button class="add" type="button" data-add="'+esc(c[0])+'" data-price="'+c[3]+'" data-img="'+c[1]+'">Aggiungi</button>'
+  var price=c[3]?'<span class="price">circa '+eur(c[3])+'<small>prezzo finale confermato prima del pagamento</small></span><button class="add" type="button" data-add="'+esc(c[0])+' (su ordinazione)" data-price="'+c[3]+'" data-img="'+c[1]+'">Aggiungi</button>'
     :'<span class="price ask">Prezzo su richiesta</span><a class="add ask" href="'+mailAsk("cosplay",c[0],cosSeries(c))+'">Chiedi il prezzo</a>';
   return '<article class="card"><div class="ph" data-lb data-name="'+esc(c[0])+'" data-series="'+esc(cosSeries(c))+'" data-img="'+c[1]+'" data-kind="cosplay" data-price="'+(c[3]||"")+'" role="button" tabindex="0" aria-label="Ingrandisci '+esc(c[0])+'"><img src="'+c[1]+'" alt="'+esc(c[0])+'" loading="lazy"></div>'+
-  '<div class="card-body"><span class="tag">'+esc(cosSeries(c))+'</span><h3>'+esc(c[0])+'</h3><p class="desc">'+esc(c[2])+'</p>'+
+  '<div class="card-body"><span class="avail order">Su ordinazione</span><span class="tag">'+esc(cosSeries(c))+'</span><h3>'+esc(c[0])+'</h3><p class="desc">'+esc(c[2])+'</p>'+
   '<div class="price-row">'+price+'</div></div></article>';
 }
 function renderCos(){
   var list=COSPLAY.filter(function(c){return cosFilter==="Tutte"||cosSeries(c)===cosFilter});
   document.getElementById("cosGrid").innerHTML=list.slice(0,cosShown).map(cosCard).join("");
-  document.getElementById("cosCount").textContent=list.length+" costumi · da €20,00";
+  document.getElementById("cosCount").textContent=list.length+" costumi · su ordinazione, circa da €20,00";
   document.getElementById("moreCosBtn").style.display=cosShown<list.length?"":"none";
 }
 makeChips("cosChips",COSPLAY,cosSeries,function(v){cosFilter=v;cosShown=8;renderCos()});
@@ -834,13 +854,13 @@ function openLb(el){
     mail.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(name+" "+series.split(" · ").pop()+" Brescia");
     mail.textContent="Indicazioni su Google Maps";mail.target="_blank";mail.rel="noopener";
   }else if(kind==="manga"){
-    document.getElementById("lbDesc").textContent="Manga · "+(price?eur(parseFloat(price)):"Prezzo su richiesta");
+    document.getElementById("lbDesc").textContent="Manga · Su ordinazione · "+(price?"circa "+eur(parseFloat(price))+" · prezzo finale confermato prima del pagamento":"Prezzo su richiesta");
     mail.href=mailAsk("manga",name,"catalogo AnimeFans");
     mail.textContent=price?"Chiedi disponibilità":"Chiedi il prezzo";
-    if(price){add.hidden=false;add.setAttribute("data-add",name);add.setAttribute("data-price",price);add.setAttribute("data-img",el.getAttribute("data-img"))}
+    if(price){add.hidden=false;add.setAttribute("data-add",name+" (su ordinazione)");add.setAttribute("data-price",price);add.setAttribute("data-img",el.getAttribute("data-img"))}
     vote.hidden=false;vote.setAttribute("data-vote-manga",name);
   }else{
-    document.getElementById("lbDesc").textContent=series+(price?" · "+eur(parseFloat(price)):" · Prezzo su richiesta");
+    document.getElementById("lbDesc").textContent=series+" · Su ordinazione"+(price?" · circa "+eur(parseFloat(price))+" · prezzo finale confermato prima del pagamento":" · Prezzo su richiesta");
     mail.href=mailAsk(kind,name,series);
     mail.textContent=price?"Chiedi disponibilità":"Chiedi il prezzo";
   }
