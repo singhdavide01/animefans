@@ -122,6 +122,22 @@ service cloud.firestore {
         && d.payment.status == 'non_pagato';
     }
 
+    // Contatore visite anonimo: stats/{YYYY-MM-DD} = {date, count}.
+    // Chiunque puo' incrementare di 1 (una volta al giorno per browser,
+    // lato client); lettura pubblica dei soli conteggi giornalieri.
+    match /stats/{dayId} {
+      allow read: if true;
+      allow create: if dayId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.keys().hasOnly(['date','count'])
+        && request.resource.data.date == dayId
+        && request.resource.data.count == 1;
+      allow update: if dayId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.keys().hasOnly(['date','count'])
+        && request.resource.data.date == dayId
+        && request.resource.data.count == resource.data.count + 1;
+      allow delete: if false;
+    }
+
     match /orders/{orderId} {
       // Solo il proprietario dell'ordine puo' leggerlo (get e query
       // where uid == proprio uid). Nessun altro cliente vede ordini altrui.
