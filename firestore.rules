@@ -46,7 +46,12 @@ service cloud.firestore {
     }
 
     match /votes/{ballotId} {
-      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+      // get (not list) of one's own ballot, including before it exists:
+      // resource is null for a missing doc, so keying the check on
+      // resource.data.uid denied every first vote's transaction read.
+      allow get: if signedIn()
+        && ballotId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}_' + request.auth.uid + '$');
+      allow list: if false;
       allow create, update: if signedIn()
         && request.resource.data.keys().hasOnly(['uid','week','manga','updatedAt'])
         && request.resource.data.uid == request.auth.uid

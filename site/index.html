@@ -267,8 +267,10 @@ footer ul a:hover{color:#37d0f2}
 .total{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin-bottom:6px}
 .drawer-foot p{color:var(--muted);font-size:.83rem;line-height:1.5;margin:0 0 14px}
 .drawer-foot .btn{width:100%;justify-content:center}
-.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:999px;font-weight:600;font-size:.92rem;z-index:70;transition:transform .25s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
+/* Toast: fixed dark background in BOTH colour schemes (var(--ink) is near-white in
+   dark mode, which made white toast text invisible: blank white popup). */
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#0b2530;color:#fff;border:2px solid var(--cyan);padding:13px 20px;border-radius:999px;font-weight:700;font-size:.95rem;line-height:1.4;z-index:120;opacity:0;visibility:hidden;pointer-events:none;transition:transform .25s,opacity .25s,visibility .25s;box-shadow:0 14px 36px rgba(0,0,0,.4);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 
 /* Figurine/cosplay interactivity */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
@@ -751,10 +753,15 @@ document.addEventListener("click",function(e){
   var el=e.target.closest("[data-lb]");if(el)openLb(el);
 });
 document.getElementById("lbAdd").addEventListener("click",closeLb);
-document.getElementById("lbVote").addEventListener("click",function(){
+document.getElementById("lbVote").addEventListener("click",function(e){
+  e.preventDefault();
   var name=this.getAttribute("data-vote-manga"),search=document.getElementById("voteSearch"),select=document.getElementById("voteSelect");
   closeLb();
   if(search&&select){search.value="";search.dispatchEvent(new Event("input",{bubbles:true}));select.value=name;select.dispatchEvent(new Event("change",{bubbles:true}))}
+  /* Vote directly (logged in) with a visible confirmation; the community
+     handler explains/opens the account popup when not logged in. */
+  if(name&&typeof window.AnimeFansVote==="function"){window.AnimeFansVote(name)}
+  else if(name){toast("Manga selezionato: "+name+". Premi \"Vota questo manga\" nella sezione Community per confermare il voto.")}
 });
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape")closeLb();
@@ -777,7 +784,7 @@ document.getElementById("cartBtn").addEventListener("click",function(){openCart(
 document.getElementById("closeCart").addEventListener("click",function(){openCart(false)});
 overlay.addEventListener("click",function(){openCart(false)});
 var toastTimer;
-function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2400)}
+function toast(msg){var t=document.getElementById("toast");t.textContent=String(msg||"").trim()||"Fatto.";t.classList.remove("show");void t.offsetWidth;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3600)}
 function renderCart(){
   var names=Object.keys(cart),box=document.getElementById("cartItems"),total=0,count=0;
   if(!names.length){box.innerHTML='<p class="empty">Il carrello è vuoto.<br>Aggiungi un manga o un costume dal catalogo.</p>'}
@@ -1008,7 +1015,7 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
   }
   function fbError(e){
     var code=(e&&e.code)||"";
-    if(code==="permission-denied"||code==="firestore/permission-denied")return "Database non ancora attivo: il proprietario deve pubblicare le regole Firestore in Firebase, poi riprova.";
+    if(code==="permission-denied"||code==="firestore/permission-denied")return "Operazione non registrata: permesso negato dal database. Riprova; se continua, il proprietario deve aggiornare le regole Firestore in Firebase.";
     if(code==="auth/email-already-in-use")return "Email già registrata: accedi con email e password, oppure collegati con Google.";
     if(code==="auth/invalid-credential"||code==="auth/wrong-password"||code==="auth/user-not-found")return "Email o password non corretti: riprova, o usa \"Password dimenticata?\".";
     if(code==="auth/weak-password")return "La password deve avere almeno 6 caratteri.";
@@ -1099,19 +1106,36 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
   async function castSharedVote(manga,silent){
     var ballotRef=fbDb.collection("votes").doc(week.key+"_"+fbUser.uid);
     var resultsRef=fbDb.collection("results").doc(week.key);
-    await fbDb.runTransaction(async function(tx){
-      var ballotSnap=await tx.get(ballotRef);
-      var resultsSnap=await tx.get(resultsRef);
-      var old=ballotSnap.exists?(ballotSnap.data().manga||""):"";
-      var counts=resultsSnap.exists?(resultsSnap.data().counts||{}):{};
-      var next=applyVoteChange(counts,old,manga);
-      tx.set(ballotRef,{uid:fbUser.uid,week:week.key,manga:manga,
-        updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-      tx.set(resultsRef,{week:week.key,counts:next,
-        updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-    });
+    var nextCounts=null;
+    async function run(readBallot){
+      await fbDb.runTransaction(async function(tx){
+        var old=myBallot||"";
+        if(readBallot){
+          var ballotSnap=await tx.get(ballotRef);
+          old=ballotSnap.exists?(ballotSnap.data().manga||""):"";
+        }
+        var resultsSnap=await tx.get(resultsRef);
+        var counts=resultsSnap.exists?(resultsSnap.data().counts||{}):{};
+        nextCounts=applyVoteChange(counts,old,manga);
+        tx.set(ballotRef,{uid:fbUser.uid,week:week.key,manga:manga,
+          updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+        tx.set(resultsRef,{week:week.key,counts:nextCounts,
+          updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      });
+    }
+    try{
+      await run(true);
+    }catch(e){
+      /* Older published rules deny reading a ballot document that does not
+         exist yet (resource is null), which silently blocked every first
+         vote. Retry without reading the ballot, using the locally known
+         pick as the old vote; ballot/results writes are allowed. */
+      if(e&&e.code==="permission-denied"){await run(false)}
+      else throw e;
+    }
     myBallot=manga;
-    if(!silent)toast("Voto registrato: "+manga);
+    if(nextCounts)sharedCounts=nextCounts;
+    if(!silent)toast("✅ Voto registrato: "+manga+" — grazie! La classifica è aggiornata qui sotto.");
     renderCommunity();
   }
   function initFirebase(){
@@ -1299,20 +1323,35 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
   document.getElementById("logoutBtn").addEventListener("click",doLogout);
   voteSearch.addEventListener("input",renderVoteOptions);
   voteSelect.addEventListener("change",updateGithub);
-  document.getElementById("voteBtn").addEventListener("click",async function(){
-    if(!voteSelect.value){toast("Scegli un manga dal catalogo");return}
+  var voting=false;
+  async function voteForManga(manga){
+    manga=canonicalManga(manga);
+    if(!manga||!MANGA.some(function(m){return m[0]===manga})){toast("Scegli un manga dal catalogo per votare.");return false}
+    if(voting){toast("Voto in registrazione, un attimo…");return false}
+    if(voteSelect.value!==manga){voteSearch.value="";renderVoteOptions();voteSelect.value=manga;updateGithub()}
     if(fbUser){
-      if(!requireFb())return;
-      try{await castSharedVote(voteSelect.value,false)}
-      catch(e){toast(fbError(e))}
-      return;
+      if(!requireFb())return false;
+      voting=true;
+      var btn=document.getElementById("voteBtn"),label=btn.textContent;
+      btn.disabled=true;btn.textContent="Registrazione voto…";
+      toast("Registrazione del voto per "+manga+"…");
+      try{await castSharedVote(manga,false);return true}
+      catch(e){toast("❌ Voto non registrato per "+manga+": "+fbError(e));return false}
+      finally{voting=false;btn.disabled=false;btn.textContent=label}
     }
     var me=legacyMember();
-    if(!me){toast("Prima crea il tuo account o accedi");openAccount(true);return}
-    votes[week.key][me.username.toLowerCase()]=voteSelect.value;
+    if(!me){
+      toast("Per votare "+manga+" crea prima il tuo account o accedi: ci vogliono pochi secondi.");
+      openAccount(true);return false;
+    }
+    votes[week.key][me.username.toLowerCase()]=manga;
     save(LS_VOTES,votes);renderCommunity();
-    toast("Voto registrato su questo dispositivo: crea un account condiviso per farlo contare ovunque.");
-  });
+    toast("✅ Voto registrato su questo dispositivo: "+manga+". Crea un account condiviso per farlo contare ovunque.");
+    return true;
+  }
+  /* Used by the manga lightbox "Vota questo manga" button (outside this scope). */
+  window.AnimeFansVote=voteForManga;
+  document.getElementById("voteBtn").addEventListener("click",function(){voteForManga(voteSelect.value)});
   renderVoteOptions();renderCommunity();loadGithubVotes();tickCountdown();setInterval(tickCountdown,1000);
   initFirebase();
 })();
