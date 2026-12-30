@@ -6,6 +6,8 @@ rules_version = '2';
 // - usernames/{nome}: unicita' username, lettura pubblica, crea solo il proprietario.
 // - votes/{settimana_uid}: scheda privata, la legge/scrive solo il votante.
 // - results/{settimana}: conteggi pubblici anonimi, scrivono gli utenti loggati.
+//   firstAt (opzionale): {manga: epoch ms} di quando il conteggio e' passato
+//   da 0 a 1; a parita' di voti sta sopra chi e' stato votato prima.
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -66,11 +68,14 @@ service cloud.firestore {
     match /results/{weekId} {
       allow read: if true;
       allow create, update: if signedIn()
-        && request.resource.data.keys().hasOnly(['week','counts','updatedAt'])
+        && request.resource.data.keys().hasOnly(['week','counts','firstAt','updatedAt'])
         && request.resource.data.week == weekId
         && weekId.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
         && request.resource.data.counts is map
-        && request.resource.data.counts.size() <= 100;
+        && request.resource.data.counts.size() <= 100
+        && (!('firstAt' in request.resource.data)
+          || (request.resource.data.firstAt is map
+            && request.resource.data.firstAt.size() <= 100));
       allow delete: if false;
     }
   }
