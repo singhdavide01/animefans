@@ -824,7 +824,7 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
   function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}}
   var legacyMembers=load(LS_MEMBERS,{}),votes=load(LS_VOTES,{}),legacySession=load(LS_SESSION,"");
   var githubVotes={},githubLoaded=false,githubFailed=false;
-  var fbAuth=null,fbDb=null,fbUser=null,fbProfile=null,sharedMembers=[],sharedCounts={},myBallot="",fbReady=false,pendingGoogleCredential=null;
+  var fbAuth=null,fbDb=null,fbUser=null,fbProfile=null,sharedMembers=[],sharedCounts={},sharedFirstAt={},myBallot="",fbReady=false,pendingGoogleCredential=null;
   function mondayOf(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());var day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return x}
   function fmt(d){return d.toLocaleDateString("it-IT",{day:"numeric",month:"long"})}
   function weekInfo(now){
@@ -902,17 +902,46 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
     if(newManga&&oldManga!==newManga)out[newManga]=(out[newManga]||0)+1;
     return out;
   }
+  /* Pure first-voted math (tested headless): firstAt[manga] is the epoch ms
+     when that manga's shared count went 0 -> 1 this week. It is preserved
+     while the count stays above 0 and dropped when the count falls to 0,
+     so a manga that re-enters later gets a fresh, later time. A manga that
+     already had votes before firstAt existed keeps no timestamp (unknown),
+     rather than inventing one. */
+  function applyFirstAtChange(firstAt,prevCounts,nextCounts,nowMs){
+    var out={};
+    Object.keys(nextCounts||{}).forEach(function(k){
+      if(!(Number(nextCounts[k])>0))return;
+      if(!(Number((prevCounts||{})[k])>0)){out[k]=nowMs;return}
+      var t=Number((firstAt||{})[k]);
+      if(isFinite(t)&&t>0)out[k]=t;
+    });
+    return out;
+  }
   function ranking(){
     var byManga={};
-    function entry(manga){if(!byManga[manga])byManga[manga]={manga:manga,shared:0,local:0,github:0,total:0};return byManga[manga]}
+    function entry(manga){if(!byManga[manga])byManga[manga]={manga:manga,shared:0,local:0,github:0,total:0,firstAt:null};return byManga[manga]}
     Object.keys(sharedCounts).forEach(function(m){entry(canonicalManga(m)).shared+=Number(sharedCounts[m])||0});
+    Object.keys(sharedFirstAt).forEach(function(m){
+      var t=Number(sharedFirstAt[m]);
+      if(isFinite(t)&&t>0){var e=entry(canonicalManga(m));if(e.firstAt===null||t<e.firstAt)e.firstAt=t}
+    });
     Object.keys(votes[week.key]).forEach(function(u){entry(canonicalManga(votes[week.key][u])).local++});
     Object.keys(githubVotes).forEach(function(manga){entry(manga).github+=githubVotes[manga]});
-    /* Winner first: most votes at the top, descending; ties alphabetical
-       A-Z; manga with no votes are not shown in the ranking. */
+    /* Winner first: most votes at the top, descending. Tie-break chosen by
+       the owner: at equal votes, the manga voted first (earliest shared
+       firstAt) ranks above; then alphabetical A-Z. Local legacy and GitHub
+       votes carry no firstAt timestamp, so at equal votes they rank after
+       timestamped shared manga and A-Z among themselves. Manga with no
+       votes are not shown in the ranking. */
     return Object.keys(byManga).map(function(manga){var r=byManga[manga];r.total=r.shared+r.local+r.github;return r})
       .filter(function(r){return r.total>0})
-      .sort(function(a,b){return b.total-a.total||a.manga.localeCompare(b.manga,"it",{sensitivity:"base",numeric:true})});
+      .sort(function(a,b){
+        if(b.total!==a.total)return b.total-a.total;
+        var ta=a.firstAt===null?Infinity:a.firstAt,tb=b.firstAt===null?Infinity:b.firstAt;
+        if(ta!==tb)return ta-tb;
+        return a.manga.localeCompare(b.manga,"it",{sensitivity:"base",numeric:true});
+      });
   }
   function allMembers(){
     var seen={},list=[];
@@ -1111,35 +1140,51 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
   async function castSharedVote(manga,silent){
     var ballotRef=fbDb.collection("votes").doc(week.key+"_"+fbUser.uid);
     var resultsRef=fbDb.collection("results").doc(week.key);
-    var nextCounts=null;
-    async function run(readBallot){
+    var nextCounts=null,nextFirstAt=null,usedFirstAt=false,knownOld=null;
+    async function run(readBallot,withFirstAt){
       await fbDb.runTransaction(async function(tx){
-        var old=myBallot||"";
+        var old=knownOld!==null?knownOld:(myBallot||"");
         if(readBallot){
           var ballotSnap=await tx.get(ballotRef);
           old=ballotSnap.exists?(ballotSnap.data().manga||""):"";
+          knownOld=old;
         }
         var resultsSnap=await tx.get(resultsRef);
-        var counts=resultsSnap.exists?(resultsSnap.data().counts||{}):{};
+        var data=resultsSnap.exists?(resultsSnap.data()||{}):{};
+        var counts=data.counts||{};
         nextCounts=applyVoteChange(counts,old,manga);
+        nextFirstAt=applyFirstAtChange(data.firstAt||{},counts,nextCounts,Date.now());
         tx.set(ballotRef,{uid:fbUser.uid,week:week.key,manga:manga,
           updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-        tx.set(resultsRef,{week:week.key,counts:nextCounts,
-          updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+        var resultDoc={week:week.key,counts:nextCounts,
+          updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+        if(withFirstAt)resultDoc.firstAt=nextFirstAt;
+        tx.set(resultsRef,resultDoc);
       });
+      usedFirstAt=withFirstAt;
     }
+    /* Fallback chain, so voting never breaks while the owner has not yet
+       republished firestore.rules: older rules may deny (a) reading a
+       ballot document that does not exist yet (resource is null), which
+       silently blocked every first vote, and/or (b) the new firstAt field
+       on results. Transactions are atomic, so a denied attempt writes
+       nothing and retrying is safe: first without the ballot read (using
+       the ballot pick captured above, or the locally known pick, as the
+       old vote), then also without firstAt. */
     try{
-      await run(true);
+      await run(true,true);
     }catch(e){
-      /* Older published rules deny reading a ballot document that does not
-         exist yet (resource is null), which silently blocked every first
-         vote. Retry without reading the ballot, using the locally known
-         pick as the old vote; ballot/results writes are allowed. */
-      if(e&&e.code==="permission-denied"){await run(false)}
-      else throw e;
+      if(!e||e.code!=="permission-denied")throw e;
+      try{
+        await run(false,true);
+      }catch(e2){
+        if(!e2||e2.code!=="permission-denied")throw e2;
+        await run(false,false);
+      }
     }
     myBallot=manga;
     if(nextCounts)sharedCounts=nextCounts;
+    if(usedFirstAt&&nextFirstAt)sharedFirstAt=nextFirstAt;
     if(!silent)toast("✅ Voto registrato: "+manga+" — grazie! La classifica è aggiornata qui sotto.");
     renderCommunity();
   }
@@ -1158,6 +1203,7 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
     },function(){/* regole non pubblicate: muro locale resta visibile */});
     fbDb.collection("results").doc(week.key).onSnapshot(function(snap){
       sharedCounts=snap.exists?(snap.data().counts||{}):{};
+      sharedFirstAt=snap.exists?(snap.data().firstAt||{}):{};
       renderCommunity();
     },function(){});
     fbAuth.getRedirectResult().then(function(result){
