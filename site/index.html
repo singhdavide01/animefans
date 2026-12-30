@@ -836,11 +836,14 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
   var week=weekInfo(new Date());
   if(!votes[week.key])votes[week.key]={};
   var favSelect=document.getElementById("favManga"),voteSelect=document.getElementById("voteSelect"),voteSearch=document.getElementById("voteSearch");
-  favSelect.innerHTML=MANGA.map(function(m){return '<option value="'+esc(m[0])+'">'+esc(m[0])+'</option>'}).join("");
+  /* Manga picker lists (favourite + vote) are alphabetical A-Z, unlike the
+     catalogue order: Berserk near the top, Tower Dungeon near the bottom. */
+  var MANGA_AZ=MANGA.slice().sort(function(a,b){return a[0].localeCompare(b[0],"it",{sensitivity:"base",numeric:true})});
+  favSelect.innerHTML=MANGA_AZ.map(function(m){return '<option value="'+esc(m[0])+'">'+esc(m[0])+'</option>'}).join("");
   document.getElementById("haFav").innerHTML=favSelect.innerHTML;
   function renderVoteOptions(){
     var q=voteSearch.value.trim().toLowerCase(),current=voteSelect.value;
-    var list=MANGA.filter(function(m){return m[0].toLowerCase().indexOf(q)>-1});
+    var list=MANGA_AZ.filter(function(m){return m[0].toLowerCase().indexOf(q)>-1});
     voteSelect.innerHTML=list.map(function(m){return '<option value="'+esc(m[0])+'">'+esc(m[0])+'</option>'}).join("");
     if(list.some(function(m){return m[0]===current}))voteSelect.value=current;
     else if(list.length)voteSelect.value=list[0][0];
@@ -905,9 +908,11 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
     Object.keys(sharedCounts).forEach(function(m){entry(canonicalManga(m)).shared+=Number(sharedCounts[m])||0});
     Object.keys(votes[week.key]).forEach(function(u){entry(canonicalManga(votes[week.key][u])).local++});
     Object.keys(githubVotes).forEach(function(manga){entry(manga).github+=githubVotes[manga]});
+    /* Winner first: most votes at the top, descending; ties alphabetical
+       A-Z; manga with no votes are not shown in the ranking. */
     return Object.keys(byManga).map(function(manga){var r=byManga[manga];r.total=r.shared+r.local+r.github;return r})
       .filter(function(r){return r.total>0})
-      .sort(function(a,b){return b.total-a.total||a.manga.localeCompare(b.manga)});
+      .sort(function(a,b){return b.total-a.total||a.manga.localeCompare(b.manga,"it",{sensitivity:"base",numeric:true})});
   }
   function allMembers(){
     var seen={},list=[];
