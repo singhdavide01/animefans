@@ -1,5 +1,6 @@
 # Changelog
 
+- feat(site): activate Google sign-in with owner Client ID
 ## 2026-12-29
 
 - **Research:** deep research on anime/manga community and online purchasing — market, buyer segments, platforms, discovery, trust/counterfeits, Italy/EU opportunity, community-first plan. See `research/report.md`.
