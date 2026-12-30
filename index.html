@@ -409,17 +409,21 @@ img,video{max-width:100%}
   .account-btn .acc-avatar{flex-basis:24px;width:24px;height:24px}
   .account-btn .acc-label{display:none}
 }
-/* Mobile search expand: tapping search hides logo text, cart and account so the
-   search bar takes the full row; they return when search loses focus. */
+/* Mobile search expand: tapping the SEARCH itself hides logo text, cart and
+   account so the search bar takes the full row; they return when search loses
+   focus. Scoped to the search form ONLY (JS .searching class + :has fallback):
+   the previous .header-in:focus-within also fired when tapping logo/account/
+   cart/menu (they take focus), so those taps opened search instead of doing
+   their own job. */
 .search-close{display:none}
 @media(max-width:899px){
   .header-in .logo>span:last-child{transition:opacity .2s}
   #cartBtn,.account-btn{transition:opacity .2s,width .25s,padding .25s;overflow:hidden}
   .search{transition:max-width .25s}
-  .header-in:focus-within .logo>span:last-child{display:none}
-  .header-in:focus-within #cartBtn,.header-in:focus-within .account-btn{opacity:0;width:0;min-width:0;padding:0;pointer-events:none;border:0}
-  .header-in:focus-within .search{flex:1 1 auto;max-width:none}
-  .header-in:focus-within .search-close{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;min-height:34px;padding:0;border-radius:999px;background:transparent;color:var(--muted);font-size:1rem}
+  .header-in.searching .logo>span:last-child,.header-in:has(.search:focus-within) .logo>span:last-child{display:none}
+  .header-in.searching #cartBtn,.header-in.searching .account-btn,.header-in:has(.search:focus-within) #cartBtn,.header-in:has(.search:focus-within) .account-btn{opacity:0;width:0;min-width:0;padding:0;pointer-events:none;border:0}
+  .header-in.searching .search,.header-in:has(.search:focus-within) .search{flex:1 1 auto;max-width:none}
+  .header-in.searching .search-close,.header-in:has(.search:focus-within) .search-close{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;min-height:34px;padding:0;border-radius:999px;background:transparent;color:var(--muted);font-size:1rem}
 }
 .shop{cursor:zoom-in}
 .shop:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
@@ -825,8 +829,16 @@ document.getElementById("searchForm").addEventListener("submit",function(e){
   searchInput.blur();
   document.getElementById("manga").scrollIntoView({behavior:"smooth"});
 });
+/* Expand search only while focus is inside the search form itself, so taps on
+   logo/account/cart/menu keep their own functions. */
+var headerIn=document.querySelector(".header-in"),searchFormEl=document.getElementById("searchForm");
+searchInput.addEventListener("focus",function(){headerIn.classList.add("searching")});
+searchFormEl.addEventListener("focusout",function(e){
+  if(!searchFormEl.contains(e.relatedTarget))headerIn.classList.remove("searching");
+});
 document.getElementById("searchClose").addEventListener("click",function(){
-  searchInput.value="";query="";renderManga();searchInput.blur();
+  searchInput.value="";query="";renderManga();
+  headerIn.classList.remove("searching");searchInput.blur();this.blur();
 });
 searchInput.addEventListener("keydown",function(e){if(e.key==="Escape")searchInput.blur()});
 
