@@ -417,7 +417,7 @@ footer ul a:hover{color:#37d0f2}
       <div class="comm-grid">
         <div class="comm-card">
           <h3>Il tuo account</h3>
-          <p>Account locale su questo dispositivo finché non colleghiamo il backend: i tuoi dati restano in questo browser, email compresa, e la password è salvata solo in forma protetta (hash), mai in chiaro e mai inviata da nessuna parte. Il voto è anonimo: nel muro dei membri si vedono gli account, mai le loro scelte. Per un voto pubblico e contabile da tutti (sempre anonimo), usa anche il voto su GitHub qui sotto.</p>
+          <p>Account condiviso salvato in modo sicuro su Firebase: funziona su telefono e computer, i membri si vedono tra loro nel muro e i voti contano per tutti. La tua email resta privata (mai nel muro dei membri) e la password è gestita da Firebase, mai visibile. Il voto è anonimo: si vedono gli account e la classifica, mai chi ha votato cosa.</p>
           <div class="session" id="sessionBox"><span class="avatar" id="sessionAvatar">?</span><span id="sessionText"></span><button type="button" id="logoutBtn">Esci</button></div>
           <form id="accountForm">
             <div class="field"><label for="username">Username</label><input id="username" name="username" autocomplete="username" maxlength="20" placeholder="Es. davinder_bs" required></div>
@@ -446,7 +446,7 @@ footer ul a:hover{color:#37d0f2}
       <h3 style="margin:24px 0 4px;font-size:1.1rem">Muro dei membri</h3>
       <p class="lead2" style="margin-bottom:6px">Chi fa parte della community. Le scelte di voto restano anonime.</p>
       <div class="member-wall" id="memberWall"></div>
-      <p class="empty-note" id="memberEmpty">Ancora nessun membro su questo dispositivo. Crea il primo account qui sopra.</p>
+      <p class="empty-note" id="memberEmpty">Ancora nessun membro. Crea il primo account qui sopra.</p>
 
       <h3 style="margin:24px 0 4px;font-size:1.1rem">Classifica in diretta</h3>
       <p class="lead2" style="margin-bottom:6px">Risultati pubblici di questa settimana: voti, percentuali, vincitore in evidenza e tutti gli altri in classifica. Chi ha votato cosa resta anonimo.</p>
@@ -533,7 +533,7 @@ footer ul a:hover{color:#37d0f2}
   <div class="account-box">
     <button class="icon-btn acc-close" id="accountClose" aria-label="Chiudi account"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     <h2>Il tuo account</h2>
-    <p class="acc-note">Account locale su questo dispositivo finché non colleghiamo il backend: resta in questo browser, voto anonimo e risultati pubblici. La password è salvata solo in forma protetta (hash), mai in chiaro e mai inviata da nessuna parte.</p>
+    <p class="acc-note">Account condiviso su Firebase: stesso account su telefono e computer, membri e voti visibili a tutta la community. Email privata, mai mostrata nel muro dei membri; voto anonimo, risultati pubblici.</p>
     <div id="accLogged" hidden>
       <div class="acc-card"><span class="avatar" id="accCardAvatar">?</span><div><b id="accCardName"></b><small id="accCardMeta"></small></div></div>
       <div class="acc-actions">
@@ -560,9 +560,9 @@ footer ul a:hover{color:#37d0f2}
         <div class="acc-actions"><button class="btn btn-primary" type="submit">Crea account</button></div>
       </form>
       <form id="headerSigninForm" hidden>
-        <div class="field"><label for="hsUsername">Email o username</label><input id="hsUsername" autocomplete="username" maxlength="120" placeholder="La tua email (o username, account vecchi)" required></div>
+        <div class="field"><label for="hsUsername">Email o username</label><input id="hsUsername" autocomplete="username" maxlength="120" placeholder="La tua email" required></div>
         <div class="field"><label for="hsPassword">Password</label><input id="hsPassword" type="password" autocomplete="current-password" placeholder="La tua password"></div>
-        <div class="acc-actions"><button class="btn btn-primary" type="submit">Accedi</button></div>
+        <div class="acc-actions"><button class="btn btn-primary" type="submit">Accedi</button><button class="btn btn-ghost" type="button" id="hsResetBtn">Password dimenticata?</button></div>
       </form>
         </section>
         <div class="acc-divider" aria-hidden="true"><span>oppure</span></div>
@@ -573,10 +573,8 @@ footer ul a:hover{color:#37d0f2}
           <div class="acc-google">
             <p class="g-choice">Nuovo su AnimeFans?</p>
             <button type="button" class="google-btn" id="googleCreateBtn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Crea account con Google</button>
-            <div class="g_id_signin" id="googleCreateSlot" hidden></div>
             <p class="g-choice">Già registrato? <span>Collegati con Google al tuo account esistente.</span></p>
             <button type="button" class="google-btn" id="googleConnectBtn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Collegati con Google</button>
-            <div class="g_id_signin" id="googleConnectSlot" hidden></div>
           </div>
           <p class="g-privacy">Stesso account, niente doppioni: se la tua email è già registrata, Google si collega a quell'account. La tua email Google resta privata e non viene mostrata nel muro dei membri.</p>
         </aside>
@@ -586,6 +584,9 @@ footer ul a:hover{color:#37d0f2}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 var MANGA=[["Chainsaw Man", "https://www.animefans.it/chainsaw%20man.jpg", 10], ["Jujutsu Kaisen", "https://www.animefans.it/jujutsu-kaisen-vol-1.jpg", 10], ["One Piece", "https://www.animefans.it/one-piece-vol-1.jpg", 10], ["Berserk", "https://www.animefans.it/berserk.jpg", 10], ["Monthly Girls Nozaki-kun", "https://www.animefans.it/Monthly-Girls-Nozaki-kun-vol-1.jpg", 10], ["Tokyo Revengers", "https://www.animefans.it/Tokyo-revengers-vol-1.jpg", 10], ["Spy x Family", "https://www.animefans.it/spy-family-vol-1.jpg", 10], ["The Promised Neverland", "https://www.animefans.it/the-promised-neverland-667x1000.jpg", 10], ["Hell's Paradise", "https://www.animefans.it/hells-paradise-697x1000.jpg", 10], ["Naruto", "https://www.animefans.it/narutoVol1.jpg", 10], ["My Dress-Up Darling", "https://www.animefans.it/myDressUpDarlingVol1.jpg", 10], ["The Eminence in Shadow", "https://www.animefans.it/theEminenceInShadow.jpg", 10], ["Dragon Ball Super", "https://www.animefans.it/dragonBallSuper.jpg", 10], ["Sakamoto Days", "https://www.animefans.it/sakamotoDays.jpg", 10], ["Solo Leveling", "https://www.animefans.it/soloLeveling.jpg", 10], ["Gachiakuta", "https://www.animefans.it/gachiakuta.jpg", 10], ["Frieren", "https://www.animefans.it/frieren.jpg", 10], ["Kagurabachi", "https://www.animefans.it/Kagurabachi.jpg", 10], ["Clevatess", "https://www.animefans.it/clevatess.jpg", 10], ["Versus", "https://www.animefans.it/versus.jpg", 10], ["Mob Psycho 100", "https://www.animefans.it/mobPsycho100.jpg", 10], ["Steins;Gate", "https://www.animefans.it/Steins;Gate.jpg", 10], ["Blue Lock", "https://www.animefans.it/blueLock.jpg", 10], ["Dandadan", "https://www.animefans.it/dandadan.jpg", 10], ["Fire Force", "https://www.animefans.it/fireForce.jpg", 10], ["Silence", "https://www.animefans.it/silence.jpg", 10], ["Blame!", "https://www.animefans.it/blame.jpg", 10], ["Bleach", "https://www.animefans.it/bleach.jpg", 10], ["7th Time Loop", "https://www.animefans.it/7thTimeLoop.jpg", 10], ["Bungo Stray Dogs", "https://www.animefans.it/bungoStrayDogs.jpg", 10], ["Hunter x Hunter", "https://www.animefans.it/hunterxHunter.jpg", 10], ["Pluto", "https://www.animefans.it/pluto.jpg", 10], ["Blue Period", "https://www.animefans.it/bluePeriod.jpg", 10], ["Made in Abyss", "https://www.animefans.it/madeInAbyss.jpg", 10], ["Black Clover", "https://www.animefans.it/blackClover.jpg", 10], ["Dead Account", "https://www.animefans.it/deadAccount.jpg", 10], ["The Apothecary Diaries", "https://www.animefans.it/theApothecaryDiaries.jpg", 10], ["Blade & Bastard", "https://www.animefans.it/blade&bastard.jpg", 10], ["Last Game", "https://www.animefans.it/lastGame.jpg", 10], ["Black Summoner", "https://www.animefans.it/blackSummoner.jpg", 10], ["Reincarnated as a Sword", "https://www.animefans.it/reincarnatedAsASword.jpg", 10], ["Vinland Saga", "https://www.animefans.it/vinlandSaga.jpg", 10], ["Fairy Tail", "https://www.animefans.it/fairyTail.jpg", 10], ["Boruto", "https://www.animefans.it/boruto.jpg", 10], ["Death Note", "https://www.animefans.it/deathNote.jpg", 10], ["Fullmetal Alchemist", "https://www.animefans.it/fullmetalAlchemist.jpg", 10], ["JoJo's Bizarre Adventure", "https://www.animefans.it/jojoSBizarreAdventure.jpg", 10], ["Gintama", "https://www.animefans.it/gintama.jpg", 10], ["Monster", "https://www.animefans.it/monster.jpg", 10], ["Slam Dunk", "https://www.animefans.it/slamDunk.jpg", 10], ["Code Geass: Lelouch of the Rebellion", "https://www.animefans.it/codeGeass.jpg", 10], ["Kingdom", "https://www.animefans.it/kingdom.jpg", 10], ["Vagabond", "https://www.animefans.it/vagabond.jpg", 10], ["Claymore", "https://www.animefans.it/claymore.jpg", 10], ["Noragami", "https://www.animefans.it/noragami.jpg", 10], ["The Seven Deadly Sins", "https://www.animefans.it/theSevenDeadlySins.jpg", 10], ["Parasyte", "https://www.animefans.it/parasyte.jpg", 10], ["D.Gray-man", "https://www.animefans.it/dGrayMan.jpg", 10], ["Kaguya-sama: Love Is War", "https://www.animefans.it/kaguyaSama.jpg", 10], ["Re:Zero - Starting Life in Another World", "https://www.animefans.it/reZero.jpg", 10], ["The Rising of the Shield Hero", "https://www.animefans.it/shieldHero.jpg", 10], ["Oshi no Ko", "https://www.animefans.it/oshiNoKo.jpg", 10], ["Blue Exorcist", "https://www.animefans.it/blueExorcist.jpg", 10], ["Assassination Classroom", "https://www.animefans.it/assassinationClassroom.jpg", 10], ["Beastars", "https://www.animefans.it/beastars.jpg", 10], ["Inuyasha", "https://www.animefans.it/inuyasha.jpg", 10], ["Classroom of the Elite", "https://www.animefans.it/classroomOfTheElite.jpg", 10], ["Goodnight Punpun", "https://www.animefans.it/goodnightPunpun.jpg", 10], ["The Summer Hikaru Died", "https://www.animefans.it/theSummerHikaruDied.jpg", 10], ["The Fragrant Flower Blooms With Dignity", "https://www.animefans.it/theFragrantFlowerBloomsWithDignity.jpg", 10], ["The Climber", "https://www.animefans.it/theClimber.jpg", 10], ["Ichi the Witch", "https://www.animefans.it/IchiTheWitch.jpg", 10], ["The Guy She Was Interested In Wasn't a Guy At All", "https://www.animefans.it/theguySheWasInterestedInWasntAGuyAtAll.jpg", 10], ["Love Bullet", "https://www.animefans.it/loveBullet.jpg", 10], ["Phantom Busters", "https://www.animefans.it/phantomBusters.jpg", 10], ["Nana", "https://www.animefans.it/nana.jpg", 10], ["Baki the Grappler", "https://www.animefans.it/bakiTheGrappler.jpg", 10], ["Neon Genesis Evangelion", "https://www.animefans.it/neonGenesisEvangelion.jpg", 10], ["Tower Dungeon", "https://www.animefans.it/towerDungeon.jpg", 10], ["Veil", "https://www.animefans.it/veil.jpg", 10], ["Centuria", "https://www.animefans.it/centuria.jpg", 10], ["Battle Angel Alita - Mars Chronicle", "https://www.animefans.it/battleAngelAlita-MarsChronicle.jpg", 10], ["Choujin X", "https://www.animefans.it/choujinX.jpg", 10], ["Ao Haru Ride", "https://www.animefans.it/aoHaruRide.jpg", 10], ["Attack on Titan", "https://www.animefans.it/attack-on-titan.jpg", 10], ["My Hero Academia", "https://singhdavide01.github.io/animefans/my-hero-academia.webp", null], ["Kaiju No. 8", "https://singhdavide01.github.io/animefans/kaiju-no-8.webp", null], ["Mashle", "https://singhdavide01.github.io/animefans/mashle-manga-664x1000.jpg.webp", null], ["The Elusive Samurai", "https://singhdavide01.github.io/animefans/the-elusive-samurai-666x1000.jpg.webp", null], ["Undead Unluck", "https://singhdavide01.github.io/animefans/undead-unluck-manga-664x1000.jpg.webp", null], ["To Your Eternity", "https://singhdavide01.github.io/animefans/to-your-eternity-yoshitoki-oima-700x1000.jpg.webp", null], ["One-Punch Man", "https://singhdavide01.github.io/animefans/one-punch-man-667x1000.webp", null], ["Dr. Stone", "https://singhdavide01.github.io/animefans/doc-stone-645x1000.webp", null], ["Demon Slayer", "https://singhdavide01.github.io/animefans/demon-slayer-667x1000.webp", null], ["Call of the Night", "https://singhdavide01.github.io/animefans/call-of-the-night-667x1000.webp", null], ["Tokyo Ghoul", "https://singhdavide01.github.io/animefans/tokyo-ghoul-697x1000.webp", null], ["Haikyuu!!", "https://singhdavide01.github.io/animefans/Haikyuu-667x1000.webp", null], ["The Limited Zone", "https://singhdavide01.github.io/animefans/the-limited-zone.webp", null], ["The Remarried Empress", "https://singhdavide01.github.io/animefans/the-remarried-empress.webp", null], ["Killing Stalking", "https://singhdavide01.github.io/animefans/killing-stalking-deluxe.webp", null]];
 var FIGS=[
@@ -808,18 +809,15 @@ menuBtn.addEventListener("click",function(){
 });
 mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobileMenu.classList.remove("open");menuBtn.setAttribute("aria-expanded","false")}});
 
-/* Community: account locale, muro membri, voto settimanale, GitHub */
+/* Community: account condivisi Firebase, muro membri, voto settimanale, GitHub */
 (function(){
-  /* Collegamento Google: incolla qui il Client ID gratuito creato dal proprietario
-     in Google Cloud (console.cloud.google.com > Credenziali > ID client OAuth,
-     origine https://singhdavide01.github.io). Finche' e' vuoto, il bottone
-     "Collegati con Google" spiega onestamente che manca la chiave del sito. */
-  const GOOGLE_CLIENT_ID="981508877688-tj7oi9761uj8obug56q9ttdijbig5m1g.apps.googleusercontent.com";
-  var LS_MEMBERS="animefans_members_v1",LS_VOTES="animefans_votes_v1",LS_SESSION="animefans_session_v1";
+  var FIREBASE_CONFIG={apiKey:"AIzaSyBHPR8JSEHEIQX-_2peAnPyPupN0pZ7ih8",authDomain:"animefans-519312.firebaseapp.com",projectId:"animefans-519312",storageBucket:"animefans-519312.firebasestorage.app",messagingSenderId:"981508877688",appId:"1:981508877688:web:c94c708fc2e52ef8d9ac8d",measurementId:"G-L4KZZ2GMWJ"};
+  var LS_MEMBERS="animefans_members_v1",LS_VOTES="animefans_votes_v1",LS_SESSION="animefans_session_v1",LS_PENDING="animefans_pending_profile_v1";
   function load(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
   function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}}
-  var members=load(LS_MEMBERS,{}),votes=load(LS_VOTES,{}),session=load(LS_SESSION,"");
+  var legacyMembers=load(LS_MEMBERS,{}),votes=load(LS_VOTES,{}),legacySession=load(LS_SESSION,"");
   var githubVotes={},githubLoaded=false,githubFailed=false;
+  var fbAuth=null,fbDb=null,fbUser=null,fbProfile=null,sharedMembers=[],sharedCounts={},myBallot="",fbReady=false,pendingGoogleCredential=null;
   function mondayOf(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());var day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return x}
   function fmt(d){return d.toLocaleDateString("it-IT",{day:"numeric",month:"long"})}
   function weekInfo(now){
@@ -841,7 +839,12 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
     else if(list.length)voteSelect.value=list[0][0];
     updateGithub();
   }
-  function currentMember(){return session&&members[session]?members[session]:null}
+  function legacyMember(){return legacySession&&legacyMembers[legacySession]?legacyMembers[legacySession]:null}
+  function currentMember(){
+    if(fbUser&&fbProfile)return fbProfile;
+    if(fbUser)return {username:(fbUser.displayName||"Fan AnimeFans").slice(0,20),city:"",fav:MANGA[0][0],colour:"#00a8cc",picture:fbUser.photoURL||""};
+    return legacyMember();
+  }
   function updateGithub(){
     var me=currentMember(),manga=voteSelect.value||(me?me.fav:"")||"";
     var title="Voto Manga della Settimana: "+manga;
@@ -881,26 +884,44 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
       .then(function(issues){githubVotes=countGithubIssues(issues);githubLoaded=true;githubFailed=false;renderCommunity()})
       .catch(function(){githubVotes={};githubLoaded=false;githubFailed=true;renderCommunity()});
   }
+  /* Pure vote math (tested headless): change one ballot in a counts map. */
+  function applyVoteChange(counts,oldManga,newManga){
+    var out={};
+    Object.keys(counts||{}).forEach(function(k){var n=Number(counts[k])||0;if(n>0)out[k]=n});
+    if(oldManga&&oldManga!==newManga&&out[oldManga]){out[oldManga]--;if(out[oldManga]<=0)delete out[oldManga]}
+    if(newManga&&oldManga!==newManga)out[newManga]=(out[newManga]||0)+1;
+    return out;
+  }
   function ranking(){
     var byManga={};
-    function entry(manga){if(!byManga[manga])byManga[manga]={manga:manga,local:0,github:0,total:0};return byManga[manga]}
+    function entry(manga){if(!byManga[manga])byManga[manga]={manga:manga,shared:0,local:0,github:0,total:0};return byManga[manga]}
+    Object.keys(sharedCounts).forEach(function(m){entry(canonicalManga(m)).shared+=Number(sharedCounts[m])||0});
     Object.keys(votes[week.key]).forEach(function(u){entry(canonicalManga(votes[week.key][u])).local++});
     Object.keys(githubVotes).forEach(function(manga){entry(manga).github+=githubVotes[manga]});
-    return Object.keys(byManga).map(function(manga){var r=byManga[manga];r.total=r.local+r.github;return r})
+    return Object.keys(byManga).map(function(manga){var r=byManga[manga];r.total=r.shared+r.local+r.github;return r})
       .filter(function(r){return r.total>0})
       .sort(function(a,b){return b.total-a.total||a.manga.localeCompare(b.manga)});
+  }
+  function allMembers(){
+    var seen={},list=[];
+    sharedMembers.forEach(function(m){seen[m.username.toLowerCase()]=true;list.push(m)});
+    Object.keys(legacyMembers).forEach(function(k){
+      var m=legacyMembers[k];
+      if(m&&m.username&&!seen[m.username.toLowerCase()])list.push({username:m.username,city:m.city||"",fav:m.fav||MANGA[0][0],colour:m.colour||"#00a8cc",picture:m.picture||"",localOnly:true});
+    });
+    return list.sort(function(a,b){return a.username.localeCompare(b.username)});
   }
   function renderCommunity(){
     week=weekInfo(new Date());if(!votes[week.key])votes[week.key]={};
     document.getElementById("weekLabel").textContent=week.label;
-    var memberList=Object.keys(members).map(function(k){return members[k]})
-      .sort(function(a,b){return a.username.localeCompare(b.username)});
+    var memberList=allMembers();
+    var sharedTotal=Object.keys(sharedCounts).reduce(function(n,m){return n+(Number(sharedCounts[m])||0)},0);
     var localVotes=Object.keys(votes[week.key]).length;
     var githubTotal=Object.keys(githubVotes).reduce(function(n,m){return n+githubVotes[m]},0);
-    var totalVotes=localVotes+githubTotal;
+    var totalVotes=sharedTotal+localVotes+githubTotal;
     document.getElementById("voteSources").textContent=githubFailed
-      ?"Fonti dei voti: voti su questo dispositivo ("+localVotes+"). Voti GitHub pubblici non caricati ora: riprova tra poco, la classifica locale resta valida."
-      :"Fonti dei voti: voti su questo dispositivo ("+localVotes+") + voti GitHub pubblici ("+githubTotal+")"+(githubLoaded?".":" — caricamento da GitHub in corso…");
+      ?"Fonti dei voti: account AnimeFans ("+sharedTotal+") + questo dispositivo ("+localVotes+"). Voti GitHub pubblici non caricati ora."
+      :"Fonti dei voti: account AnimeFans ("+sharedTotal+") + questo dispositivo ("+localVotes+") + voti GitHub pubblici ("+githubTotal+")"+(githubLoaded?".":" — caricamento da GitHub in corso…");
     document.getElementById("memberCount").textContent=memberList.length;
     document.getElementById("voteCount").textContent=totalVotes;
     var me=currentMember(),box=document.getElementById("sessionBox");
@@ -911,9 +932,9 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
       document.getElementById("sessionText").textContent="Ciao, "+me.username+(me.city?" · "+me.city:"");
     }
     document.getElementById("memberWall").innerHTML=memberList.map(function(m){
-      return '<div class="member"><span class="avatar" style="background:'+esc(m.colour)+'">'+avatarHTML(m)+'</span>'+
-        '<b>'+esc(m.username)+'</b><small>'+esc(m.city||"Città non indicata")+'<br>Preferito: '+esc(m.fav)+'</small>'+
-        '<div class="pick">Voto anonimo</div></div>';
+      return '<div class="member"><span class="avatar" style="background:'+esc(m.colour||"#00a8cc")+'">'+avatarHTML(m)+'</span>'+
+        '<b title="'+esc(m.username)+'">'+esc(m.username)+'</b><small>'+esc(m.city||"Città non indicata")+'<br>Preferito: '+esc(m.fav||"—")+'</small>'+
+        '<div class="pick">'+(m.localOnly?"Solo su questo dispositivo":"Voto anonimo")+'</div></div>';
     }).join("");
     document.getElementById("memberEmpty").style.display=memberList.length?"none":"";
     var rank=ranking(),max=rank.length?rank[0].total:0;
@@ -922,7 +943,7 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
       var share=totalVotes?Math.round(r.total/totalVotes*100):0;
       var isWinner=r.total===max;
       return '<div class="rank-row'+(isWinner?" winner-row":"")+'"><div class="rank-top"><span>'+(i+1)+'. '+esc(r.manga)+(isWinner?" 🏆":"")+'</span><span>'+r.total+(r.total===1?" voto":" voti")+' · '+share+'%</span></div>'+
-        '<div class="bar"><i style="width:'+barPct+'%"></i></div><small>'+(isWinner?"In testa: sta vincendo questa settimana.":"In classifica: per ora dietro al primo.")+' '+r.local+' su questo dispositivo + '+r.github+' GitHub pubblici. Voto anonimo, risultato pubblico.</small></div>';
+        '<div class="bar"><i style="width:'+barPct+'%"></i></div><small>'+(isWinner?"In testa: sta vincendo questa settimana.":"In classifica: per ora dietro al primo.")+' '+r.shared+' account AnimeFans + '+r.local+' su questo dispositivo + '+r.github+' GitHub pubblici. Voto anonimo, risultato pubblico.</small></div>';
     }).join("");
     document.getElementById("rankEmpty").style.display=rank.length?"none":"";
     if(rank.length){
@@ -933,7 +954,9 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
       document.getElementById("winnerTitle").textContent="Manga della Settimana: in attesa dei primi voti";
       document.getElementById("winnerSub").textContent="Sii il primo membro a votare e a decidere il vincitore.";
     }
-    var myPick=me?votes[week.key][me.username.toLowerCase()]:"";
+    var myPick="";
+    if(fbUser)myPick=myBallot;
+    else if(me)myPick=votes[week.key][me.username.toLowerCase()]||"";
     document.getElementById("myVote").textContent=me?(myPick?"Il tuo voto questa settimana: "+myPick+" (puoi cambiarlo)":"Non hai ancora votato questa settimana."):"Accedi con il tuo account per votare.";
     if(myPick&&MANGA.some(function(m){return m[0]===myPick}))voteSelect.value=myPick;
     renderHeaderAccount(me);
@@ -947,7 +970,8 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
     document.getElementById("countdown").textContent=d+"g "+h+"h "+m+"m "+sec+"s";
   }
   function avatarHTML(m){
-    if(m&&m.picture&&/^https:\/\//.test(m.picture))return '<img src="'+esc(m.picture)+'" alt="" referrerpolicy="no-referrer">';
+    var pic=m&&(m.picture||m.photoURL);
+    if(pic&&/^https:\/\//.test(pic))return '<img src="'+esc(pic)+'" alt="" referrerpolicy="no-referrer">';
     return esc(m?m.username.charAt(0).toUpperCase():"?");
   }
   function shortName(name){return name.length>10?name.slice(0,10)+"\u2026":name}
@@ -974,140 +998,234 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
   }
   function normEmail(email){return String(email||"").trim().toLowerCase()}
   function validEmail(email){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)}
-  function memberByEmail(email){
-    var keys=Object.keys(members);
-    for(var i=0;i<keys.length;i++){if(members[keys[i]].email&&normEmail(members[keys[i]].email)===email)return{key:keys[i],member:members[keys[i]]}}
-    return null;
-  }
-  function bytesToHex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return b.toString(16).padStart(2,"0")}).join("")}
-  function randomSalt(){
-    var a=new Uint8Array(16);
-    if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);
-    else for(var i=0;i<a.length;i++)a[i]=Math.floor(Math.random()*256);
-    return bytesToHex(a.buffer);
-  }
-  function hashPassword(password,salt){
-    if(!window.crypto||!crypto.subtle||!crypto.subtle.digest)return Promise.reject(new Error("no-subtle-crypto"));
-    return crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+password)).then(bytesToHex);
-  }
-  function startSession(key){
-    session=key;save(LS_MEMBERS,members);save(LS_SESSION,session);renderCommunity();
-  }
-  function createAccount(username,email,password,city,fav,colour){
-    email=normEmail(email);
-    if(!/^[A-Za-z0-9_.-]{3,20}$/.test(username)){toast("Username: 3-20 caratteri, lettere, numeri, _ . -");return Promise.resolve(false)}
-    if(!validEmail(email)){toast("Inserisci un indirizzo email valido");return Promise.resolve(false)}
-    if(!password||password.length<6){toast("La password deve avere almeno 6 caratteri");return Promise.resolve(false)}
-    var key=username.toLowerCase();
-    if(members[key]){toast("Username già in uso su questo dispositivo: accedi con email e password");return Promise.resolve(false)}
-    if(memberByEmail(email)){toast("Email già registrata su questo dispositivo: accedi con email e password");return Promise.resolve(false)}
-    var salt=randomSalt();
-    return hashPassword(password,salt).then(function(hash){
-      members[key]={username:username,email:email,city:city,fav:fav,colour:colour,
-        salt:salt,passwordHash:hash,created:new Date().toISOString()};
-      startSession(key);
-      toast("Benvenuto in AnimeFans, "+username+"!");
-      return true;
-    },function(){toast("Questo browser non permette di proteggere la password: account non creato");return false});
-  }
-  function signInAccount(identifier,password){
-    identifier=String(identifier||"").trim();
-    if(!identifier){toast("Inserisci la tua email");return Promise.resolve({ok:false})}
-    if(identifier.indexOf("@")>-1){
-      var email=normEmail(identifier);
-      if(!validEmail(email)){toast("Inserisci un indirizzo email valido");return Promise.resolve({ok:false})}
-      var found=memberByEmail(email);
-      if(!found){toast("Email non trovata su questo dispositivo: crea un account");return Promise.resolve({ok:false,notFound:true,identifier:email})}
-      if(!password){toast("Inserisci la tua password");return Promise.resolve({ok:false})}
-      return hashPassword(password,found.member.salt||"").then(function(hash){
-        if(hash!==found.member.passwordHash){toast("Password errata: riprova");return{ok:false}}
-        startSession(found.key);
-        toast("Bentornato, "+found.member.username+"!");
-        return{ok:true};
-      },function(){toast("Questo browser non permette di verificare la password");return{ok:false}});
-    }
-    var key=identifier.toLowerCase();
-    if(!members[key]){toast("Account non trovato su questo dispositivo: crealo qui");return Promise.resolve({ok:false,notFound:true,identifier:identifier})}
-    if(members[key].passwordHash){toast("Questo account ha email e password: accedi con la tua email");return Promise.resolve({ok:false})}
-    startSession(key);
-    toast("Bentornato, "+members[key].username+"!");
-    return Promise.resolve({ok:true});
-  }
-  function decodeGoogleCredential(jwt){
-    var parts=String(jwt||"").split(".");
-    if(parts.length!==3)throw new Error("bad-credential");
-    var b64=parts[1].replace(/-/g,"+").replace(/_/g,"/");
-    while(b64.length%4)b64+="=";
-    var json=decodeURIComponent(atob(b64).split("").map(function(c){
-      return "%"+("00"+c.charCodeAt(0).toString(16)).slice(-2)}).join(""));
-    return JSON.parse(json);
-  }
-  function googleUsernameBase(name,email){
+  function validUsername(u){return /^[A-Za-z0-9_.-]{3,20}$/.test(u)}
+  function usernameBase(name,email){
     var base=String(name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
       .toLowerCase().replace(/[^a-z0-9_.-]+/g,"_").replace(/^_+|_+$/g,"").slice(0,20);
-    if(base.length<3)base=String(email||"fan").split("@")[0].toLowerCase().replace(/[^a-z0-9_.-]+/g,"_").slice(0,20);
+    if(base.length<3)base=String(email||"fan").split("@")[0].toLowerCase().replace(/[^a-z0-9_.-]+/g,"_").replace(/^_+|_+$/g,"").slice(0,20);
     if(base.length<3)base="anime_fan";
     return base;
   }
-  function memberByGoogleSub(sub){
-    var keys=Object.keys(members);
-    for(var i=0;i<keys.length;i++){if(members[keys[i]].googleSub&&members[keys[i]].googleSub===sub)return{key:keys[i],member:members[keys[i]]}}
-    return null;
+  function fbError(e){
+    var code=(e&&e.code)||"";
+    if(code==="permission-denied"||code==="firestore/permission-denied")return "Database non ancora attivo: il proprietario deve pubblicare le regole Firestore in Firebase, poi riprova.";
+    if(code==="auth/email-already-in-use")return "Email già registrata: accedi con email e password, oppure collegati con Google.";
+    if(code==="auth/invalid-credential"||code==="auth/wrong-password"||code==="auth/user-not-found")return "Email o password non corretti: riprova, o usa \"Password dimenticata?\".";
+    if(code==="auth/weak-password")return "La password deve avere almeno 6 caratteri.";
+    if(code==="auth/invalid-email")return "Inserisci un indirizzo email valido.";
+    if(code==="auth/too-many-requests")return "Troppi tentativi: aspetta qualche minuto e riprova.";
+    if(code==="auth/network-request-failed"||code==="unavailable")return "Connessione assente o instabile: controlla internet e riprova.";
+    if(code==="auth/popup-closed-by-user"||code==="auth/cancelled-popup-request")return "Finestra Google chiusa: riprova quando vuoi.";
+    if(code==="auth/unauthorized-domain")return "Dominio non autorizzato in Firebase: il proprietario deve aggiungere singhdavide01.github.io in Authentication > Impostazioni > Domini autorizzati.";
+    return "Operazione non riuscita: riprova tra poco.";
   }
-  function signInWithGoogleProfile(profile){
-    var email=normEmail(profile&&profile.email),sub=String((profile&&profile.sub)||"");
-    if(!sub||!validEmail(email)){toast("Google non ha restituito un account valido: riprova");return false}
-    var picture=(profile.picture&&/^https:\/\//.test(profile.picture))?profile.picture:"";
-    var found=memberByGoogleSub(sub)||memberByEmail(email);
-    if(found){
-      found.member.googleSub=sub;if(picture)found.member.picture=picture;
-      if(!found.member.email)found.member.email=email;
-      startSession(found.key);openAccount(false);
-      toast("Bentornato, "+found.member.username+"! Sei collegato con Google.");
-      return true;
+  function requireFb(){
+    if(fbReady&&fbAuth&&fbDb)return true;
+    toast("Account condivisi in caricamento o non raggiungibili: controlla la connessione e riprova tra poco.");
+    return false;
+  }
+  async function usernameAvailable(username,uid){
+    var snap=await fbDb.collection("usernames").doc(username.toLowerCase()).get();
+    return !snap.exists||(uid&&snap.data().uid===uid);
+  }
+  async function claimProfile(user,profile){
+    var username=profile.username;
+    var batch=fbDb.batch();
+    batch.set(fbDb.collection("usernames").doc(username.toLowerCase()),
+      {uid:user.uid,username:username,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+    batch.set(fbDb.collection("members").doc(user.uid),{
+      username:username,city:profile.city||"",fav:profile.fav||MANGA[0][0],
+      colour:profile.colour||"#00a8cc",photoURL:profile.photoURL||user.photoURL||"",
+      createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+      updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+    await batch.commit();
+    fbProfile={username:username,city:profile.city||"",fav:profile.fav||MANGA[0][0],
+      colour:profile.colour||"#00a8cc",picture:profile.photoURL||user.photoURL||""};
+  }
+  async function ensureProfile(user,isNewGoogle){
+    var ref=fbDb.collection("members").doc(user.uid);
+    var snap=await ref.get();
+    if(snap.exists){
+      var d=snap.data();
+      fbProfile={username:d.username,city:d.city||"",fav:d.fav||MANGA[0][0],colour:d.colour||"#00a8cc",picture:d.photoURL||user.photoURL||""};
+      if(user.photoURL&&d.photoURL!==user.photoURL){
+        ref.update({photoURL:user.photoURL,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(function(){});
+        fbProfile.picture=user.photoURL;
+      }
+      return false;
     }
-    var base=googleUsernameBase(profile.name,email),username=base,key=base,n=2;
-    while(members[key]){var suffix="_"+n;username=base.slice(0,20-suffix.length)+suffix;key=username.toLowerCase();n++}
-    members[key]={username:username,email:email,googleSub:sub,picture:picture,city:"",
-      fav:document.getElementById("haFav").value||MANGA[0][0],colour:"#00a8cc",
-      created:new Date().toISOString()};
-    startSession(key);openAccount(false);
-    toast("Account creato con Google, benvenuto in AnimeFans, "+username+"!");
+    var pending=load(LS_PENDING,null);
+    var profile;
+    if(pending&&normEmail(pending.email)===normEmail(user.email)){
+      profile=pending;
+    }else{
+      var legacyKey=Object.keys(legacyMembers).filter(function(k){
+        return legacyMembers[k]&&normEmail(legacyMembers[k].email)===normEmail(user.email)})[0];
+      var legacy=legacyKey?legacyMembers[legacyKey]:null;
+      profile={username:legacy?legacy.username:usernameBase(user.displayName,user.email),
+        city:legacy?(legacy.city||""):"",fav:legacy?(legacy.fav||MANGA[0][0]):(document.getElementById("haFav").value||MANGA[0][0]),
+        colour:legacy?(legacy.colour||"#00a8cc"):"#00a8cc",photoURL:user.photoURL||""};
+    }
+    if(!validUsername(profile.username))profile.username=usernameBase(profile.username,user.email);
+    var base=profile.username,candidate=base,n=2;
+    while(!(await usernameAvailable(candidate,user.uid))){
+      var suffix="_"+n;candidate=base.slice(0,20-suffix.length)+suffix;n++;
+      if(n>50)throw new Error("username-exhausted");
+    }
+    profile.username=candidate;
+    await claimProfile(user,profile);
+    save(LS_PENDING,null);
     return true;
   }
-  function onGoogleCredential(response){
+  async function loadMyBallot(){
+    myBallot="";
+    if(!fbUser||!fbDb)return;
     try{
-      var profile=decodeGoogleCredential(response&&response.credential);
-      if(profile.aud!==GOOGLE_CLIENT_ID||!profile.exp||profile.exp*1000<Date.now())
-        throw new Error("expired-or-wrong-audience");
-      signInWithGoogleProfile(profile);
-    }catch(e){toast("Collegamento con Google non riuscito: riprova")}
+      var snap=await fbDb.collection("votes").doc(week.key+"_"+fbUser.uid).get();
+      if(snap.exists)myBallot=snap.data().manga||"";
+    }catch(e){/* regole non pubblicate: la classifica resta visibile */}
   }
-  var googleReady=false;
-  function initGoogle(){
-    if(!GOOGLE_CLIENT_ID||googleReady)return;
-    var script=document.createElement("script");
-    script.src="https://accounts.google.com/gsi/client";script.async=true;script.defer=true;
-    script.onload=function(){
-      if(!window.google||!google.accounts||!google.accounts.id)return;
-      google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:onGoogleCredential});
-      /* Due azioni, stesso flusso ufficiale Google: la prima crea l'account
-         AnimeFans per i nuovi, la seconda collega chi è già registrato.
-         signInWithGoogleProfile riconosce sub/email esistenti: niente doppioni. */
-      var createSlot=document.getElementById("googleCreateSlot");
-      var connectSlot=document.getElementById("googleConnectSlot");
-      google.accounts.id.renderButton(createSlot,{type:"standard",theme:"outline",size:"large",
-        text:"signup_with",shape:"pill",logo_alignment:"left",locale:"it",width:300});
-      google.accounts.id.renderButton(connectSlot,{type:"standard",theme:"outline",size:"large",
-        text:"signin_with",shape:"pill",logo_alignment:"left",locale:"it",width:300});
-      document.getElementById("googleCreateBtn").hidden=true;createSlot.hidden=false;
-      document.getElementById("googleConnectBtn").hidden=true;connectSlot.hidden=false;
-      googleReady=true;
-    };
-    script.onerror=function(){toast("Google non raggiungibile ora: usa email e password")};
-    document.head.appendChild(script);
+  async function migrateLocalVote(){
+    if(!fbUser||!fbProfile)return;
+    var key=fbProfile.username.toLowerCase();
+    var localPick=votes[week.key]&&votes[week.key][key];
+    if(!localPick||myBallot)return;
+    try{
+      await castSharedVote(localPick,true);
+      delete votes[week.key][key];save(LS_VOTES,votes);
+      toast("Il tuo voto locale è stato spostato sul tuo account condiviso.");
+    }catch(e){/* resta locale finche' le regole non sono attive */}
   }
-  function doLogout(){session="";save(LS_SESSION,session);renderCommunity();toast("Sei uscito dal tuo account locale")}
+  async function castSharedVote(manga,silent){
+    var ballotRef=fbDb.collection("votes").doc(week.key+"_"+fbUser.uid);
+    var resultsRef=fbDb.collection("results").doc(week.key);
+    await fbDb.runTransaction(async function(tx){
+      var ballotSnap=await tx.get(ballotRef);
+      var resultsSnap=await tx.get(resultsRef);
+      var old=ballotSnap.exists?(ballotSnap.data().manga||""):"";
+      var counts=resultsSnap.exists?(resultsSnap.data().counts||{}):{};
+      var next=applyVoteChange(counts,old,manga);
+      tx.set(ballotRef,{uid:fbUser.uid,week:week.key,manga:manga,
+        updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      tx.set(resultsRef,{week:week.key,counts:next,
+        updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+    });
+    myBallot=manga;
+    if(!silent)toast("Voto registrato: "+manga);
+    renderCommunity();
+  }
+  function initFirebase(){
+    if(!window.firebase||!firebase.initializeApp){renderCommunity();return}
+    try{
+      if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+      fbAuth=firebase.auth();fbDb=firebase.firestore();
+      fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){});
+      fbReady=true;
+    }catch(e){renderCommunity();return}
+    fbDb.collection("members").orderBy("username").limit(200).onSnapshot(function(snap){
+      sharedMembers=snap.docs.map(function(doc){var d=doc.data();
+        return {username:d.username,city:d.city||"",fav:d.fav||MANGA[0][0],colour:d.colour||"#00a8cc",picture:d.photoURL||""}});
+      renderCommunity();
+    },function(){/* regole non pubblicate: muro locale resta visibile */});
+    fbDb.collection("results").doc(week.key).onSnapshot(function(snap){
+      sharedCounts=snap.exists?(snap.data().counts||{}):{};
+      renderCommunity();
+    },function(){});
+    fbAuth.getRedirectResult().then(function(result){
+      if(result&&result.user)toast("Collegato con Google.");
+    }).catch(function(e){if(e&&e.code)toast(fbError(e))});
+    fbAuth.onAuthStateChanged(async function(user){
+      fbUser=user;fbProfile=null;myBallot="";
+      if(user){
+        legacySession="";save(LS_SESSION,"");
+        try{
+          var created=await ensureProfile(user);
+          await loadMyBallot();
+          await migrateLocalVote();
+          if(created)toast("Benvenuto in AnimeFans, "+fbProfile.username+"!");
+        }catch(e){toast(fbError(e))}
+      }
+      renderCommunity();
+    });
+  }
+  async function createAccount(username,email,password,city,fav,colour){
+    email=normEmail(email);
+    if(!validUsername(username)){toast("Username: 3-20 caratteri, lettere, numeri, _ . -");return false}
+    if(!validEmail(email)){toast("Inserisci un indirizzo email valido");return false}
+    if(!password||password.length<6){toast("La password deve avere almeno 6 caratteri");return false}
+    if(!requireFb())return false;
+    try{
+      if(!(await usernameAvailable(username,null))){
+        toast("Username già in uso: scegline un altro o accedi.");return false;
+      }
+    }catch(e){toast(fbError(e));return false}
+    save(LS_PENDING,{username:username,email:email,city:city,fav:fav,colour:colour,photoURL:""});
+    try{
+      var cred=await fbAuth.createUserWithEmailAndPassword(email,password);
+      try{await cred.user.updateProfile({displayName:username})}catch(e){}
+      /* onAuthStateChanged crea il profilo Firestore dai dati in attesa */
+      return true;
+    }catch(e){save(LS_PENDING,null);toast(fbError(e));return false}
+  }
+  async function signInAccount(identifier,password){
+    identifier=String(identifier||"").trim();
+    if(identifier.indexOf("@")===-1){
+      var key=identifier.toLowerCase(),legacy=legacyMembers[key];
+      if(legacy&&!legacy.passwordHash){
+        legacySession=key;save(LS_SESSION,key);renderCommunity();
+        toast("Bentornato, "+legacy.username+"! Crea un account condiviso per usarlo su ogni dispositivo.");
+        return {ok:true};
+      }
+      toast("Accedi con la tua email (gli account condivisi usano l'email).");
+      return {ok:false,notFound:true,identifier:identifier};
+    }
+    var email=normEmail(identifier);
+    if(!validEmail(email)){toast("Inserisci un indirizzo email valido");return {ok:false}}
+    if(!password){toast("Inserisci la tua password");return {ok:false}}
+    if(!requireFb())return {ok:false};
+    try{
+      var cred=await fbAuth.signInWithEmailAndPassword(email,password);
+      if(pendingGoogleCredential){
+        try{await cred.user.linkWithCredential(pendingGoogleCredential);
+          toast("Google collegato al tuo account esistente.");}
+        catch(e){/* gia' collegato */}
+        pendingGoogleCredential=null;
+      }
+      toast("Bentornato in AnimeFans!");
+      return {ok:true};
+    }catch(e){
+      toast(fbError(e));
+      return {ok:false,notFound:e&&e.code==="auth/user-not-found",identifier:email};
+    }
+  }
+  async function googleSignIn(){
+    if(!requireFb())return;
+    var provider=new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({prompt:"select_account"});
+    try{
+      await fbAuth.signInWithPopup(provider);
+      openAccount(false);
+    }catch(e){
+      var code=(e&&e.code)||"";
+      if(code==="auth/popup-blocked"||code==="auth/operation-not-supported-in-this-environment"){
+        try{await fbAuth.signInWithRedirect(provider);return}catch(e2){toast(fbError(e2));return}
+      }
+      if(code==="auth/account-exists-with-different-credential"){
+        pendingGoogleCredential=e.credential||null;
+        accTab(false);
+        var em=e.customData&&e.customData.email;
+        if(em)document.getElementById("hsUsername").value=em;
+        toast("Hai già un account con questa email: accedi con la password e collegheremo Google allo stesso account, senza doppioni.");
+        return;
+      }
+      toast(fbError(e));
+    }
+  }
+  async function doLogout(){
+    if(fbUser&&fbAuth){try{await fbAuth.signOut()}catch(e){}}
+    fbUser=null;fbProfile=null;myBallot="";legacySession="";save(LS_SESSION,"");
+    renderCommunity();toast("Sei uscito dal tuo account");
+  }
   document.getElementById("accountBtn").addEventListener("click",function(){openAccount(true)});
   document.getElementById("accountClose").addEventListener("click",function(){openAccount(false)});
   document.getElementById("accountModal").addEventListener("click",function(e){if(e.target===this)openAccount(false)});
@@ -1120,13 +1238,8 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
     document.getElementById("headerAccountForm").hidden=!create;
     document.getElementById("headerSigninForm").hidden=create;
   }
-  function googleFallbackClick(){
-    if(!GOOGLE_CLIENT_ID){toast("Collegamento con Google in arrivo: manca la chiave Google del sito");return}
-    initGoogle();toast("Google in caricamento…");
-  }
-  document.getElementById("googleCreateBtn").addEventListener("click",googleFallbackClick);
-  document.getElementById("googleConnectBtn").addEventListener("click",googleFallbackClick);
-  initGoogle();
+  document.getElementById("googleCreateBtn").addEventListener("click",googleSignIn);
+  document.getElementById("googleConnectBtn").addEventListener("click",googleSignIn);
   document.getElementById("accTabCreate").addEventListener("click",function(){accTab(true)});
   document.getElementById("accTabSignin").addEventListener("click",function(){accTab(false)});
   document.getElementById("headerAccountForm").addEventListener("submit",function(e){
@@ -1145,56 +1258,63 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
       pw.value="";
       if(res.ok){openAccount(false);return}
       if(res.notFound){accTab(true);
-        if(res.identifier.indexOf("@")>-1)document.getElementById("haEmail").value=res.identifier;
-        else document.getElementById("haUsername").value=res.identifier;}
+        if(res.identifier&&res.identifier.indexOf("@")>-1)document.getElementById("haEmail").value=res.identifier;
+        else if(res.identifier)document.getElementById("haUsername").value=res.identifier;}
     });
   });
-  document.getElementById("accountForm").addEventListener("submit",function(e){
+  var resetBtn=document.getElementById("hsResetBtn");
+  if(resetBtn)resetBtn.addEventListener("click",async function(){
+    var email=normEmail(document.getElementById("hsUsername").value);
+    if(!validEmail(email)){toast("Scrivi prima la tua email qui sopra");return}
+    if(!requireFb())return;
+    try{await fbAuth.sendPasswordResetEmail(email);
+      toast("Email di recupero inviata a "+email+": controlla la posta.");}
+    catch(e){toast(fbError(e))}
+  });
+  document.getElementById("accountForm").addEventListener("submit",async function(e){
     e.preventDefault();
     var username=document.getElementById("username").value.trim(),
       email=normEmail(document.getElementById("email").value),
       pw=document.getElementById("password"),password=pw.value,
       city=document.getElementById("city").value.trim(),
-      colour=document.getElementById("colour").value,
-      key=username.toLowerCase(),existing=members[key];
+      colour=document.getElementById("colour").value;
     function done(){pw.value=""}
-    if(existing&&existing.passwordHash){
-      if(email)signInAccount(email,password).then(done);
-      else{toast("Questo account ha email e password: inseriscile per accedere");done()}
-      return;
+    if(fbUser&&fbProfile){
+      try{
+        await fbDb.collection("members").doc(fbUser.uid).update({
+          city:city,fav:favSelect.value,colour:colour,
+          updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+        fbProfile.city=city;fbProfile.fav=favSelect.value;fbProfile.colour=colour;
+        renderCommunity();toast("Profilo aggiornato, "+fbProfile.username+"!");
+      }catch(err){toast(fbError(err))}
+      done();return;
     }
-    if(existing){
-      if(email||password){
-        if(!validEmail(email)){toast("Inserisci un indirizzo email valido");done();return}
-        if(!password||password.length<6){toast("La password deve avere almeno 6 caratteri");done();return}
-        var other=memberByEmail(email);
-        if(other&&other.key!==key){toast("Email già registrata su questo dispositivo: accedi con email e password");done();return}
-        var salt=randomSalt();
-        hashPassword(password,salt).then(function(hash){
-          existing.email=email;existing.salt=salt;existing.passwordHash=hash;
-          existing.city=city;existing.fav=favSelect.value;existing.colour=colour;
-          startSession(key);toast("Account aggiornato con email e password, "+existing.username+"!");done();
-        },function(){toast("Questo browser non permette di proteggere la password: account non aggiornato");done()});
-      }else{
-        existing.city=city;existing.fav=favSelect.value;existing.colour=colour;
-        startSession(key);toast("Bentornato, "+existing.username+"!");done();
-      }
-      return;
+    if(!username||!email||!password){
+      toast("Per l'account condiviso servono username, email e password (oppure usa Google dal pulsante Account).");
+      done();return;
     }
-    createAccount(username,email,password,city,favSelect.value,colour).then(done);
+    await createAccount(username,email,password,city,favSelect.value,colour);
+    done();
   });
   document.getElementById("logoutBtn").addEventListener("click",doLogout);
   voteSearch.addEventListener("input",renderVoteOptions);
   voteSelect.addEventListener("change",updateGithub);
-  document.getElementById("voteBtn").addEventListener("click",function(){
-    var me=currentMember();
-    if(!me){toast("Prima crea il tuo account o accedi");document.getElementById("username").focus();return}
+  document.getElementById("voteBtn").addEventListener("click",async function(){
     if(!voteSelect.value){toast("Scegli un manga dal catalogo");return}
+    if(fbUser){
+      if(!requireFb())return;
+      try{await castSharedVote(voteSelect.value,false)}
+      catch(e){toast(fbError(e))}
+      return;
+    }
+    var me=legacyMember();
+    if(!me){toast("Prima crea il tuo account o accedi");openAccount(true);return}
     votes[week.key][me.username.toLowerCase()]=voteSelect.value;
     save(LS_VOTES,votes);renderCommunity();
-    toast("Voto registrato: "+voteSelect.value);
+    toast("Voto registrato su questo dispositivo: crea un account condiviso per farlo contare ovunque.");
   });
   renderVoteOptions();renderCommunity();loadGithubVotes();tickCountdown();setInterval(tickCountdown,1000);
+  initFirebase();
 })();
 </script>
 </body>
