@@ -383,23 +383,26 @@ img,video{max-width:100%}
 .drawer.open{visibility:visible;transition:transform .25s}
 @media(max-width:899px){
   .header-in{flex-wrap:nowrap;gap:5px}
-  .search{order:0;flex:1 1 auto;min-width:0}
+  .logo{flex:none}
+  .search{order:0;flex:1 1 90px;min-width:72px;max-width:300px}
   .search input{min-width:0}
   section[id],footer[id],main[id]{scroll-margin-top:56px}
   #community{scroll-margin-top:86px}
 }
 @media(max-width:560px){
-  header .wrap{padding:0 10px}
-  .logo{gap:0}
-  .logo>span:last-child{display:none}
+  header .wrap{padding:0 8px}
+  .header-in{gap:4px}
+  .logo{flex:none;gap:5px;font-size:.98rem}
+  .logo>span:last-child{display:inline}
   .logo-mark{width:34px;min-width:34px;height:34px;min-height:34px;flex-basis:34px}
   .icon-btn{width:36px;height:36px;flex:none}
-  .search{padding:2px 4px 2px 9px;gap:4px}
-  .search input{height:36px;font-size:.9rem}
+  .search{flex:1 1 80px;min-width:68px;padding:2px 4px 2px 8px;gap:3px}
+  .search svg{width:15px;height:15px}
+  .search input{height:36px;font-size:.88rem}
   .search button{display:none}
-  .account-btn{height:36px;padding:0 8px 0 5px;max-width:104px;gap:4px}
+  .account-btn{flex:none;height:36px;width:38px;padding:0;justify-content:center;gap:0}
   .account-btn .acc-avatar{flex-basis:24px;width:24px;height:24px}
-  .account-btn .acc-label{max-width:54px;font-size:.84rem}
+  .account-btn .acc-label{display:none}
 }
 .shop{cursor:zoom-in}
 .shop:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
@@ -416,7 +419,7 @@ img,video{max-width:100%}
       </nav>
       <form class="search" id="searchForm" role="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="searchInput" type="search" placeholder="Cerca un manga…" aria-label="Cerca un manga">
+        <input id="searchInput" type="search" placeholder="Cerca manga…" aria-label="Cerca un manga">
         <button type="submit">Cerca</button>
       </form>
       <button class="icon-btn" id="cartBtn" aria-label="Apri il carrello">
