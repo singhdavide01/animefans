@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AnimeFans</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+  <link href="AF blue.jpg" rel="icon">  
+  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="style.css"> 
+  <style>
+      .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* controls space between icon and text */
+}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR (same as your site) -->
+<header class="navbar">
+    <div class="nav-left"> 
+    <a href="index.html"> 
+    <img src="AF blue.jpg" alt="AnimeFans" class="logo"style /></a>
+  </div>
+   <button class="nav-toggle" aria-label="Toggle menu">
+    <i class="fa fa-bars"></i>
+  </button>
+
+  <nav class="nav-menu"> 
+  <button class="nav-close" aria-label="Close menu">
+    <i class="fa fa-times"></i>
+  </button> 
+  <a href="index.html" class="nav-link"><i class="fa fa-home"></i>Home</a>
+  <a href="index.html" class="nav-link active">AnimeFans</a>
+  </nav>
+</header>
+
+<main class="auth-page">
+
+  <!-- 🔥 SEZIONE GIÀ LOGGATO -->
+  <div class="auth-card" id="alreadyLogged" style="display:none;">
+    <h1>Welcome Back</h1>
+    <p id="userEmail"></p>
+    <button id="logoutBtn" class="primary-btn">Logout</button>
+  </div>
+
+  <!-- 🔥 SEZIONE LOGIN -->
+  <div class="auth-card" id="loginSection">
+    <h1 id="formTitle">Welcome</h1>
+    <p class="auth-subtitle" id="formSubtitle">Log in to your account</p>
+
+    <!-- GOOGLE LOGIN -->
+    <button class="google-btn">
+      <i class="fab fa-google"></i>
+      Continue with Google
+    </button>
+
+    <div class="divider">
+      <span>or</span>
+    </div>
+
+    <!-- FORM -->
+    <form id="authForm">
+      <div class="field">
+        <input type="email" placeholder="Email" required>
+      </div>
+
+      <div class="field">
+        <input type="password" placeholder="Password" required>
+      </div>
+
+      <div class="field register-only hidden">
+        <input type="password" placeholder="Confirm Password">
+      </div>
+
+      <button type="submit" class="primary-btn">
+        Log In
+      </button>
+    </form>
+
+    <p class="switch-text">
+      <span id="switchQuestion">Don’t have an account?</span>
+      <button id="switchMode" type="button">Register</button>
+    </p>
+  </div>
+
+</main>
+
+<script>
+  const switchBtn = document.getElementById('switchMode');
+  const formTitle = document.getElementById('formTitle');
+  const formSubtitle = document.getElementById('formSubtitle');
+  const submitBtn = document.querySelector('.primary-btn');
+  const registerFields = document.querySelectorAll('.register-only');
+
+  let isLogin = true;
+
+  switchBtn.addEventListener('click', () => {
+    isLogin = !isLogin;
+
+    formTitle.textContent = isLogin ? 'Welcome' : 'Create account';
+    formSubtitle.textContent = isLogin
+      ? 'Log in to your account'
+      : 'Join AnimeFans today';
+
+    submitBtn.textContent = isLogin ? 'Log In' : 'Register';
+    switchBtn.textContent = isLogin ? 'Register' : 'Log In';
+
+    document.getElementById('switchQuestion').textContent =
+      isLogin ? 'Don’t have an account?' : 'Already have an account?';
+
+    registerFields.forEach(f =>
+      f.classList.toggle('hidden', isLogin)
+    );
+  });
+
+  
+</script>
+<script>
+    const toggle = document.querySelector('.nav-toggle');
+  const closeBtn = document.querySelector('.nav-close');
+  const menu = document.querySelector('.nav-menu');
+  const links = document.querySelectorAll('.nav-link');
+
+  const cartLink = document.querySelector('a[href="#cart"]');
+  const cartBar = document.getElementById('cart');
+
+  toggle.addEventListener('click', () => menu.classList.add('open'));
+  closeBtn.addEventListener('click', () => menu.classList.remove('open'));
+
+  links.forEach(link => {
+    link.addEventListener('click', (e) => {
+
+      // CART LINK: toggle cart + active state
+      if (link === cartLink) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const isOpen = cartBar.classList.toggle('open');
+
+        // clear all active states
+        links.forEach(l => l.classList.remove('active'));
+
+        // only set active if cart is OPEN
+        if (isOpen) {
+          link.classList.add('active');
+        }
+
+        menu.classList.remove('open');
+        return;
+      }
+
+      // NORMAL NAV LINKS
+      links.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+
+      // close cart if open
+      cartBar.classList.remove('open');
+
+      // close menu on mobile
+      menu.classList.remove('open');
+    });
+  });
+</script>
+ <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBlcFCix7kKpxN8Zx7R_uwT26FK4Ya3Mjo",
+    authDomain: "animefans-a1673.firebaseapp.com",
+    projectId: "animefans-a1673",
+    storageBucket: "animefans-a1673.firebasestorage.app",
+    messagingSenderId: "531313140462",
+    appId: "1:531313140462:web:69dc1858584735123149ff"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+
+  const form = document.getElementById("authForm");
+  const googleBtn = document.querySelector(".google-btn"); 
+
+  let isLoginMode = true;
+
+  // 🔁 TOGGLE LOGIN / REGISTER
+  switchBtn.addEventListener("click", () => {
+    isLoginMode = !isLoginMode;
+  });
+
+  // 🔵 GOOGLE LOGIN
+  googleBtn.addEventListener("click", () => {
+    signInWithPopup(auth, provider)
+      .then((result) => {
+        alert("Benvenuto " + result.user.displayName);
+        window.location.href = "index.html";
+      })
+      .catch((error) => {
+        alert(error.message);
+      });
+  });
+
+  // 📧 EMAIL LOGIN / REGISTER
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const email = form.querySelector('input[type="email"]').value;
+    const password = form.querySelectorAll('input[type="password"]')[0].value;
+    const confirmPassword = form.querySelectorAll('input[type="password"]')[1]?.value;
+
+    if (isLoginMode) {
+      // LOGIN
+      signInWithEmailAndPassword(auth, email, password)
+        .then(() => {
+          alert("Login effettuato!");
+          window.location.href = "index.html";
+        })
+        .catch(error => alert(error.message));
+    } else {
+      // REGISTER
+      if (password !== confirmPassword) {
+        alert("Le password non coincidono!");
+        return;
+      }
+
+      createUserWithEmailAndPassword(auth, email, password)
+        .then(() => {
+          alert("Account creato con successo!");
+          window.location.href = "index.html";
+        })
+        .catch(error => alert(error.message));
+    }
+  });
+
+  // 👀 CONTROLLO SESSIONE
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      console.log("Utente loggato:", user.email);
+    }
+  });
+  import { signOut } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+
+const alreadyLogged = document.getElementById("alreadyLogged");
+const loginSection = document.getElementById("loginSection");
+const logoutBtn = document.getElementById("logoutBtn");
+const userEmail = document.getElementById("userEmail");
+
+onAuthStateChanged(auth, (user) => {
+
+  if (user) {
+    // 🔥 NASCONDE LOGIN
+    loginSection.style.display = "none";
+
+    // 🔥 MOSTRA BLOCCO LOGGATO
+    alreadyLogged.style.display = "block";
+
+    // 🔥 MOSTRA EMAIL UTENTE
+    userEmail.textContent = "Logged as: " + user.email;
+
+  } else {
+    alreadyLogged.style.display = "none";
+    loginSection.style.display = "block";
+  }
+
+});
+
+logoutBtn.addEventListener("click", () => {
+  signOut(auth).then(() => {
+    alert("Logout successful");
+    window.location.reload();
+  });
+});
+
+</script>
+</body>
+</html>

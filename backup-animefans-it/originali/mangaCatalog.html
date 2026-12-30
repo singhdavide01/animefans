@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AnimeFans - Catalog</title>
+
+<link href="AF blue.jpg" rel="icon">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+ <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+
+
+<style>
+
+body{
+
+  margin:0;
+
+  font-family:'Poppins', sans-serif;
+
+  background:#f4f6f9;
+
+  color:#222;
+
+}
+
+
+
+/* HEADER */ 
+
+
+
+/* CONTROLS */
+
+.controls{
+
+  display:flex;
+
+  gap:12px;
+
+  justify-content:center;
+
+  padding:20px;
+
+  flex-wrap:wrap;
+
+}
+
+
+
+input, select{
+
+  padding:10px 15px; 
+
+  border:1px solid #ddd;
+
+  font-size:14px;
+
+  background:white;
+
+}
+
+
+
+button{
+
+  padding:10px 18px;
+
+  border:none;
+
+  background:#1e73ff; 
+
+  cursor:pointer;
+
+  font-weight:500;
+
+}
+
+
+
+button:hover{
+
+  background:#155ed8;
+
+}
+
+
+
+/* CATALOG GRID */
+
+.catalog{
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+
+  gap:25px;
+
+  padding:30px;
+
+  max-width:1300px;
+
+  margin:auto;
+
+}
+
+
+
+.card{
+
+  background:white; 
+
+  padding:15px;
+
+  cursor:pointer;
+
+  transition:0.25s;
+
+  box-shadow:0 4px 12px rgba(0,0,0,0.05);
+
+}
+
+
+
+.card:hover{
+
+  transform:translateY(-5px);
+
+}
+
+
+
+.card img{
+
+  width:100%;
+
+  height:300px;
+
+  object-fit:cover; 
+
+}
+
+
+
+.card h3{
+
+  font-size:16px;
+
+  margin:10px 0 5px;
+
+}
+
+
+
+/* DETAILS */
+
+.details{
+
+  background:white;
+
+  padding:40px;
+
+  max-width:1000px;
+
+  margin:30px auto; 
+
+  box-shadow:0 6px 20px rgba(0,0,0,0.05);
+
+}
+
+
+
+.character-card{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:15px;
+
+  background:#f8f9fb;
+
+  padding:12px;
+
+  margin:12px 0; 
+
+  cursor:pointer;
+
+}
+
+
+
+.character-card:hover{
+
+  background:#eaf1ff;
+
+}
+
+
+
+.character-card img{
+
+  width:60px;
+
+  height:60px;
+
+  object-fit:cover; 
+
+}
+
+
+
+.show-more-wrapper{
+
+  text-align:center;
+
+  padding:30px;
+
+}
+
+h1, h2, h3 {
+
+  margin-top: 30px;
+
+}
+
+.details h2 {
+
+  margin-top: 20px;
+
+}
+
+
+
+.details h3 {
+
+  margin-top: 35px;
+
+}
+
+
+
+.details strong {
+
+  display: inline-block;
+
+  margin-top: 15px;
+
+}
+
+.character-full{
+
+  margin-top:30px;
+
+  padding:20px;
+
+  background:#f8f9fb; 
+
+}
+
+
+
+.character-full h3{
+
+  margin-bottom:15px;
+
+}
+
+
+
+.character-image-wrapper{
+
+  text-align:left;
+
+  margin-bottom:20px;
+
+}
+
+
+
+.character-image-wrapper img{
+
+  width:200px; 
+
+}
+
+
+
+.character-info p{
+
+  margin:8px 0;
+
+  line-height:1.5;
+
+}
+
+
+
+.character-actions{
+
+  margin-top:20px;
+
+  display:flex;
+
+  gap:15px;
+
+}
+
+/* CONTROLS CONTAINER */
+
+.controls{
+
+  display:flex;
+
+  gap:15px;
+
+  justify-content:center;
+
+  align-items:center;
+
+  padding:25px;
+
+  flex-wrap:wrap;
+
+  background:white;
+
+  box-shadow:0 4px 15px rgba(0,0,0,0.05); 
+
+  max-width:1000px;
+
+  margin:30px auto;
+
+}
+
+
+
+/* SEARCH BOX */
+
+.search-box{
+
+  position:relative;
+
+}
+
+
+
+.search-box i{
+
+  position:absolute;
+
+  left:15px;
+
+  top:50%;
+
+  transform:translateY(-50%);
+
+  color:#888;
+
+}
+
+
+
+.search-box input{
+
+  padding:12px 15px 12px 40px; 
+
+  border:1px solid #ddd;
+
+  width:250px;
+
+  font-size:14px;
+
+  transition:0.3s;
+
+}
+
+
+
+.search-box input:focus{
+
+  outline:none;
+
+  border-color:#1e73ff;
+
+  box-shadow:0 0 0 3px rgba(30,115,255,0.15);
+
+}
+
+
+
+/* SELECT BOX */
+
+.select-box{
+
+  position:relative;
+
+}
+
+
+
+.select-box i{
+
+  position:absolute;
+
+  left:15px;
+
+  top:50%;
+
+  transform:translateY(-50%);
+
+  color:#888;
+
+}
+
+
+
+.select-box select{
+
+  padding:12px 15px 12px 40px; 
+
+  border:1px solid #ddd;
+
+  font-size:14px;
+
+  appearance:none;
+
+  cursor:pointer;
+
+  min-width:180px;
+
+}
+
+
+
+/* SEARCH BUTTON */
+
+.search-btn{
+
+  padding:12px 25px;
+
+  border:none; 
+
+  font-weight:600;
+
+  background: #007bff;
+
+  color:white;
+
+  cursor:pointer;
+
+  transition:0.3s;
+
+}
+
+
+
+.search-btn:hover{ 
+
+  box-shadow:0 6px 15px rgba(30,115,255,0.3);
+
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* controls space between icon and text */
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<header class="navbar">
+
+    <div class="nav-left">
+
+      <a href="login.html">
+
+        <img src="AF blue.jpg" alt="AnimeFans" class="logo" /></a>
+
+    </div>
+
+
+
+    <button class="nav-toggle" aria-label="Toggle menu">
+
+      <i class="fa fa-bars"></i>
+
+    </button>
+
+
+
+    <nav class="nav-menu">
+
+      <button class="nav-close" aria-label="Close menu">
+
+        <i class="fa fa-times"></i>
+
+      </button> 
+
+      <a href="index.html" class="nav-link"><i class="fa fa-home"></i>Home</a>
+
+      <a href="mangaCatalog.html" class="nav-link active"><i class="fa fa-book"></i>Catalog</a> 
+      <a href="mangaCollection.html" class="nav-link"><i class="fa fa-layer-group"></i>Collection</a>  
+      <a href="about.html" class="nav-link"><i class="fa fa-info"></i>About Us</a>
+
+    </nav>
+
+  </header>
+
+
+
+<div class="controls">
+
+  
+
+  <div class="search-box">
+
+    <i class="fa fa-search"></i>
+
+    <input type="text" id="searchInput" placeholder="Search manga...">
+
+  </div>
+
+
+
+  <div class="select-box">
+
+    <i class="fa fa-filter"></i>
+
+    <select id="genreSelect">
+
+      <option value="">All Genres</option>
+
+      <option value="1">Action</option>
+
+  <option value="2">Adventure</option>
+
+  <option value="8">Drama</option>
+
+  <option value="10">Fantasy</option>
+
+  <option value="14">Horror</option>
+
+  <option value="7">Mystery</option>
+
+  <option value="21">Romance</option>
+
+  <option value="23">Sci-Fi</option>
+
+  <option value="37">Psychological</option> 
+
+    </select>
+
+  </div>
+
+
+
+  <button class="search-btn" onclick="newSearch()">
+
+    <i class="fa fa-search"></i> Search
+
+  </button>
+
+
+
+</div>
+
+
+
+<div id="mainContent">
+
+
+
+  <!-- CATALOG SECTION -->
+
+  <div id="catalogSection">
+
+    <div class="catalog" id="catalog"></div>
+
+    <div class="show-more-wrapper">
+
+      <button id="showMoreBtn" class="show-more-btn" onclick="loadMore()">Show More</button>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- DETAILS SECTION -->
+
+  <div id="detailsSection" style="display:none;"></div>
+
+
+
+</div>
+
+
+
+<script>
+
+  const toggle = document.querySelector('.nav-toggle');
+
+  const closeBtn = document.querySelector('.nav-close');
+
+  const menu = document.querySelector('.nav-menu');
+
+  const links = document.querySelectorAll('.nav-link');
+
+
+
+  const cartLink = document.querySelector('a[href="#cart"]');
+
+  const cartBar = document.getElementById('cart');
+
+
+
+  toggle.addEventListener('click', () => menu.classList.add('open'));
+
+  closeBtn.addEventListener('click', () => menu.classList.remove('open'));
+
+
+
+  links.forEach(link => {
+
+    link.addEventListener('click', (e) => {
+
+
+
+      // CART LINK: toggle cart + active state
+
+      if (link === cartLink) {
+
+        e.preventDefault();
+
+        e.stopPropagation();
+
+
+
+        const isOpen = cartBar.classList.toggle('open');
+
+
+
+        // clear all active states
+
+        links.forEach(l => l.classList.remove('active'));
+
+
+
+        // only set active if cart is OPEN
+
+        if (isOpen) {
+
+          link.classList.add('active');
+
+        }
+
+
+
+        menu.classList.remove('open');
+
+        return;
+
+      }
+
+
+
+      // NORMAL NAV LINKS
+
+      links.forEach(l => l.classList.remove('active'));
+
+      link.classList.add('active');
+
+
+
+      // close cart if open
+
+      cartBar.classList.remove('open');
+
+
+
+      // close menu on mobile
+
+      menu.classList.remove('open');
+
+    });
+
+  });
+
+</script>
+
+<script>
+
+
+
+let currentPage = 1;
+
+let currentQuery = "";
+
+let currentGenre = "";
+
+let isLoading = false;
+
+
+
+const catalog = document.getElementById("catalog");
+
+
+
+async function fetchManga(reset=false){
+
+
+
+  if(isLoading) return;
+
+  isLoading = true;
+
+
+
+  if(reset){
+
+    currentPage = 1;
+
+    catalog.innerHTML = "";
+
+  }
+
+
+
+  let url = `https://api.jikan.moe/v4/manga?limit=20&page=${currentPage}`;
+
+
+
+  if(currentQuery){
+
+    url += `&q=${currentQuery}`;
+
+  }
+
+
+
+  if(currentGenre){
+
+    url += `&genres=${currentGenre}`;
+
+  }
+
+
+
+  try{
+
+    const res = await fetch(url);
+
+    const data = await res.json();
+
+
+
+    displayManga(data.data);
+
+
+
+    if(!data.pagination.has_next_page){
+
+      document.getElementById("showMoreBtn").style.display="none";
+
+    }else{
+
+      document.getElementById("showMoreBtn").style.display="inline-block";
+
+    }
+
+
+
+  }catch(err){
+
+    console.log("API Error:",err);
+
+  }
+
+
+
+  isLoading = false;
+
+}
+
+
+
+function displayManga(mangas){
+
+  mangas.forEach(manga=>{
+
+    const card = document.createElement("div");
+
+    card.className="card";
+
+    card.innerHTML=`
+
+      <img src="${manga.images.jpg.image_url}">
+
+      <h3>${manga.title}</h3>
+
+      <p>Score: ${manga.score || "N/A"}</p>
+
+    `;
+
+    card.onclick = () => loadDetails(manga.mal_id);
+
+    catalog.appendChild(card);
+
+  });
+
+}
+
+
+
+function newSearch(){
+
+  currentQuery = document.getElementById("searchInput").value;
+
+  currentGenre = document.getElementById("genreSelect").value;
+
+  fetchManga(true);
+
+}
+
+
+
+function loadMore(){
+
+  currentPage++;
+
+  fetchManga();
+
+}
+
+
+
+async function loadDetails(id){
+
+
+
+  document.getElementById("catalogSection").style.display="none";
+
+  const detailsSection = document.getElementById("detailsSection");
+
+  detailsSection.style.display="block";
+
+  detailsSection.innerHTML = "<p>Loading...</p>";
+
+
+
+  try{
+
+    const res = await fetch(`https://api.jikan.moe/v4/manga/${id}`);
+
+    const data = await res.json();
+
+
+
+    const charRes = await fetch(`https://api.jikan.moe/v4/manga/${id}/characters`);
+
+    const charData = await charRes.json();
+
+
+
+    detailsSection.innerHTML = `
+
+      <div class="details">
+
+        <button style="color:white;" onclick="goBack()">⬅ Back</button>
+
+        <h2>${data.data.title}</h2>
+
+        <img src="${data.data.images.jpg.image_url}" width="200">
+
+        <p><strong>Genres:</strong> ${data.data.genres.map(g=>g.name).join(", ")}</p>
+
+        <p>${data.data.synopsis || "No description available."}</p>
+
+
+
+        <h3>Characters</h3>
+
+        ${charData.data.slice(0,10).map(c=>`
+
+          <div class="character-card"
+
+            onclick="showCharacter('${c.character.name}','${c.character.images.jpg.image_url}')">
+
+            <img src="${c.character.images.jpg.image_url}">
+
+            ${c.character.name}
+
+          </div>
+
+        `).join("")}
+
+
+
+        <div id="characterDetails"></div>
+
+      </div>
+
+    `;
+
+  }catch(err){
+
+    detailsSection.innerHTML="<p>Error loading details.</p>";
+
+  }
+
+}
+
+
+
+function showCharacter(name, image){
+
+
+
+  document.getElementById("characterDetails").innerHTML = `
+
+    <div class="character-full">
+
+      <h3>${name}</h3>
+
+
+
+      <div class="character-image-wrapper">
+
+        <img src="${image}" alt="${name}">
+
+      </div>
+
+
+
+      <div class="character-info">
+
+        <p><strong>Role:</strong> Main / Supporting Character</p>
+
+        <p><strong>Description:</strong> This character plays an important role in the story and contributes significantly to the plot development.</p>
+
+        <p><strong>Status:</strong> Alive</p>
+
+      </div>
+
+
+
+      <div class="character-actions">
+
+        <!--<button>Add Figure to Cart</button>
+
+        <button>Add Cosplay to Cart</button>-->
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+
+function goBack(){
+
+  document.getElementById("detailsSection").style.display="none";
+
+  document.getElementById("catalogSection").style.display="block";
+
+}
+
+
+
+fetchManga(true);
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

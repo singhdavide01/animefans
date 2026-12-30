@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>About Us</title>
+
+    <link href="AF blue.jpg" rel="icon">
+  <link rel="stylesheet" href="style.css" /> 
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+  <style>
+      .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* controls space between icon and text */
+}
+  </style>
+
+</head>
+
+<body>
+
+
+
+    <header class="navbar">
+
+  <div class="nav-left"> 
+
+    <a href="login.html"> 
+
+    <img src="AF blue.jpg" alt="AnimeFans" class="logo" /></a>
+
+  </div>
+
+
+
+  <button class="nav-toggle" aria-label="Toggle menu">
+
+    <i class="fa fa-bars"></i>
+
+  </button>
+
+
+
+  <nav class="nav-menu"> 
+
+  <button class="nav-close" aria-label="Close menu">
+
+    <i class="fa fa-times"></i>
+
+  </button>
+
+    <form class="search-forrm">
+
+  <div class="search-wrapper">
+
+    <input id="searchInput"  type="search" placeholder="Search" />
+
+    <i class="fa fa-search"></i>
+
+  </div>
+
+</form> 
+
+    <a href="index.html" class="nav-link"><i class="fa fa-home"></i>Home</a>   
+    <a href="mangaCatalog.html" class="nav-link"><i class="fa fa-book"></i>Catalog</a> 
+    <a href="mangaCollection.html" class="nav-link"><i class="fa fa-layer-group"></i>Collection</a>
+    <a href="about.html" class="nav-link active"><i class="fa fa-info"></i>About Us</a>
+
+  </nav>
+
+</header>
+
+  <main class="about-page">
+
+
+
+    <!-- HERO -->
+
+    <section class="about-hero">
+
+      <h1>AnimeFans</h1>
+
+      <p>Your world of manga, figures, and cosplay — in one place.</p>
+
+    </section>
+
+
+
+    <!-- STORY -->
+
+    <section class="about-section">
+
+      <h2>Our Story</h2>
+
+      <p>
+
+        We started as fans — the kind who stayed up late reading manga,
+
+        hunting for rare figures, and planning the next cosplay build.
+
+        What began as a passion turned into a store made by fans, for fans.
+
+      </p>
+
+      <p>
+
+        Our goal is simple: bring authentic anime culture closer to you,
+
+        with quality products and a community-first mindset.
+
+      </p>
+
+    </section>
+
+
+
+    <!-- WHAT WE OFFER -->
+
+    <section class="about-section">
+
+      <h2>What We Offer</h2>
+
+
+
+      <ul class="about-list">
+
+        <li><strong>Manga</strong> — from timeless classics to new releases</li>
+
+        <li><strong>Figures & Toys</strong> — detailed, collectible, and display-worthy</li>
+
+        <li><strong>Cosplay</strong> — outfits and accessories to bring characters to life</li>
+
+      </ul>
+
+    </section>
+
+
+
+    <!-- VALUES -->
+
+    <section class="about-section">
+
+      <h2>Why Choose Us</h2>
+
+
+
+      <div class="about-values">
+
+        <div class="value-card">
+
+          <h3>Authenticity</h3>
+
+          <p>Only genuine products — no cheap knockoffs.</p>
+
+        </div>
+
+
+
+        <div class="value-card">
+
+          <h3>Passion</h3>
+
+          <p>We love anime culture as much as you do.</p>
+
+        </div>
+
+
+
+        <div class="value-card">
+
+          <h3>Community</h3>
+
+          <p>More than a shop — a place for fans to belong.</p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- CLOSING -->
+
+    <section class="about-cta"> 
+
+      <h2>Join the Journey</h2> 
+
+       
+
+      <p>
+
+        Whether you’re a collector, a reader, or a cosplayer —
+
+        you’re welcome here. <br>
+        Email - anifansfeedback@gmail.com <br>
+        Contact - +39 3516641545
+
+      </p>
+
+    </section>
+
+
+
+  </main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const searchInput = document.getElementById("searchInput");
+
+  searchInput.addEventListener("input", function () {
+
+    const searchValue = searchInput.value.trim();
+
+    // Rimuove vecchi highlight
+    removeHighlights();
+
+    if (searchValue === "") return;
+
+    highlightText(document.body, searchValue);
+
+  });
+
+  function highlightText(element, text) {
+
+    const regex = new RegExp(text, "gi");
+
+    for (let node of element.childNodes) {
+
+      if (node.nodeType === 3) { // nodo testo
+
+        if (regex.test(node.nodeValue)) {
+
+          const span = document.createElement("span");
+          span.innerHTML = node.nodeValue.replace(regex, match =>
+            `<span class="highlight">${match}</span>`
+          );
+
+          node.replaceWith(span);
+        }
+
+      } else if (node.nodeType === 1 && node.childNodes && 
+                 node.tagName !== "SCRIPT" && 
+                 node.tagName !== "STYLE" && 
+                 node.id !== "searchInput") {
+
+        highlightText(node, text);
+      }
+
+    }
+  }
+
+  function removeHighlights() {
+    document.querySelectorAll(".highlight").forEach(el => {
+      el.outerHTML = el.innerHTML;
+    });
+  }
+
+});
+</script>
+<script>
+
+  const toggle = document.querySelector('.nav-toggle');
+
+  const closeBtn = document.querySelector('.nav-close');
+
+  const menu = document.querySelector('.nav-menu');
+
+  const links = document.querySelectorAll('.nav-link');
+
+
+
+  const cartLink = document.querySelector('a[href="#cart"]');
+
+  const cartBar = document.getElementById('cart');
+
+
+
+  toggle.addEventListener('click', () => menu.classList.add('open'));
+
+  closeBtn.addEventListener('click', () => menu.classList.remove('open'));
+
+
+
+  links.forEach(link => {
+
+    link.addEventListener('click', (e) => {
+
+
+
+      // CART LINK: toggle cart + active state
+
+      if (link === cartLink) {
+
+        e.preventDefault();
+
+        e.stopPropagation();
+
+
+
+        const isOpen = cartBar.classList.toggle('open');
+
+
+
+        // clear all active states
+
+        links.forEach(l => l.classList.remove('active'));
+
+
+
+        // only set active if cart is OPEN
+
+        if (isOpen) {
+
+          link.classList.add('active');
+
+        }
+
+
+
+        menu.classList.remove('open');
+
+        return;
+
+      }
+
+
+
+      // NORMAL NAV LINKS
+
+      links.forEach(l => l.classList.remove('active'));
+
+      link.classList.add('active');
+
+
+
+      // close cart if open
+
+      cartBar.classList.remove('open');
+
+
+
+      // close menu on mobile
+
+      menu.classList.remove('open');
+
+    });
+
+  });
+
+</script>
+
+
+
+</body>
+
+</html>

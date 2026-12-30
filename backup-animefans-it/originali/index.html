@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AnimeFans</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Fonts & Icons -->
+   <link href="AF blue.jpg" rel="icon">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+  <!-- Styles --> 
+  <link rel="stylesheet" href="style.css" />  
+  <style>
+     /* .size-box{
+  width: 500px;
+}
+
+.size-title{
+  margin-bottom: 10px;
+}
+
+.sizes{
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+.size-btn{
+  padding: 6px 8px;    
+  border: 2px solid #ccc;
+  background: #f5f5f5;
+  cursor: pointer;
+  font-size: 12px;   
+  transition: 0.2s;
+}
+
+.size-btn:hover{
+  border-color: #000;
+}
+
+.size-btn.active{
+  border: 2px solid black;
+  background: white;
+}*/
+.fumetterie {
+  padding: 50px;
+  background: #f9fafc;
+}
+
+.fumetterie h2 {
+  font-size: 30px;
+  margin-bottom: 30px;
+}
+
+/* MAPPA GRANDE */
+.main-map iframe {
+  width: 100%;
+  height: 350px;
+  border: none;
+  border-radius: 15px;
+  margin-bottom: 40px;
+}
+
+/* GRID */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+/* CARD */
+.shop-card {
+  background: white; 
+  padding: 15px;
+  transition: 0.3s;
+  border: 1px solid #eee;
+}
+
+.shop-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+}
+
+/* MAPPA CARD */
+.shop-card iframe {
+  width: 100%;
+  height: 200px; 
+  border: none;
+  margin: 10px 0;
+}
+
+/* BUTTON */
+.shop-card a {
+  display: inline-block;
+  padding: 10px 15px;
+  background: #0077ff;
+  color: white; 
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.shop-card a:hover {
+  background: #eef5ff;
+  color: black;
+}
+@media (max-width: 768px) {
+
+  .fumetterie {
+    padding: 25px 15px;
+  }
+
+  .fumetterie h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  /* MAIN MAP */
+  .main-map iframe {
+    height: 250px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+  }
+
+  /* GRID → 1 COLUMN */
+  .shop-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* CARD */
+  .shop-card {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .shop-card h3 {
+    font-size: 18px;
+  }
+
+  .shop-card p {
+    font-size: 14px;
+    color: #555;
+  }
+
+  /* MAP INSIDE CARD */
+  .shop-card iframe {
+    height: 180px;
+    border-radius: 10px;
+  }
+
+  /* BUTTON */
+  .shop-card a {
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 8px;
+  }
+}
+.footer {
+  background: #fff;
+  color: #0f172a;
+  padding: 40px 20px 10px;
+  margin-top: 50px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+.footer-section h2,
+.footer-section h3 {
+  margin-bottom: 10px;
+}
+
+.footer-section a {
+  display: block;
+  color: #0f172a;
+  text-decoration: none;
+  margin-bottom: 6px;
+  transition: 0.2s;
+}
+
+.footer-section a:hover {
+  color: #0077ff;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #333;
+  margin-top: 30px;
+  padding-top: 15px;
+  font-size: 14px; 
+} 
+.search-wrapper i{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#777;
+  cursor: pointer; 
+  pointer-events: auto;
+} 
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* controls space between icon and text */
+}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-left"> 
+    <a href="login.html"> 
+    <img src="AF blue.jpg" alt="AnimeFans" class="logo" /></a>
+  </div>
+
+  <button class="nav-toggle" aria-label="Toggle menu">
+    <i class="fa fa-bars"></i>
+  </button>
+
+  <nav class="nav-menu"> 
+  <button class="nav-close" aria-label="Close menu">
+    <i class="fa fa-times"></i>
+  </button>
+    <form class="search-forrm">
+  <div class="search-wrapper">
+    <input type="search" id="searchInput" placeholder="Search" />
+    <i id="searchIcon" class="fa fa-search"></i>
+  </div>
+</form> 
+    <a href="index.html" class="nav-link active"><i class="fa fa-home"></i> Home</a>
+    <a href="#manga" class="nav-link"><i class="fa fa-book-open"></i> Manga</a>
+    <a href="#cosplay" class="nav-link"><i class="fa fa-user-astronaut"></i> Cosplay</a>
+    <a href="#toys" class="nav-link"><i class="fa fa-dragon"></i> Toys</a>
+    <a href="#cart" class="nav-link">Cart <i class="fa fa-shopping-cart"></i></a> 
+    <a href="about.html" class="nav-link"><i class="fa fa-info"></i> About Us</a>
+  </nav>
+</header>
+
+<!-- CART SIDEBAR -->
+<aside class="cart" id="cart">
+  <div class="cart-header">
+    <h2>Cart</h2>
+    <button class="cart-close" aria-label="Close cart">✕</button>
+  </div>
+
+  <div class="cart-items"></div>
+
+  <div class="cart-footer">
+    <div class="cart-total">
+      Total: €<span id="cart-total">0.00</span>
+    </div>
+    <button id="checkoutBtn" class="checkout-btn">Checkout</button>
+  </div>
+</aside> 
+
+<!-- MAIN -->
+<main class="page">
+
+  <!-- HERO / GALLERY -->
+  <section id="slider" class="gallery owl-carousel">
+    <img src="chainsaw man.jpg" alt="Chainsaw Man" loading="lazy" />
+    <img src="jujutsu-kaisen-vol-1.jpg" alt="Jujutsu Kaisen" loading="lazy" />
+    <img src="one-piece-vol-1.jpg" alt="One Piece" loading="lazy" /> 
+    <img src="7thTimeLoop.jpg" alt="7th Time Loop" loading="lazy" />
+    <img src="aoHaruRide.jpg" alt="Ao Haru Ride" loading="lazy" />
+    <img src="assassinationClassroom.jpg" alt="Assassination Classroom" loading="lazy" /> 
+     <img src="attack-on-titan.jpg" alt="Attack On Titan" loading="lazy" />
+    <img src="bakiTheGrappler.jpg" alt="Baki The Grappler" loading="lazy" />
+    <img src="battleAngelAlita-MarsChronicle.jpg" alt="Battle Angel Alita - Mars Chronicle" loading="lazy" /> 
+    <img src="beastars.jpg" alt="Beastars" loading="lazy" />
+    <img src="berserk.jpg" alt="Berserk" loading="lazy" />
+    <img src="blackClover.jpg" alt="Black Clover" loading="lazy" />
+     <img src="blackSummoner.jpg" alt="Black Summoner" loading="lazy" />
+    <img src="blade&bastard.jpg" alt="Blade & Bastard" loading="lazy" />
+    <img src="blame.jpg" alt="Blame" loading="lazy" /> 
+    <img src="bleach.jpg" alt="Bleach" loading="lazy" />
+    <img src="blueExorcist.jpg" alt="Blue Exorcist" loading="lazy" />
+    <img src="blueLock.jpg" alt="Blue Lock" loading="lazy" />
+  </section>
+
+  <!-- MANGA GRID -->
+  <section id="manga" class="products">
+    <h2 class="section-title">Manga</h2>
+    <!-- PRODUCT CARD -->
+<article class="product-card" onclick="openModal()">
+  <img src="chainsaw man.jpg" alt="Chainsaw Man" />
+  <h3>Chainsaw Man</h3>
+  <div class="price-row">
+    <span class="price">€10.00</span>
+    <button class="btn-cart" data-name="chainsaw man vol 1" data-price="10">
+      <i class="fa fa-cart-plus"></i>
+    </button>
+  </div>
+</article>
+
+
+<!-- POPUP MODAL -->
+<div id="mangaModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+
+    <img id="modalImage" src="chainsaw man.jpg" class="modal-img">
+
+    <h2>Chainsaw Man</h2>
+
+    <p id="modalDescription">
+      Volume 1: Denji is a poor boy working as a Devil Hunter...
+    </p>
+
+    <label for="volumeSelect" class="volume-label">Select Volume:</label>
+
+<div class="select-wrapper">
+  <select id="volumeSelect" class="volume-select" onchange="changeVolume()">
+    <option value="1">Volume 1</option>
+    <option value="2">Volume 2</option>
+    <option value="3">Volume 3</option>
+  </select>
+</div>
+
+    <div class="price-row">
+      <span class="price" id="modalPrice">€10.00</span>
+      <button class="btn-cart" data-name="chainsaw man vol 1" data-price="10">
+        <i class="fa fa-cart-plus"></i>  
+      </button>
+    </div>
+
+  </div>
+</div> 
+    <article class="product-card">
+      <img src="jujutsu-kaisen-vol-1.jpg" alt="Jujutsu Kaisen" />
+      <h3>Jujutsu Kaisen</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Jujutsu Kaisen vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <img src="one-piece-vol-1.jpg" alt="One Piece" />
+      <h3>One Piece</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="One Piece vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+     <article class="product-card">
+      <img src="berserk.jpg" alt="Berserk" />
+      <h3>Berserk</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Berserk vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="Monthly-Girls-Nozaki-kun-vol-1.jpg" alt="Monthly Girls Nozaki -kun" />
+      <h3>Monthly Girls Nozaki -kun</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Monthly Girls Nozaki -kun vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="Tokyo-revengers-vol-1.jpg" alt="Tokyo Revengers" />
+      <h3>Tokyo Revengers</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Tokyo Revengers vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="spy-family-vol-1.jpg" alt="Spy Family" />
+      <h3>Spy Family</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Spy Family vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="the-promised-neverland-667x1000.jpg" alt="the promised neverland" />
+      <h3>the promised neverland</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="the promised neverland vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="hells-paradise-697x1000.jpg" alt="hells paradise" />
+      <h3>hells paradise</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="hells paradise vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="narutoVol1.jpg" alt="Naruto" />
+      <h3>Naruto</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Naruto vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="myDressUpDarlingVol1.jpg" alt="My Dress Up Darling" />
+      <h3>My Dress Up Darling</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="My Dress Up Darling vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="theEminenceInShadow.jpg" alt="The Eminence in Shadow" />
+      <h3>The Eminence in Shadow</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="The Eminence in Shadow vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="dragonBallSuper.jpg" alt="Dragon Ball Super" />
+      <h3>Dragon Ball Super</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Dragon Ball Super vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="sakamotoDays.jpg" alt="Sakamoto Days" />
+      <h3>Sakamoto Days</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Sakamoto Days vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="soloLeveling.jpg" alt="Solo Leveling" />
+      <h3>Solo Leveling</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Solo Leveling vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="gachiakuta.jpg" alt="Gachiakuta" />
+      <h3>Gachiakuta</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Gachiakuta vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="frieren.jpg" alt="Frieren" />
+      <h3>Frieren</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Frieren vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="Kagurabachi.jpg" alt="Kagurabachi" />
+      <h3>Kagurabachi</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Kagurabachi vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="clevatess.jpg" alt="Clevatess" />
+      <h3>Clevatess</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Clevatess vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="versus.jpg" alt="Versus" />
+      <h3>Versus</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Versus vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="mobPsycho100.jpg" alt="Mob Psycho 100" />
+      <h3>Mob Psycho 100</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Mob Psycho 100 vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="Steins;Gate.jpg" alt="Steins;Gate" />
+      <h3>Steins;Gate</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Steins;Gate vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="blueLock.jpg" alt="Blue Lock" />
+      <h3>Blue Lock</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Blue Lock vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="dandadan.jpg" alt="Dandadan" />
+      <h3>Dandadan</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Dandadan vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="fireForce.jpg" alt="Fire Force" />
+      <h3>Fire Force</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Fire Force vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="silence.jpg" alt="Silence" />
+      <h3>Silence</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Silence vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="blame.jpg" alt="Blame" />
+      <h3>Blame</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Blame vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="bleach.jpg" alt="Bleach" />
+      <h3>Bleach</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Bleach vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="7thTimeLoop.jpg" alt="7th Time Loop" />
+      <h3>7th Time Loop</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="7th Time Loop vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="bungoStrayDogs.jpg" alt="Bungo Stray Dogs" />
+      <h3>Bungo Stray Dogs</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Bungo Stray Dogs vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="hunterxHunter.jpg" alt="Hunter x Hunter" />
+      <h3>Hunter x Hunter</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Hunter x Hunter vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="pluto.jpg" alt="Pluto" />
+      <h3>Pluto</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Pluto vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="bluePeriod.jpg" alt="Blue Period" />
+      <h3>Blue Period</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Blue Period vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="madeInAbyss.jpg" alt="Made in Abyss" />
+      <h3>Made in Abyss</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Made in Abyss vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="blackClover.jpg" alt="Black Clover" />
+      <h3>Black Clover</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Black Clover vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="deadAccount.jpg" alt="Dead Account" />
+      <h3>Dead Account</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Dead Account vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="theApothecaryDiaries.jpg" alt="The Apothecary Diaries" />
+      <h3>The Apothecary Diaries</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="The Apothecary Diaries vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="blade&bastard.jpg" alt="Blade & Bastard" />
+      <h3>Blade & Bastard</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Blade & Bastard vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="lastGame.jpg" alt="Last Game" />
+      <h3>Last Game</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Last Game vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="blackSummoner.jpg" alt="Black Summoner" />
+      <h3>Black Summoner</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Black Summoner vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="reincarnatedAsASword.jpg" alt="Reincarnated as a Sword" />
+      <h3>Reincarnated as a Sword</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Reincarnated as a Sword vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="vinlandSaga.jpg" alt="Vinland Saga" />
+      <h3>Vinland Saga</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Vinland Saga vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="fairyTail.jpg" alt="Fairy Tail" />
+      <h3>Fairy Tail</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Fairy Tail vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="boruto.jpg" alt="Boruto" />
+      <h3>Boruto</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Boruto vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="deathNote.jpg" alt="Death Note" />
+      <h3>Death Note</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Death Note vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="fullmetalAlchemist.jpg" alt="Fullmetal Alchemist" />
+      <h3>Fullmetal Alchemist</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Fullmetal Alchemist vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="jojoSBizarreAdventure.jpg" alt="jojo's Bizarre Adventure" />
+      <h3>jojo's Bizarre Adventure</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="jojo's Bizarre Adventure vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="gintama.jpg" alt="Gintama" />
+      <h3>Gintama</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Gintama vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="monster.jpg" alt="Monster" />
+      <h3>Monster</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Monster vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="slamDunk.jpg" alt="Slam Dunk" />
+      <h3>Slam Dunk</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Slam Dunk vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="codeGeass.jpg" alt="Code Geass: Lelouch of the Rebellion" />
+      <h3>Code Geass: Lelouch of the Rebellion</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Code Geass: Lelouch of the Rebellion vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="kingdom.jpg" alt="Kingdom" />
+      <h3>Kingdom</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Kingdom vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="vagabond.jpg" alt="Vagabond" />
+      <h3>Vagabond</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Vagabond vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="claymore.jpg" alt="Claymore" />
+      <h3>Claymore</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Claymore vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="noragami.jpg" alt="Noragami" />
+      <h3>Noragami</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Noragami vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="theSevenDeadlySins.jpg" alt="The Seven Deadly Sins" />
+      <h3>The Seven Deadly Sins</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="The Seven Deadly Sins vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="parasyte.jpg" alt="Parasyte" />
+      <h3>Parasyte</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Parasyte vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="dGrayMan.jpg" alt="D Gray Man" />
+      <h3>D Gray Man</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="D Gray Man vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="kaguyaSama.jpg" alt="Kaguya-sama: Love Is War" />
+      <h3>Kaguya-sama: Love Is War</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Kaguya-sama: Love Is War vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="reZero.jpg" alt="Re:Zero - Starting Life in Another World" />
+      <h3>Re:Zero - Starting Life in Another World</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Re:Zero - Starting Life in Another World vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="shieldHero.jpg" alt="The Rising of the Shield Hero" />
+      <h3>The Rising of the Shield Hero</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="The Rising of the Shield Hero vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="oshiNoKo.jpg" alt="Oshi no Ko" />
+      <h3>Oshi no Ko</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Oshi no Ko vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="blueExorcist.jpg" alt="Blue Exorcist" />
+      <h3>Blue Exorcist</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Blue Exorcist vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="assassinationClassroom.jpg" alt="Assassination Classroom" />
+      <h3>Assassination Classroom</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Assassination Classroom vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="beastars.jpg" alt="Beastars" />
+      <h3>Beastars</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Beastars vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="inuyasha.jpg" alt="Inuyasha" />
+      <h3>Inuyasha</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Inuyasha vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="classroomOfTheElite.jpg" alt="Classroom of the Elite" />
+      <h3>Classroom of the Elite</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Classroom of the Elite vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="goodnightPunpun.jpg" alt="Goodnight Punpun" />
+      <h3>Goodnight Punpun</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Goodnight Punpun vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="theSummerHikaruDied.jpg" alt="The Summer Hikaru Died" />
+      <h3>The Summer Hikaru Died</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="The Summer Hikaru Died vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="theFragrantFlowerBloomsWithDignity.jpg" alt="The Fragrant Flower Blooms With Dignity" />
+      <h3>The Fragrant Flower Blooms With Dignity</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="The Fragrant Flower Blooms With Dignity vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="theClimber.jpg" alt="The Climber" />
+      <h3>The Climber</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="The Climber vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="IchiTheWitch.jpg" alt="Ichi The Witch" />
+      <h3>Ichi The Witch</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Ichi The Witch vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="theguySheWasInterestedInWasntAGuyAtAll.jpg" alt="The Guy She Was Interested In Wasn't A Guy At All" />
+      <h3>The Guy She Was Interested In Wasn't A Guy At All</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="The Guy She Was Interested In Wasn't A Guy At All vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="loveBullet.jpg" alt="Love Bullet" />
+      <h3>Love Bullet</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Love Bullet vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="phantomBusters.jpg" alt="Phantom Busters" />
+      <h3>Phantom Busters</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Phantom Busters vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="nana.jpg" alt="Nana" />
+      <h3>Nana</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Nana vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="bakiTheGrappler.jpg" alt="Baki The Grappler" />
+      <h3>Baki The Grappler</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Baki The Grappler vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="neonGenesisEvangelion.jpg" alt="Neon Genesis Evangelion" />
+      <h3>Neon Genesis Evangelion</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Neon Genesis Evangelion vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="towerDungeon.jpg" alt="Tower Dungeon" />
+      <h3>Tower Dungeon</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Tower Dungeon vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="veil.jpg" alt="Veil" />
+      <h3>Veil</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Veil vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="centuria.jpg" alt="Centuria" />
+      <h3>Centuria</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Centuria vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="battleAngelAlita-MarsChronicle.jpg" alt="Battle Angel Alita - Mars Chronicle" />
+      <h3>Battle Angel Alita - Mars Chronicle</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Battle Angel Alita - Mars Chronicle vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="choujinX.jpg" alt="Choujin X" />
+      <h3>Choujin X</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Choujin X vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article>
+    <article class="product-card">
+      <img src="aoHaruRide.jpg" alt="Ao Haru Ride" />
+      <h3>Ao Haru Ride</h3>
+      <div class="price-row">
+        <span class="price">€10.00</span>
+        <button class="btn-cart" data-name="Ao Haru Ride vol 1" data-price="10"><i class="fa fa-cart-plus"></i></button>
+      </div>
+    </article> 
+  </section>
+  <button class="show-more-btn" data-target="#manga">
+  Show more
+</button>
+  <!-- COSPLAY -->
+<section id="cosplay" class="cosplay-showcase">
+  <h2 class="section-title">Cosplay</h2> 
+  <!--<article class="cosplay-card">
+    <img src="baljinnyam-munkhgerel-j38PbmK1Q-E-unsplash.jpg" alt="Demon Slayer Cosplay>
+        <div class="cosplay-info">
+      <h3>Demon Slayer Outfit</h3>
+      <p>High-quality costume, breathable fabric</p>
+      <div class="price-row">
+        <span class="price">€59.00</span>
+        <button class="btn-cart" data-name="Demon Slayer Outfit" data-price="59">
+          <i class="fa fa-cart-plus"></i>
+        </button>
+      </div>
+    </div>
+  </article> -->
+  <article class="cosplay-card"> 
+    <div class="main-image">
+        <button class="nav-btn prev" onclick="changeSlide(-1)">❮</button>
+  <img class="selected-image" src="https://m.media-amazon.com/images/I/61T7rZXPRLL._AC_UF894,1000_QL80_.jpg">
+    <button class="nav-btn next" onclick="changeSlide(1)">❯</button>
+</div>
+    <div class="cosplay-info">
+  <h3>Demon Slayer Nezuko Outfit</h3>
+  <p>High-quality costume, breathable fabric.<br>
+    Nezuko Kamado (Japanese: 竈門 禰豆子, Hepburn: Kamado Nezuko) is a fictional character in Koyoharu Gotouge's manga series Demon Slayer: Kimetsu no Yaiba. Nezuko and her older brother Tanjiro Kamado are the sole survivors of Muzan Kibutsuji's murder of their family, with Nezuko being transformed into a demon, but unexpectedly refusing to consume and harm humans. After an encounter with Giyu Tomioka, a demon slayer, Tanjiro begins his quest to help his sister turn back into a human and avenge the death of his family.
+  </p>
+  
+  <!--<div class="size-box">
+  <p class="size-title">Size: <strong id="selectedSize">Kids 130cm</strong></p>
+
+  <div class="sizes">
+    <button class="size-btn">S</button>
+    <button class="size-btn">M</button>
+    <button class="size-btn">L</button>
+    <button class="size-btn">XL</button>
+    <button class="size-btn">XXL</button>
+    <button class="size-btn">Kids 110cm</button>
+
+    <button class="size-btn">Kids 120cm</button>
+    <button class="size-btn active">Kids 130cm</button>
+    <button class="size-btn">Kids 140cm</button>
+    <button class="size-btn">Kids 150cm</button>
+  </div>
+</div>-->
+
+  <!-- MINIATURE QUI -->
+  <div class="thumbnail-gallery">
+    <img src="https://m.media-amazon.com/images/I/61T7rZXPRLL._AC_UF894,1000_QL80_.jpg" class="thumb active" onclick="changeImage(this)">
+    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S85fa4aa1e98c4853a268e78fb7e0d6c6v.jpg_720x720q75.jpg_.avif" class="thumb" onclick="changeImage(this)">
+    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S8b05b33940fc418aa173a8457dd3a57fX.jpg_720x720q75.jpg_.avif" class="thumb" onclick="changeImage(this)">
+    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S01b0911d30f44b64ab25636673742121c.jpg_720x720q75.jpg_.avif" class="thumb" onclick="changeImage(this)">
+  </div>
+
+  <!-- PREZZO DOPO -->
+  <div class="price-row">
+    <span class="price">€20.00</span>
+    <button class="btn-cart" data-name="Demon Slayer Nezuko Outfit" data-price="20">
+      <i class="fa fa-cart-plus"></i>
+    </button>
+  </div>
+</div>
+  </article>  
+  <article class="cosplay-card"> 
+    <div class="main-image">
+        <button class="nav-btn prev" onclick="changeSlide(-1)">❮</button>
+  <img class="selected-image" src="https://static.wikia.nocookie.net/p__/images/6/61/Tanjiro.png/revision/latest?cb=20251003062411&path-prefix=protagonist">
+    <button class="nav-btn next" onclick="changeSlide(1)">❯</button>
+</div>
+    <div class="cosplay-info">
+  <h3>Demon Slayer Tanjiro Outfit</h3>
+  <p>High-quality costume, breathable fabric.<br>
+    Tanjiro Kamado (Japanese: 竈門 炭治郎, Hepburn: Kamado Tanjirō) is a fictional character and the main protagonist of the manga series Demon Slayer: Kimetsu no Yaiba, created by Koyoharu Gotouge. Tanjiro goes on a quest to restore the humanity of his sister, Nezuko, after his family was killed and his sister was transformed into a demon by Muzan Kibutsuji following an attack that resulted in the death of his other relatives. After an encounter with Giyu Tomioka, a demon slayer, Tanjiro is recruited by Giyu to also become a demon slayer to help his sister turn human again and avenge his family. He uses Hinokami Kagura (Sun Breathing) with his sword. Tanjiro is a prominent member and character in the Demon Slayer Corps and the archenemy of Muzan and Akaza.
+  </p>
+
+  <!-- MINIATURE QUI -->
+  <div class="thumbnail-gallery">
+    <img src="https://static.wikia.nocookie.net/p__/images/6/61/Tanjiro.png/revision/latest?cb=20251003062411&path-prefix=protagonist" class="thumb active" onclick="changeImage(this)">
+    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S1723312af0a24e4cab64a632a0fcf71dr.jpg_720x720q75.jpg_.avif" class="thumb" onclick="changeImage(this)">
+    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S5f8584648b9b4ffc8ede0dbc9df91353l.jpg_720x720q75.jpg_.avif" class="thumb" onclick="changeImage(this)">
+    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S44f08feba7864fe5ac949c9d0c3a92c9j.jpg_720x720q75.jpg_.avif" class="thumb" onclick="changeImage(this)">
+  </div>
+
+  <!-- PREZZO DOPO -->
+  <div class="price-row">
+    <span class="price">€20.00</span>
+    <button class="btn-cart" data-name="Demon Slayer Tanjiro Outfit" data-price="20">
+      <i class="fa fa-cart-plus"></i>
+    </button>
+  </div>
+</div>
+  </article> 
+  <article class="cosplay-card"> 
+    <div class="main-image">
+        <button class="nav-btn prev" onclick="changeSlide(-1)">❮</button>
+  <img class="selected-image" src="https://upload.wikimedia.org/wikipedia/it/2/26/Shoto_Todoroki.jpg">
+    <button class="nav-btn next" onclick="changeSlide(1)">❯</button>
+</div>
+    <div class="cosplay-info">
+  <h3>My Hero Academia Todoroki Outfit</h3>
+  <p>High-quality costume, breathable fabric.<br>
+    Shoto Todoroki (Japanese: 轟 焦凍, Hepburn: Todoroki Shōto), also known by the mononym Shoto (ショート, Shōto), is a superhero and one of the main protagonists of the manga series My Hero Academia, created by Kōhei Horikoshi. The youngest child of pro-hero Endeavor and civilian Rei Todoroki, he is the only one of their four children to have obtained both their respective fire and ice powers, or quirks. Shoto began to despise his father due to experiencing abusive training from him as a child, alongside witnessing how he abused his mother, and initially refused to use his fire powers, only starting to use them again after a fight with UA High classmate Izuku Midoriya.
+  </p>
+
+  <!-- MINIATURE QUI -->
+  <div class="thumbnail-gallery">
+    <img src="https://upload.wikimedia.org/wikipedia/it/2/26/Shoto_Todoroki.jpg" class="thumb active" onclick="changeImage(this)">
+    <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sbcfce62adeb94d2a91ea2d2e5e577bd3Q.jpg_720x720q75.jpg_.avif" class="thumb" onclick="changeImage(this)">
+    <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sd8ff08e41ca843e0b5a5f6190465f2d28.jpg_720x720q75.jpg_.avif" class="thumb" onclick="changeImage(this)">
+    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S36971983bf0249a896f5e7b33dc2a0b73.jpg_720x720q75.jpg_.avif" class="thumb" onclick="changeImage(this)">
+  </div>
+
+  <!-- PREZZO DOPO -->
+  <div class="price-row">
+    <span class="price">€25.00</span>
+    <button class="btn-cart" data-name="My Hero Academia Todoroki Outfit" data-price="25">
+      <i class="fa fa-cart-plus"></i>
+    </button>
+  </div>
+</div>
+  </article> 
+  <article class="cosplay-card"> 
+    <div class="main-image">
+        <button class="nav-btn prev" onclick="changeSlide(-1)">❮</button>
+  <img class="selected-image" src="https://upload.wikimedia.org/wikipedia/it/9/93/Izuku_Midoriya.jpg">
+    <button class="nav-btn next" onclick="changeSlide(1)">❯</button>
+</div>
+    <div class="cosplay-info">
+  <h3>My Hero Academia Midoriya Outfit</h3>
+  <p>High-quality costume, breathable fabric.<br>
+    Izuku Midoriya (Japanese: 緑谷 出久, Hepburn: Midoriya Izuku), also known by his hero name Deku (Japanese: デク), is a superhero and the main protagonist of the manga series My Hero Academia, created by Kōhei Horikoshi. In the series, he is an ambitious first-year high schooler and the 9th (and current) holder of "One For All" (ワン・フォー・オール, Wan Fō Ōru), a superpower which combines eight different individual superpowers, or "Quirks", together and creates powerful bursts of energy, and also has the unique ability to be passed off to other people.
+  </p>
+
+  <!-- MINIATURE QUI -->
+  <div class="thumbnail-gallery">
+    <img src="https://upload.wikimedia.org/wikipedia/it/9/93/Izuku_Midoriya.jpg" class="thumb active" onclick="changeImage(this)">
+    <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sc27782a40cb6469a90e28a4dc9fcbef53.jpg_720x720q75.jpg_.avif" class="thumb" onclick="changeImage(this)">
+    <img src="https://ae-pic-a1.aliexpress-media.com/kf/S732349e4506f4451809848e9eb5994139.jpg_720x720q75.jpg_.avif" class="thumb" onclick="changeImage(this)">
+    <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sac189e5c9320448f8017ae46ce1e9dedJ.jpg_720x720q75.jpg_.avif" class="thumb" onclick="changeImage(this)">
+  </div>
+
+  <!-- PREZZO DOPO -->
+  <div class="price-row">
+    <span class="price">€25.00</span>
+    <button class="btn-cart" data-name="My Hero Academia Midoriya Outfit" data-price="25">
+      <i class="fa fa-cart-plus"></i>
+    </button>
+  </div>
+</div>
+  </article> 
+  <!--<article class="cosplay-card"> 
+        <div class="main-image">
+        <button class="nav-btn prev" onclick="changeSlide(-1)">❮</button>
+  <img class="selected-image" src="charles-chen-UhB9XpPzmZc-unsplash.jpg">
+    <button class="nav-btn next" onclick="changeSlide(1)">❯</button>
+</div>
+    <div class="cosplay-info">
+  <h3>Demon Slayer Outfit</h3>
+  <p>High-quality costume, breathable fabric.
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt similique magni cum, repudiandae fugiat non, ut dignissimos ex dicta et consequuntur deleniti cupiditate fugit quisquam corporis. Itaque similique expedita non!
+    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Distinctio a neque explicabo at vero possimus, dolor laborum nulla odit molestiae itaque laudantium sequi voluptates doloremque in consequuntur totam ex quaerat.
+    Lorem ipsum, dolor sit amet consectetur adipisicing elit. Debitis quas accusamus, adipisci fuga pariatur nulla nam deleniti molestias officiis perferendis voluptatum soluta, laudantium repellendus consequatur veniam, ea temporibus. Deleniti, optio?
+  </p>
+ 
+  <div class="thumbnail-gallery">
+    <img src="charles-chen-UhB9XpPzmZc-unsplash.jpg" class="thumb active" onclick="changeImage(this)">
+    <img src="h-ng-nguy-n-NcMryhlLvsU-unsplash.jpg" class="thumb" onclick="changeImage(this)">
+    <img src="nathalia-segato-unsplash-cosplay.jpg" class="thumb" onclick="changeImage(this)">
+    <img src="william-wallace-XjnQ9FhRHvs-unsplash.jpg" class="thumb" onclick="changeImage(this)">
+  </div>
+ 
+  <div class="price-row">
+    <span class="price">€69.00</span>
+    <button class="btn-cart" data-name="Demon Slayer Outfit" data-price="69">
+      <i class="fa fa-cart-plus"></i>
+    </button>
+  </div>
+</div>
+  </article>-->
+</section>
+<button class="show-more-btn" data-target="#cosplay">
+  Show more
+</button>
+<!-- TOYS -->
+<section id="toys" class="toys-scroll">
+  <h2 class="section-title">Toys</h2> 
+    <div class="toys-scroll">
+        <h5 class="section-title">One piece</h5>
+  <button class="toy-nav prev" aria-label="Previous">‹</button>
+
+  <div class="toys-row" id="toysRow"> 
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dwfc5cbcf0/images/funko/5305-1.png?sw=800&sh=800" alt="Luffy Figure">
+      <h3>Luffy Figure</h3>
+      <span class="price">€20</span>
+      <button class="btn-cart" data-name="Luffy Figure" data-price="20">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw58365436/images/funko/upload/1/75669_OPLA_Zoro_POP_GLAM-WEB.png?sw=800&sh=800" alt="Zoro Figure">
+      <h3>Zoro Figure</h3>
+      <span class="price">€20</span>
+      <button class="btn-cart" data-name="Zoro Figure" data-price="20">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dwb7c14ab3/images/funko/upload/1/88642_OP_Nami_POP_GLAM-WEB.png?sw=800&sh=800" alt="Nami Figure">
+      <h3>Nami Figure</h3>
+      <span class="price">€26</span>
+      <button class="btn-cart" data-name="Nami Figure" data-price="26">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw1e81d124/images/funko/upload/1/86520_OP_S12_NicoRobin_POP_GLAM-WEB.png?sw=800&sh=800" alt="Robin Figure">
+      <h3>Robin Figure</h3>
+      <span class="price">€20</span>
+      <button class="btn-cart" data-name="Robin Figure" data-price="20">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw8b849ee2/images/funko/upload/1/75668_OPLA_Usopp_POP_GLAM-WEB.png?sw=800&sh=800" alt="Usopp Figure">
+      <h3>Usopp Figure</h3>
+      <span class="price">€20</span>
+      <button class="btn-cart" data-name="Usopp Figure" data-price="20">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+    <article class="toy-card">
+      <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sad4188a493ae45018ac3523c81b61432N.jpg_220x220q75.jpg_.avif" alt="Jinbe Figure">
+      <h3>Jinbe Figure</h3>
+      <span class="price">€25</span>
+      <button class="btn-cart" data-name="Jinbe Figure" data-price="25">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw025bce42/images/funko/upload/1/90565_OP_S12_Sanji_POP_GLAM-WEB.png?sw=150&sh=150" alt="Sanji Figure">
+      <h3>Sanji Figure</h3>
+      <span class="price">€20</span>
+      <button class="btn-cart" data-name="Sanji Figure" data-price="20">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw8bf3b107/images/funko/upload/1/90624_OPLA_ChopperFL_POP_GLAM-WEB.png?sw=800&sh=800" alt="Naruto Figure">
+      <h3>Chopper Figure</h3>
+      <span class="price">€20</span>
+      <button class="btn-cart" data-name="Chopper Figure" data-price="20">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dwe8ed05c5/images/funko/23193-1.png?sw=800&sh=800" alt="Franky Figure">
+      <h3>Franky Figure</h3>
+      <span class="price">€20</span>
+      <button class="btn-cart" data-name="Franky Figure" data-price="20">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw358b003f/images/funko/upload/1/86516_OP_S12_Brook_POP_GLAM-WEB.png?sw=800&sh=800" alt="Brook Figure">
+      <h3>Brook Figure</h3>
+      <span class="price">€20</span>
+      <button class="btn-cart" data-name="Brook Figure" data-price="20">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+  </div>  
+
+  <button class="toy-nav next" aria-label="Next">›</button>
+</div>
+<div class="toys-scroll">
+     <h5 class="section-title">Naruto</h5>
+  <button class="toy-nav prev" aria-label="Previous">‹</button>
+
+  <div class="toys-row" id="toysRow"> 
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dwcdd0f23a/images/funko/upload/1/88545_NarutoClassic_NarutoUzumaki_POP_GLAM-WEB.png?sw=800&sh=800" alt="Naruto Figure">
+      <h3>Naruto Figure</h3>
+      <span class="price">€25</span>
+      <button class="btn-cart" data-name="Naruto Figure" data-price="25">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw537f9b81/images/funko/upload/1/92000_Naruto_KakashiHatake_POP_GLAM-WEB.png?sw=800&sh=800" alt="Kakashi Hatake Figure">
+      <h3>Kakashi Hatake Figure</h3>
+      <span class="price">€25</span>
+      <button class="btn-cart" data-name="Kakashi Hatake Figure" data-price="25">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dwafb1ee39/images/funko/upload/1/90622_NarutoClassic_Gaara_POP_GLAM-WEB.png?sw=800&sh=800" alt="Gaara Figure">
+      <h3>Gaara Figure</h3>
+      <span class="price">€20</span>
+      <button class="btn-cart" data-name="Gaara Figure" data-price="20">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw9930cebd/images/funko/upload/1/90619_NarutoClassic_RockLee_POP_GLAM-WEB.png?sw=800&sh=800" alt="Rock Lee Figure">
+      <h3>Rock Lee Figure</h3>
+      <span class="price">€20</span>
+      <button class="btn-cart" data-name="Rock Lee Figure" data-price="20">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dwf4014935/images/funko/upload/1/90618_NarutoClassic_Kankuro_POP_GLAM-WEB.png?sw=800&sh=800" alt="Kankuro Figure">
+      <h3>Kankuro Figure</h3>
+      <span class="price">€20</span>
+      <button class="btn-cart" data-name="Kankuro Figure" data-price="20">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw13b0cd62/images/funko/upload/1/90617_NarutoClassic_Temari_POP_GLAM-WEB.png?sw=800&sh=800" alt="Temari Figure">
+      <h3>Temari Figure</h3>
+      <span class="price">€20</span>
+      <button class="btn-cart" data-name="Temari Figure" data-price="20">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dwa0da66a7/images/funko/upload/1/91641_Naruto_ItachiGoodbye_POP_GLAM-WEB.png?sw=800&sh=800" alt="Itachi Uchiha Figure">
+      <h3>Itachi Uchiha Figure</h3>
+      <span class="price">€25</span>
+      <button class="btn-cart" data-name="Itachi Uchiha Figure" data-price="25">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dw84b875bc/images/funko/upload/1/88256_Naruto_JiraiyaSannin_POP_GLAM-WEB.png?sw=800&sh=800" alt="Jiraiya Sannin Figure">
+      <h3>Jiraiya Sannin Figure</h3>
+      <span class="price">€25</span>
+      <button class="btn-cart" data-name="Jiraiya Sannin Figure" data-price="25">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dwdab152b0/images/funko/upload/80340_NarutoClassic_IrukaUmino_POP_GLAM-WEB.png?sw=800&sh=800" alt="Iruka Umino Figure">
+      <h3>Iruka Umino Figure</h3>
+      <span class="price">€20</span>
+      <button class="btn-cart" data-name="Iruka Umino Figure" data-price="20">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+    <article class="toy-card">
+      <img src="https://funko.com/dw/image/v2/BGTS_PRD/on/demandware.static/-/Sites-funko-master-catalog/default/dwfe45960b/images/funko/upload/80342_NarutoClassic_SakuraHaruno_POP_GLAM-WEB.png?sw=800&sh=800" alt="Sakura Haruno Figure">
+      <h3>Sakura Haruno Figure</h3>
+      <span class="price">€20</span>
+      <button class="btn-cart" data-name="Sakura Haruno Figure" data-price="20">
+        <i class="fa fa-cart-plus"></i>
+      </button>
+    </article>
+  </div>  
+  
+  <button class="toy-nav next" aria-label="Next">›</button>
+</div>
+</section> 
+<section id="map" class="fumetterie">
+  <h2>Manga Shops at Brescia</h2>
+
+  <!-- MAPPA GENERALE -->
+  <div class="main-map">
+      <iframe 
+  src="https://www.google.com/maps?q=fumetterie+Brescia+BS&z=12&output=embed">
+</iframe>
+  </div>
+
+  <!-- GRID -->
+  <div class="shop-grid">
+
+    <div class="shop-card">
+      <h3>Funside Brescia</h3>
+      <p>Manga, games, cards</p>
+      <iframe 
+  src="https://www.google.com/maps?q=Corso+Palestro+19+Brescia&output=embed">
+</iframe> 
+    </div>
+
+    <div class="shop-card">
+      <h3>Fumetteria In Corso</h3>
+      <p>Comics & manga</p>
+      <iframe src="https://www.google.com/maps?q=Corso+Martiri+della+Libertà+54+Brescia&output=embed"></iframe> 
+    </div>
+
+    <div class="shop-card">
+      <h3>Comics League of Brixia</h3>
+      <p>Community nerd</p>
+      <iframe src="https://www.google.com/maps?q=Via+Corfù+60+Brescia&output=embed"></iframe> 
+    </div>
+
+    <div class="shop-card">
+      <h3>Madhouse</h3>
+      <p>collectibles</p>
+      <iframe src="https://www.google.com/maps?q=Via+del+Lapidario+10+Brescia&output=embed"></iframe> 
+    </div>
+
+    <div class="shop-card">
+      <h3>Funside Roncadelle</h3>
+      <p>Grand store</p>
+      <iframe src="https://www.google.com/maps?q=Via+Einaudi+5+Roncadelle&output=embed"></iframe> 
+    </div>
+
+    <div class="shop-card">
+      <h3>Cactus TCG</h3>
+      <p>Cards & tournaments</p>
+      <iframe src="https://www.google.com/maps?q=Cactus+TCG+Concesio&output=embed"></iframe> 
+    </div>
+
+    <div class="shop-card">
+      <h3>Torii Shop</h3>
+      <p>Anime & gadget</p>
+      <iframe src="https://www.google.com/maps?q=Torii+Shop+Montirone&output=embed"></iframe> 
+    </div>
+    <div class="shop-card">
+  <h3>GB Emporium</h3>
+  <p>Collectible cards & games</p>
+  <iframe src="https://www.google.com/maps?q=Via+Pietro+Emilio+Tiboni+47+Brescia&output=embed"></iframe> 
+</div> 
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    
+    <!-- Logo / About -->
+    <div class="footer-section">
+      <img src="AF blue.jpg" alt="logo" width="60px" style="display: block;  margin: 0 auto;">
+      <h2>AnimeFans</h2> 
+      <p>Your hub for manga, anime, and collectibles.</p>
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a href="#manga">Manga</a>
+      <a href="#cosplay">Cosplay</a>
+      <a href="#toys">Toys</a>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-section">
+      <h3>Contact</h3>
+      <p>Email: anifansfeedback@gmail.com</p>
+      <p>Phone: +39 351 664 1545</p>
+    </div>
+
+    <!-- Social -->
+    <div class="footer-section">
+      <h3>Follow Us</h3>
+      <a href="https://www.instagram.com/animefanatics8?igsh=MXdwdGRhMHR0dmFyaQ==">Instagram <i class="fab fa-instagram"></i></a>
+      <a href="https://www.tiktok.com/@anime.fanatics7">TikTok</a>
+      <a href="http://www.youtube.com/@AnimeFanatics-p4g">YouTube <i class="fab fa-youtube"></i></a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 AnimeFans. All rights reserved.</p>
+  </div>
+</footer> 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<!--<script>
+  const row = document.querySelector(".toys-row");
+const prevBtn = document.querySelector(".toy-nav.prev");
+const nextBtn = document.querySelector(".toy-nav.next");
+
+function updateNavButtons() {
+  const scrollLeft = row.scrollLeft;
+  const maxScroll = row.scrollWidth - row.clientWidth;
+
+  // Hide prev if at start
+  if (scrollLeft <= 0) {
+    prevBtn.style.display = "none";
+  } else {
+    prevBtn.style.display = "block";
+  }
+
+  // Hide next if at end
+  if (scrollLeft >= maxScroll - 1) {
+    nextBtn.style.display = "none";
+  } else {
+    nextBtn.style.display = "block";
+  }
+}
+
+// Run on load
+updateNavButtons();
+
+// Run when scrolling
+row.addEventListener("scroll", updateNavButtons);
+
+// Also run after clicking buttons
+prevBtn.addEventListener("click", () => {
+  row.scrollBy({ left: -300, behavior: "smooth" });
+  setTimeout(updateNavButtons, 400);
+});
+
+nextBtn.addEventListener("click", () => {
+  row.scrollBy({ left: 300, behavior: "smooth" });
+  setTimeout(updateNavButtons, 400);
+});
+</script>-->
+<script>
+const input = document.getElementById("searchInput");
+const icon = document.getElementById("searchIcon");
+
+input.addEventListener("input", () => {
+  if (input.value.trim() !== "") {
+    icon.classList.remove("fa-search");
+    icon.classList.add("fa-times");
+  } else {
+    icon.classList.remove("fa-times");
+    icon.classList.add("fa-search");
+  }
+});
+
+// ✅ CLICK ❌ → FULL RESET
+icon.addEventListener("click", (e) => {
+  e.preventDefault();
+
+  if (icon.classList.contains("fa-times")) {
+
+    // 1. clear input
+    input.value = "";
+
+    // 2. reset icon
+    icon.classList.remove("fa-times");
+    icon.classList.add("fa-search");
+
+    // 3. 🔥 trigger ALL existing search logic
+    input.dispatchEvent(new Event("input"));
+
+    // 4. show slider + map again
+    const slider = document.getElementById('slider');
+    const map = document.getElementById('map');
+
+    if (slider) slider.style.display = '';
+    if (map) map.style.display = '';
+
+    // 5. focus back
+    input.focus();
+  }
+});
+</script>
+<script> 
+document.addEventListener('DOMContentLoaded', () => {
+  const searchInput = document.querySelector('.search-wrapper input');
+  const slider = document.getElementById('slider');
+  const map = document.getElementById('map');
+
+  if (!searchInput || !slider || !map) {
+    console.log("❌ Elements not found");
+    return;
+  }
+
+  function toggleSearchMode() {
+    const query = searchInput.value.trim();
+
+    if (query.length > 0) {
+      slider.style.display = 'none';
+      map.style.display = 'none';
+    } else {
+      slider.style.display = '';
+      map.style.display = '';
+    }
+  }
+
+  // Typing
+  searchInput.addEventListener('input', toggleSearchMode);
+
+  // Pressing Enter (IMPORTANT for your case)
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      toggleSearchMode();
+    }
+  });
+});
+</script>
+<script> 
+const buttons = document.querySelectorAll(".size-btn");
+const selectedText = document.getElementById("selectedSize");
+
+buttons.forEach(btn => {
+  btn.addEventListener("click", () => {
+
+    buttons.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    selectedText.textContent = btn.textContent;
+
+  });
+});
+</script>
+
+<script>
+  document.querySelectorAll(".toys-scroll").forEach(scrollSection => {
+
+  const row = scrollSection.querySelector(".toys-row");
+  const prevBtn = scrollSection.querySelector(".toy-nav.prev");
+  const nextBtn = scrollSection.querySelector(".toy-nav.next");
+
+  function updateNavButtons() {
+    const scrollLeft = row.scrollLeft;
+    const maxScroll = row.scrollWidth - row.clientWidth;
+
+    prevBtn.style.display = scrollLeft <= 0 ? "none" : "block";
+    nextBtn.style.display = scrollLeft >= maxScroll - 1 ? "none" : "block";
+  }
+
+  // Initial check
+  updateNavButtons();
+
+  // Scroll listener
+  row.addEventListener("scroll", updateNavButtons);
+
+  // Button clicks
+  prevBtn.addEventListener("click", () => {
+    row.scrollBy({ left: -300, behavior: "smooth" });
+  });
+
+  nextBtn.addEventListener("click", () => {
+    row.scrollBy({ left: 300, behavior: "smooth" });
+  });
+
+});
+</script> 
+<script>
+function openModal() {
+  document.getElementById("mangaModal").style.display = "block";
+} 
+function closeModal() {
+  document.getElementById("mangaModal").style.display = "none";
+} 
+function changeVolume() {
+  const volume = document.getElementById("volumeSelect").value;
+  const image = document.getElementById("modalImage");
+  const description = document.getElementById("modalDescription");
+  const price = document.getElementById("modalPrice");
+
+  const volumes = {
+    1: {
+      img: "chainsaw man.jpg",
+      desc: "Volume 1: Denji meets Pochita and becomes Chainsaw Man.",
+      price: 10.00
+    },
+    2: {
+      img: "https://www.panini.it/media/catalog/product/cache/758c09f6988c2b8c8b3c05da0c8e0025/M/M/MMOST012ISBNR2_0.jpg",
+      desc: "Volume 2: Denji joins Public Safety and faces new devils.",
+      price: 12.50
+    },
+    3: {
+      img: "https://m.media-amazon.com/images/I/71sQzhUlSVL.jpg",
+      desc: "Volume 3: The battle against Katana Man begins.",
+      price: 14.99
+    }
+  };
+
+  const selected = volumes[volume];
+
+  image.src = selected.img;
+  description.textContent = selected.desc;
+  price.textContent = "€" + selected.price.toFixed(2);
+  document.getElementById("modalAddToCart")
+  .setAttribute("data-price", selected.price);
+
+document.getElementById("modalAddToCart")
+  .setAttribute("data-name", "Chainsaw Man Vol " + volume);
+} 
+// Close modal when clicking outside
+window.onclick = function(event) {
+  const modal = document.getElementById("mangaModal");
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+}
+</script> 
+<script>
+  document.querySelectorAll('.toys-scroll').forEach(scroll => {
+    const row = scroll.querySelector('.toys-row');
+    const prev = scroll.querySelector('.toy-nav.prev');
+    const next = scroll.querySelector('.toy-nav.next');
+
+    const scrollAmount = 260; // card width + gap
+
+    next.addEventListener('click', () => {
+      row.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    });
+
+    prev.addEventListener('click', () => {
+      row.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+    });
+  });
+</script>
+<script>
+document.querySelectorAll('.show-more-btn').forEach(button => {
+
+  const targetSelector = button.dataset.target;
+  const section = document.querySelector(targetSelector);
+
+  const cards = section.querySelectorAll(
+    '.product-card, .cosplay-card'
+  );
+
+  const INITIAL_VISIBLE = 16;
+  let visibleCount = INITIAL_VISIBLE;
+
+  // Initial hide
+  cards.forEach((card, index) => {
+    if (index >= INITIAL_VISIBLE) {
+      card.classList.add('hidden');
+    }
+  });
+
+  // Hide button if not enough items
+  if (cards.length <= INITIAL_VISIBLE) {
+    button.style.display = 'none';
+  }
+
+  // Show more on click (16 at a time)
+  button.addEventListener('click', () => {
+    visibleCount += 16;
+
+    cards.forEach((card, index) => {
+      if (index < visibleCount) {
+        card.classList.remove('hidden');
+      }
+    });
+
+    // Hide button when all items are visible
+    if (visibleCount >= cards.length) {
+      button.style.display = 'none';
+    }
+  });
+
+});
+</script>
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const closeBtn = document.querySelector('.nav-close');
+  const menu = document.querySelector('.nav-menu');
+  const links = document.querySelectorAll('.nav-link');
+
+  const cartLink = document.querySelector('a[href="#cart"]');
+  const cartBar = document.getElementById('cart');
+
+  toggle.addEventListener('click', () => menu.classList.add('open'));
+  closeBtn.addEventListener('click', () => menu.classList.remove('open'));
+
+  links.forEach(link => {
+    link.addEventListener('click', (e) => {
+
+      // CART LINK: toggle cart + active state
+      if (link === cartLink) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const isOpen = cartBar.classList.toggle('open');
+
+        // clear all active states
+        links.forEach(l => l.classList.remove('active'));
+
+        // only set active if cart is OPEN
+        if (isOpen) {
+          link.classList.add('active');
+        }
+
+        menu.classList.remove('open');
+        return;
+      }
+
+      // NORMAL NAV LINKS
+      links.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+
+      // close cart if open
+      cartBar.classList.remove('open');
+
+      // close menu on mobile
+      menu.classList.remove('open');
+    });
+  });
+</script>
+<script>
+  const cartContainer = document.getElementById('cart');
+const cartItemsEl = document.querySelector('.cart-items');
+const cartTotalEl = document.getElementById('cart-total');
+const cartButtons = document.querySelectorAll('.btn-cart');
+const cartClose = document.querySelector('.cart-close');
+
+// 🔥 CARICA DAL LOCALSTORAGE
+let cartItems = JSON.parse(localStorage.getItem("cart")) || [];
+
+// 🔥 SALVA FUNZIONE
+function saveCart() {
+  localStorage.setItem("cart", JSON.stringify(cartItems));
+}
+
+function renderCart() {
+  cartItemsEl.innerHTML = '';
+  let total = 0;
+
+  cartItems.forEach((item, index) => {
+    total += item.price * item.qty;
+
+    cartItemsEl.innerHTML += `
+      <div class="cart-item">
+        <div>
+          <strong>${item.name}</strong><br>
+          €${item.price} × ${item.qty}
+        </div>
+        <button class="cart-remove" onclick="removeItem(${index})">✕</button>
+      </div>
+    `;
+  });
+
+  cartTotalEl.textContent = total.toFixed(2);
+
+  // 🔥 SALVA OGNI VOLTA CHE RENDERIZZA
+  saveCart();
+}
+
+function removeItem(index) {
+  cartItems.splice(index, 1);
+  renderCart();
+}
+
+cartButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const name = btn.dataset.name;
+    const price = parseFloat(btn.dataset.price);
+
+    const existing = cartItems.find(i => i.name === name);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cartItems.push({ name, price, qty: 1 });
+    }
+
+    renderCart();
+    cartContainer.classList.add('open');
+  });
+});
+
+cartClose.addEventListener('click', () => {
+  cartContainer.classList.remove('open');
+});
+
+// 🔥 IMPORTANTE: RENDER ALL'AVVIO
+renderCart();
+</script>
+<script>
+const sections = document.querySelectorAll('#manga, #cosplay, #toys');
+const navLinks = document.querySelectorAll('.nav-link');
+
+const navHeight = document.querySelector('.navbar').offsetHeight;
+
+window.addEventListener('scroll', () => {
+
+  let current = '';
+
+  sections.forEach(section => {
+    const rect = section.getBoundingClientRect();
+
+    // section is in viewport (with navbar offset)
+    if (
+      rect.top <= navHeight + 50 &&
+      rect.bottom >= navHeight + 50
+    ) {
+      current = section.id;
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+
+    if (link.getAttribute('href') === `#${current}`) {
+      link.classList.add('active');
+    }
+  });
+
+});
+</script>
+<script> 
+  const cartCloseBtn = document.querySelector('.cart-close');
+
+  const deactivateCartLink = () => {
+    if (cartLink) {
+      cartLink.classList.remove('active');
+    }
+  };
+
+  // Close via ❌ button
+  if (cartCloseBtn) {
+    cartCloseBtn.addEventListener('click', () => {
+      cartBar.classList.remove('open');
+      deactivateCartLink();
+    });
+  }
+</script>
+<script> 
+
+  // ADD TO CART → OPEN CART + ACTIVATE NAV
+  document.querySelectorAll('.btn-cart').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cart.classList.add('open');
+      cartLink.classList.add('active');
+    });
+  });
+
+  // CLOSE CART → REMOVE ACTIVE
+  document.querySelector('.cart-close').addEventListener('click', () => {
+    cart.classList.remove('open');
+    cartLink.classList.remove('active');
+  });
+</script>
+<script>
+  const searchInput = document.querySelector('.search-wrapper input');
+
+  // all searchable items
+  const searchableItems = document.querySelectorAll(
+    '.product-card, .toy-card, .cosplay-card'
+  );
+
+  searchInput.addEventListener('input', () => {
+  const query = searchInput.value.toLowerCase().trim();
+
+  // ===== NORMAL SECTIONS (manga + cosplay) =====
+  const sections = document.querySelectorAll('#manga, #cosplay');
+
+  sections.forEach(section => {
+    const items = section.querySelectorAll('.product-card, .cosplay-card');
+    let visibleCount = 0;
+
+    items.forEach(item => {
+      const text = item.innerText.toLowerCase();
+
+      if (text.includes(query)) {
+        item.style.display = '';
+        visibleCount++;
+      } else {
+        item.style.display = 'none';
+      }
+    });
+
+    section.style.display = visibleCount === 0 ? 'none' : '';
+  });
+
+  // ===== 🔥 TOYS (FIXED PART) =====
+  const toySections = document.querySelectorAll('#toys .toys-scroll');
+
+  toySections.forEach(section => {
+    const cards = section.querySelectorAll('.toy-card');
+    let hasMatch = false;
+
+    cards.forEach(card => {
+      const text = card.innerText.toLowerCase();
+
+      if (text.includes(query)) {
+        card.style.display = '';
+        hasMatch = true;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    // 🔥 THIS IS THE FIX
+    section.style.display = hasMatch ? '' : 'none';
+  });
+});
+  item.style.opacity = text.includes(query) ? '1' : '0';
+item.style.pointerEvents = text.includes(query) ? 'auto' : 'none';
+</script>
+<script> 
+
+  searchInput.addEventListener('input', () => {
+    const query = searchInput.value.toLowerCase().trim();
+
+    sections.forEach(section => {
+      const items = section.querySelectorAll(
+        '.product-card, .toy-card, .cosplay-card'
+      );
+
+      let visibleCount = 0;
+
+      items.forEach(item => {
+        const text = item.innerText.toLowerCase();
+
+        if (text.includes(query)) {
+          item.style.display = '';
+          visibleCount++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      // 🔑 hide section if no items visible
+      section.style.display = visibleCount === 0 ? 'none' : '';
+    });
+  });
+</script>
+<script>
+  const mangaSection = document.getElementById('manga');
+  const mangaItems = mangaSection.querySelectorAll('.product-card'); 
+
+  if (mangaItems.length < 16) {
+    showMoreBtn.style.display = 'none';
+  }
+</script>
+<script> 
+
+  function updateMangaShowMore() {
+    const visibleManga = mangaSection.querySelectorAll(
+      '.product-card:not([style*="display: none"])'
+    );
+
+    showMoreBtn.style.display =
+      visibleManga.length >= 16 ? '' : 'none';
+  }
+
+  // run once on load
+  updateMangaShowMore();
+
+  // 🔁 run after every search input 
+  searchInput.addEventListener('input', updateMangaShowMore);
+</script>
+<script>
+  function updateToyNavVisibility() {
+    document.querySelectorAll('.toys-scroll').forEach(scroll => {
+      const row = scroll.querySelector('.toys-row');
+      const prev = scroll.querySelector('.toy-nav.prev');
+      const next = scroll.querySelector('.toy-nav.next');
+
+      // visible width vs total scrollable width
+      const canScroll = row.scrollWidth > row.clientWidth + 5;
+
+      prev.style.display = canScroll ? '' : 'none';
+      next.style.display = canScroll ? '' : 'none';
+    });
+  }
+
+  // run on page load
+  updateToyNavVisibility();
+
+  // 🔁 run after search input 
+  searchInput.addEventListener('input', () => {
+    // wait for DOM to update visibility
+    requestAnimationFrame(updateToyNavVisibility);
+  });
+
+  // optional: update on window resize
+  window.addEventListener('resize', updateToyNavVisibility);
+</script>
+<script>
+  $(function () {
+    $('.gallery').owlCarousel({
+      loop: true,
+      margin: 20,
+      autoplay: true,
+      autoplayTimeout: 5000,
+      autoplayHoverPause: true,
+      smartSpeed: 800,
+
+      nav: true,
+      navText: ['‹','›'],
+      dots: false,
+
+      responsive: {
+        0: { items: 2 }, 
+        1000: { items: 4 }
+      }
+    });
+  });
+</script> 
+<script>
+document.querySelectorAll('.cosplay-card').forEach(card => {
+
+  const mainImage = card.querySelector('.selected-image');
+  const thumbnails = card.querySelectorAll('.thumb');
+  const prevBtn = card.querySelector('.nav-btn.prev');
+  const nextBtn = card.querySelector('.nav-btn.next');
+
+  if (!mainImage || thumbnails.length === 0) return;
+
+  let currentIndex = 0;
+
+  function updateGallery() {
+    thumbnails.forEach((img, i) => {
+      img.classList.toggle('active', i === currentIndex);
+    });
+    mainImage.src = thumbnails[currentIndex].src;
+  }
+
+  thumbnails.forEach((thumb, index) => {
+    thumb.addEventListener('click', () => {
+      currentIndex = index;
+      updateGallery();
+    });
+  });
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % thumbnails.length;
+      updateGallery();
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + thumbnails.length) % thumbnails.length;
+      updateGallery();
+    });
+  }
+
+});
+</script> 
+<script type="module">
+
+// 🔥 IMPORT FIREBASE
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+// 🔥 CONFIG
+const firebaseConfig = {
+  apiKey: "AIzaSyBlcFCix7kKpxN8Zx7R_uwT26FK4Ya3Mjo",
+  authDomain: "animefans-a1673.firebaseapp.com",
+  projectId: "animefans-a1673",
+  storageBucket: "animefans-a1673.firebasestorage.app",
+  messagingSenderId: "531313140462",
+  appId: "1:531313140462:web:69dc1858584735123149ff"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+
+// 👀 CHECK LOGIN
+onAuthStateChanged(auth, (user) => {
+  currentUser = user;
+});
+
+// 🛒 CHECKOUT BUTTON
+const checkoutBtn = document.getElementById("checkoutBtn");
+
+checkoutBtn.addEventListener("click", async () => {
+
+  if (!currentUser) {
+    alert("Login required!");
+    window.location.href = "login.html";
+    return;
+  }
+
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  if (cart.length === 0) {
+    alert("Cart is empty!");
+    return;
+  }
+
+  const total = cart.reduce((sum, item) =>
+    sum + item.price * item.qty, 0
+  );
+
+  try {
+
+    // 🔥 SAVE ORDER
+    const docRef = await addDoc(collection(db, "orders"), {
+      userId: currentUser.uid,
+      email: currentUser.email,
+      items: cart,
+      total: total,
+      status: "pending",
+      createdAt: serverTimestamp()
+    });
+
+    const orderId = docRef.id;
+
+    console.log("Order saved:", orderId);
+
+    // 📧 SEND EMAIL
+    emailjs.init("IpEi1w-OP7a7v-cuh");
+
+    const itemsList = cart.map(item =>
+      `${item.name} (${item.qty}) - €${item.price}`
+    ).join("\n");
+
+    await emailjs.send("service_y7kg189", "template_0fl3neu", {
+      email: currentUser.email,
+      total: total,
+      items: itemsList,
+      order_id: orderId
+    });
+
+    console.log("Email sent");
+
+    // 🧹 CLEAR CART
+    localStorage.removeItem("cart");
+
+    // 💳 REDIRECT TO PAYMENT
+    window.location.href =
+      "payment.html?order=" + orderId + "&total=" + total;
+
+  } catch (error) {
+    console.error(error);
+    alert("Error saving order");
+  }
+
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+</body>
+</html>
