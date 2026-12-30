@@ -267,7 +267,6 @@ footer ul a:hover{color:#37d0f2}
 .total{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin-bottom:6px}
 .drawer-foot p{color:var(--muted);font-size:.83rem;line-height:1.5;margin:0 0 14px}
 .drawer-foot .btn{width:100%;justify-content:center}
-.drawer-foot .mail-fallback{display:block;text-align:center;margin-top:10px;font-size:.85rem;color:var(--muted)}
 /* Checkout + my orders */
 .checkout-modal{position:fixed;inset:0;z-index:86;background:rgba(4,32,44,.74);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:12px}
 .checkout-modal.open{display:flex}
@@ -393,7 +392,7 @@ footer ul a:hover{color:#37d0f2}
   <!-- MANGA -->
   <section class="block wrap" id="manga">
     <div class="sec-head">
-      <div><h2>Manga</h2><p>Il catalogo AnimeFans: tutti i titoli del catalogo, la maggior parte a <strong>€10,00</strong>. Aggiungi al carrello e ordina via email o telefono. Tocca una copertina per vederla in grande.</p></div>
+      <div><h2>Manga</h2><p>Il catalogo AnimeFans: tutti i titoli del catalogo, la maggior parte a <strong>€10,00</strong>. Aggiungi al carrello e ordina dal sito: vai alla cassa e salviamo il tuo ordine. Tocca una copertina per vederla in grande.</p></div>
       <span class="count" id="mangaCount"></span>
     </div>
     <div class="grid" id="mangaGrid"></div>
@@ -546,7 +545,6 @@ footer ul a:hover{color:#37d0f2}
     <div class="total"><span>Totale</span><span id="cartTotal">€0,00</span></div>
     <p>Ordina dal sito: salviamo la tua richiesta e ti ricontattiamo per conferma, disponibilità e pagamento. Oppure chiamaci al <a href="tel:+393516641545">+39 351 664 1545</a>.</p>
     <button class="btn btn-primary" id="checkoutBtn" type="button">Ordina / Vai alla cassa</button>
-    <a class="mail-fallback" id="orderBtn" href="mailto:anifansfeedback@gmail.com">oppure ordina via email</a>
   </div>
 </aside>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Dettaglio prodotto">
@@ -860,9 +858,6 @@ function renderCart(){
   }).join("");
   document.getElementById("cartTotal").textContent=eur(total);
   var badge=document.getElementById("cartCount");badge.hidden=count===0;badge.textContent=count;
-  var lines=names.map(function(n){return "- "+n+" x"+cart[n].qty+" = "+eur(cart[n].price*cart[n].qty)});
-  document.getElementById("orderBtn").href="mailto:anifansfeedback@gmail.com?subject="+encodeURIComponent("Ordine AnimeFans")+
-    "&body="+encodeURIComponent("Ciao AnimeFans! Vorrei ordinare:\n"+(lines.join("\n")||"(carrello vuoto)")+"\n\nTotale: "+eur(total)+"\n\nNome:\nTelefono:\nNote:");
 }
 renderCart();
 document.addEventListener("click",function(e){
@@ -1624,7 +1619,7 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
       loadMyOrders();
     }catch(e){
       var msg=(e&&e.code==="permission-denied")
-        ?"Ordine NON salvato: il database non accetta ancora gli ordini. Il proprietario deve ripubblicare le regole Firestore aggiornate (Firebase > Firestore > Regole). Il carrello è rimasto com'era: riprova dopo, oppure ordina via email/telefono."
+        ?"Ordine NON salvato: il database non accetta ancora gli ordini. Il proprietario deve ripubblicare le regole Firestore aggiornate (Firebase > Firestore > Regole). Il carrello è rimasto com'era: riprova dopo."
         :"Ordine NON salvato: "+fbError(e)+" Il carrello è rimasto com'era, puoi riprovare.";
       errBox.textContent=msg;errBox.hidden=false;toast(msg);
     }finally{
