@@ -6,6 +6,10 @@ rules_version = '2';
 // - usernames/{nome}: unicita' username, lettura pubblica, crea solo il proprietario.
 // - votes/{settimana_uid}: scheda privata, la legge/scrive solo il votante.
 // - results/{settimana}: conteggi pubblici anonimi, scrivono gli utenti loggati.
+// - orders/{id}: ordini PRIVATI (nome/telefono/indirizzo/email di contatto):
+//   crea solo l'utente loggato per se stesso, legge solo il proprietario;
+//   il proprietario del sito li vede/gestisce dalla console Firebase.
+//   Schema v1 documentato in docs/orders.md.
 //   firstAt (opzionale): {manga: epoch ms} di quando il conteggio e' passato
 //   da 0 a 1; a parita' di voti sta sopra chi e' stato votato prima.
 
@@ -78,5 +82,55 @@ service cloud.firestore {
             && request.resource.data.firstAt.size() <= 100));
       allow delete: if false;
     }
+    // Ordini schema v1 (docs/orders.md). Validazione dei campi principali
+    // senza hasOnly rigido: campi futuri (pagamenti, spedizione, fattura)
+    // non devono richiedere di riscrivere le regole a ogni crescita.
+    function validOrder(d) {
+      return d.keys().hasAll(['schemaVersion','source','status','currency','uid',
+          'username','email','customer','shippingAddress','notes','items',
+          'subtotal','shipping','total','payment','createdAt','updatedAt'])
+        && d.keys().size() <= 30
+        && d.schemaVersion == 1
+        && d.source == 'web'
+        && d.status == 'richiesto'
+        && d.currency == 'EUR'
+        && d.uid == request.auth.uid
+        && d.username is string && d.username.size() <= 40
+        && d.email is string && d.email.size() <= 120
+        && d.customer is map
+        && d.customer.name is string
+        && d.customer.name.size() >= 3 && d.customer.name.size() <= 80
+        && d.customer.phone is string
+        && d.customer.phone.size() >= 6 && d.customer.phone.size() <= 20
+        && d.customer.email is string && d.customer.email.size() <= 120
+        && d.shippingAddress is map
+        && d.shippingAddress.address is string
+        && d.shippingAddress.address.size() >= 5
+        && d.shippingAddress.address.size() <= 120
+        && d.shippingAddress.city is string
+        && d.shippingAddress.city.size() >= 2
+        && d.shippingAddress.city.size() <= 60
+        && d.shippingAddress.cap is string
+        && d.shippingAddress.cap.matches('^[0-9]{5}$')
+        && d.notes is string && d.notes.size() <= 500
+        && d.items is list && d.items.size() >= 1 && d.items.size() <= 50
+        && d.subtotal is number && d.subtotal >= 0 && d.subtotal <= 100000
+        && d.shipping is number && d.shipping >= 0 && d.shipping <= 1000
+        && d.total is number && d.total >= 0 && d.total <= 101000
+        && d.payment is map
+        && d.payment.method == 'da_confermare'
+        && d.payment.status == 'non_pagato';
+    }
+
+    match /orders/{orderId} {
+      // Solo il proprietario dell'ordine puo' leggerlo (get e query
+      // where uid == proprio uid). Nessun altro cliente vede ordini altrui.
+      allow get, list: if signedIn() && resource.data.uid == request.auth.uid;
+      allow create: if signedIn() && validOrder(request.resource.data);
+      // Il cliente non modifica/cancella: stati e correzioni li gestisce
+      // il proprietario dalla console Firebase (Admin SDK / console).
+      allow update, delete: if false;
+    }
+
   }
 }

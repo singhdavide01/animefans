@@ -13,6 +13,8 @@ Community-first anime/manga project by Davinder (Brescia, Italy): discover manga
 - `site/index.html` — combined site, single self-contained HTML file (inline CSS/JS, images via public URLs)
 - `research/report.md` — deep research on anime/manga community online purchasing (2026-12-29)
 - `CHANGELOG.md` — what was improved, in order
+- `firestore.rules` — Firestore security rules (paste in Firebase Console > Firestore > Regole)
+- `docs/orders.md` — order schema v1, status lifecycle, owner workflow, growth path (admin/stock/payments/invoices)
 
 ## How to run
 
