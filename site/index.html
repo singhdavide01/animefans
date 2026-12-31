@@ -585,11 +585,10 @@ img,video{max-width:100%}
         <span>Voti questa settimana: <b id="voteCount">0</b></span>
       </div>
       <div class="winner" aria-live="polite" style="flex-wrap:wrap">
-        <span class="trophy" aria-hidden="true">🏆</span>
-        <div class="winner-covers" id="winnerCovers"></div>
+        <span class="trophy" aria-hidden="true">🏆🥇</span>
         <div style="flex:1;min-width:220px"><b id="winnerTitle">Manga della Settimana: in attesa dei primi voti</b>
         <small id="winnerSub">Sii il primo membro a votare e a decidere il vincitore.</small>
-        <p class="winner-desc" id="winnerDesc"></p></div>
+</div>
         <div class="podium" id="podium"></div>
       </div>
       <div class="comm-grid">
@@ -1233,23 +1232,21 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
       var isWinner=r.total===max;
       var top3=i<3;var mm=MANGA.filter(function(x){return x[0]===r.manga})[0];
       var cover=top3&&mm?'<img class="rank-cover" src="'+mm[1]+'" alt="Copertina di '+esc(r.manga)+'">':"";
-      var desc=top3?'<p class="rank-desc"><b>Trama:</b> '+esc(SYNOPSIS[r.manga]||"")+'</p>':"";
+      var desc="";
       return '<div class="rank-row'+(isWinner?" winner-row":"")+'"><div class="rank-main">'+cover+'<div class="rank-body"><div class="rank-top"><span>'+(i+1)+'. '+esc(r.manga)+(isWinner?" 🏆":"")+'</span><span>'+r.total+(r.total===1?" voto":" voti")+' · '+share+'%</span></div>'+
         '<div class="bar"><i style="width:'+barPct+'%"></i></div><small>'+(isWinner?"In testa: sta vincendo questa settimana.":"In classifica: per ora dietro al primo.")+' '+r.shared+' account AnimeFans + '+r.local+' su questo dispositivo + '+r.github+' GitHub pubblici. Voto anonimo, risultato pubblico.</small>'+desc+'</div></div></div>';
     }).join("");
     document.getElementById("rankEmpty").style.display=rank.length?"none":"";
     if(rank.length){
       var tied=rank.filter(function(r){return r.total===max});
-      document.getElementById("winnerTitle").textContent="Manga della Settimana: "+tied.map(function(r){return r.manga}).join(" · ");
+      document.getElementById("winnerTitle").textContent="Manga della Settimana";
       document.getElementById("winnerSub").textContent=max+(max===1?" voto":" voti")+" finora"+(tied.length>1?" — pareggio in testa, il prossimo voto decide.":" — in testa fino a domenica sera.");
-      document.getElementById("winnerCovers").innerHTML=tied.map(function(r){var m=MANGA.filter(function(x){return x[0]===r.manga})[0];return m?'<img src="'+m[1]+'" alt="Copertina di '+esc(r.manga)+'">':""}).join("");
-      document.getElementById("winnerDesc").textContent=tied.map(function(r){return (tied.length>1?r.manga+": ":"")+(SYNOPSIS[r.manga]||"Il manga più votato dai membri questa settimana.")}).join(" ");
       var medals=["🥇","🥈","🥉"];
       document.getElementById("podium").innerHTML=rank.slice(0,3).map(function(r,i){var m=MANGA.filter(function(x){return x[0]===r.manga})[0];return '<div class="podium-row'+(i===0?" first":"")+'"><span class="podium-medal">'+medals[i]+'</span>'+(m?'<img src="'+m[1]+'" alt="Copertina di '+esc(r.manga)+'">':"")+'<div><b>'+(i+1)+'. '+esc(r.manga)+'</b><small>'+r.total+(r.total===1?" voto":" voti")+(i===0?" — Manga della Settimana":"")+'</small></div></div>'}).join("");
     }else{
       document.getElementById("winnerTitle").textContent="Manga della Settimana: in attesa dei primi voti";
       document.getElementById("winnerSub").textContent="Sii il primo membro a votare e a decidere il vincitore.";
-      document.getElementById("winnerCovers").innerHTML="";document.getElementById("winnerDesc").textContent="";document.getElementById("podium").innerHTML="";
+      document.getElementById("podium").innerHTML="";
     }
     var myPick="";
     if(fbUser)myPick=myBallot;
