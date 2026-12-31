@@ -219,9 +219,9 @@ h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0;letter-spacing:-.02em}
 .winner .trophy{font-size:1.8rem;line-height:1}
 .winner b{display:block;font-size:1.05rem}
 .winner small{color:var(--muted);line-height:1.45;display:block}
-.winner-covers{display:flex;gap:8px;flex:none}.winner-covers img{width:74px;height:108px;object-fit:cover;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.winner-covers{display:flex;gap:8px;flex:none}.winner-covers img{width:98px;height:142px;object-fit:cover;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .winner-desc{color:var(--ink);line-height:1.55;margin:8px 0 0;font-size:.95rem}
-@media(max-width:560px){.winner{flex-wrap:wrap}.winner-covers img{width:62px;height:90px}}
+@media(max-width:560px){.winner{flex-wrap:wrap}.winner-covers img{width:80px;height:116px}}
 .comm-grid{display:grid;gap:16px}
 @media(min-width:900px){.comm-grid{grid-template-columns:1fr 1fr}}
 .comm-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -254,6 +254,12 @@ h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0;letter-spacing:-.02em}
 .bar{height:10px;background:var(--cyan-soft);border-radius:999px;overflow:hidden;margin:8px 0}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--cyan-strong));border-radius:999px;transition:width .5s ease}
 .rank-row small{color:var(--muted);line-height:1.45;display:block}
+.rank-main{display:flex;gap:14px;align-items:flex-start}
+.rank-cover{flex:none;width:88px;height:128px;object-fit:cover;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.28)}
+.rank-body{flex:1;min-width:0}
+.rank-desc{margin:10px 0 0;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:10px;color:var(--ink);line-height:1.55;font-size:.93rem}
+.rank-desc b{color:var(--cyan-strong)}
+@media(max-width:560px){.rank-cover{width:72px;height:104px}.rank-main{gap:11px}}
 .share-box{margin-top:18px;background:radial-gradient(420px 200px at 100% 0%,rgba(0,195,230,.28),transparent 65%),linear-gradient(155deg,var(--cyan-soft),var(--card));border:1.5px solid color-mix(in srgb,var(--cyan) 45%,var(--line));border-radius:18px;padding:18px;text-align:center;box-shadow:var(--shadow)}
 .share-box h3{margin:0 0 6px;font-size:1.15rem}.share-box p{margin:0 auto 14px;max-width:560px;color:var(--muted);font-size:.9rem;line-height:1.5}
 .share-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
@@ -1214,8 +1220,11 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
       var barPct=max?Math.round(r.total/max*100):0;
       var share=totalVotes?Math.round(r.total/totalVotes*100):0;
       var isWinner=r.total===max;
-      return '<div class="rank-row'+(isWinner?" winner-row":"")+'"><div class="rank-top"><span>'+(i+1)+'. '+esc(r.manga)+(isWinner?" 🏆":"")+'</span><span>'+r.total+(r.total===1?" voto":" voti")+' · '+share+'%</span></div>'+
-        '<div class="bar"><i style="width:'+barPct+'%"></i></div><small>'+(isWinner?"In testa: sta vincendo questa settimana.":"In classifica: per ora dietro al primo.")+' '+r.shared+' account AnimeFans + '+r.local+' su questo dispositivo + '+r.github+' GitHub pubblici. Voto anonimo, risultato pubblico.</small></div>';
+      var top3=i<3;var mm=MANGA.filter(function(x){return x[0]===r.manga})[0];
+      var cover=top3&&mm?'<img class="rank-cover" src="'+mm[1]+'" alt="Copertina di '+esc(r.manga)+'">':"";
+      var desc=top3?'<p class="rank-desc"><b>Trama:</b> '+esc(SYNOPSIS[r.manga]||"")+'</p>':"";
+      return '<div class="rank-row'+(isWinner?" winner-row":"")+'"><div class="rank-main">'+cover+'<div class="rank-body"><div class="rank-top"><span>'+(i+1)+'. '+esc(r.manga)+(isWinner?" 🏆":"")+'</span><span>'+r.total+(r.total===1?" voto":" voti")+' · '+share+'%</span></div>'+
+        '<div class="bar"><i style="width:'+barPct+'%"></i></div><small>'+(isWinner?"In testa: sta vincendo questa settimana.":"In classifica: per ora dietro al primo.")+' '+r.shared+' account AnimeFans + '+r.local+' su questo dispositivo + '+r.github+' GitHub pubblici. Voto anonimo, risultato pubblico.</small>'+desc+'</div></div></div>';
     }).join("");
     document.getElementById("rankEmpty").style.display=rank.length?"none":"";
     if(rank.length){
