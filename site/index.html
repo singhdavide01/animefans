@@ -321,6 +321,24 @@ footer ul a:hover{color:#37d0f2}
 .total{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin-bottom:6px}
 .drawer-foot p{color:var(--muted);font-size:.83rem;line-height:1.5;margin:0 0 14px}
 .drawer-foot .btn{width:100%;justify-content:center}
+
+/* Missing-volume finder (conversion): Davinder checks Brescia shops in person */
+.finder{padding:26px 0 10px}
+.finder-box{background:linear-gradient(135deg,var(--cyan-soft),var(--card));border:2px solid var(--cyan);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.finder-box h2{margin:0 0 8px}
+.finder-lead{color:var(--muted);line-height:1.6;margin:0 0 16px;max-width:46rem}
+.finder-steps{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 18px;padding:0;list-style:none}
+.finder-steps li{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;line-height:1.5}
+.finder-steps b{color:var(--cyan-strong)}
+@media(min-width:800px){.finder-steps{grid-template-columns:repeat(3,1fr)}}
+.finder-form{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:800px){.finder-form{grid-template-columns:1fr 1fr}.finder-form .finder-wide{grid-column:1/-1}}
+.finder-form .field label{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
+.finder-form .field input,.finder-form .field select,.finder-form .field textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:9px 12px;font:inherit}
+.finder-form .field textarea{min-height:60px;resize:vertical}
+.finder-note{color:var(--muted);font-size:.88rem;line-height:1.55;margin:12px 0 0}
+.finder-done{background:var(--card);border:1.5px solid var(--cyan);border-radius:14px;padding:14px;line-height:1.55;margin-top:14px}
+
 /* Checkout + my orders */
 .checkout-modal{position:fixed;inset:0;z-index:86;background:rgba(4,32,44,.74);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:12px}
 .checkout-modal.open{display:flex}
@@ -492,6 +510,7 @@ img,video{max-width:100%}
         <h1>Manga, figurine e cosplay: <em>tutto in un unico posto.</em></h1>
         <p class="lead">AnimeFans nasce da chi ama davvero anime e manga. Sfoglia il catalogo, scopri le figurine e i toys, guarda i cosplay e trova i negozi manga di Brescia — senza uscire da qui.</p>
         <div class="ctas">
+          <a class="btn btn-primary" href="#cerca-volume">Ti manca un volume? Te lo trovo io</a>
           <a class="btn btn-primary" href="#manga">Scopri i manga</a>
           <a class="btn btn-ghost" href="#figurine">Figurine e toys</a>
           <a class="btn btn-ghost" href="#community">Vota il Manga della Settimana</a>
@@ -519,6 +538,41 @@ img,video{max-width:100%}
       <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21C7 16.5 3 13.3 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3c0 4-4 7.2-9 11.7z"/></svg><span><b>Fatto da fan</b><small>Autentico, senza fuffa: solo ciò che amiamo</small></span></div>
     </div>
   </div>
+
+
+  <!-- TI MANCA UN VOLUME: RICERCA A BRESCIA -->
+  <section class="finder wrap" id="cerca-volume">
+    <div class="finder-box">
+      <span class="eyebrow">Ricerca volume a Brescia</span>
+      <h2>Ti manca un volume? Te lo trovo io a Brescia</h2>
+      <p class="finder-lead">Dimmi il manga e il volume che ti manca per completare la serie. Io, Davinder, controllo di persona nelle fumetterie di Brescia e ti confermo disponibilità e prezzo finale <strong>prima di qualsiasi pagamento</strong>. Se non lo trovo, non paghi niente: non prometto miracoli, ma ci provo davvero.</p>
+      <ol class="finder-steps">
+        <li><b>1. Scrivi cosa cerchi</b><br>Manga, volume e i tuoi contatti qui sotto.</li>
+        <li><b>2. Controllo a Brescia</b><br>Passo nelle fumetterie e ti confermo se c'è e quanto costa in totale.</li>
+        <li><b>3. Paghi alla consegna</b><br>A Brescia te lo porto a mano e paghi sul posto; fuori Brescia te lo spedisco per posta.</li>
+      </ol>
+      <form class="finder-form" id="finderForm" novalidate>
+        <div class="field"><label for="finderManga">Manga che cerchi</label><input id="finderManga" maxlength="80" placeholder="Es. Berserk" required></div>
+        <div class="field"><label for="finderVolume">Volume</label><input id="finderVolume" maxlength="30" placeholder="Es. volume 7" required></div>
+        <div class="field"><label for="finderName">Nome e cognome</label><input id="finderName" autocomplete="name" maxlength="80" placeholder="Es. Mario Rossi" required></div>
+        <div class="field"><label for="finderPhone">Telefono</label><input id="finderPhone" type="tel" autocomplete="tel" maxlength="20" placeholder="Es. 333 1234567" required></div>
+        <div class="field finder-wide"><label for="finderDelivery">Come lo vuoi ricevere?</label>
+          <select id="finderDelivery">
+            <option value="Consegna a mano a Brescia, pagamento alla consegna">Consegna a mano a Brescia — pago alla consegna</option>
+            <option value="Spedizione per posta">Spedizione per posta</option>
+          </select>
+        </div>
+        <div class="field"><label for="finderAddress">Indirizzo o punto di consegna</label><input id="finderAddress" autocomplete="street-address" maxlength="120" placeholder="Via e numero civico, o zona di Brescia" required></div>
+        <div class="field"><label for="finderCity">Città</label><input id="finderCity" autocomplete="address-level2" maxlength="60" placeholder="Brescia" required></div>
+        <div class="field"><label for="finderCap">CAP</label><input id="finderCap" autocomplete="postal-code" inputmode="numeric" maxlength="5" placeholder="25125" required></div>
+        <div class="field"><label for="finderNotes">Note (facoltative)</label><textarea id="finderNotes" maxlength="300" placeholder="Es. edizione precisa, orari per la consegna…"></textarea></div>
+        <p class="co-error finder-wide" id="finderError" hidden></p>
+        <div class="finder-wide"><button class="btn btn-primary" type="submit" id="finderSubmitBtn">Cercami questo volume</button></div>
+      </form>
+      <p class="finder-note">Per inviare la richiesta serve un account AnimeFans gratuito (anche con Google): così la richiesta resta salvata in Account &gt; I miei ordini e posso ricontattarti. Nessun pagamento adesso.</p>
+      <div class="finder-done" id="finderDone" hidden></div>
+    </div>
+  </section>
 
   <!-- DISPONIBILI SUBITO: USATO REALE -->
   <section class="block wrap" id="usati">
@@ -1880,6 +1934,81 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
           :"controlla la connessione e riapri l'account.")+'</p>';
     }
   }
+
+  /* Missing-volume finder: same Firestore orders collection/schema v1.
+     Item price stays 0 until Davinder confirms availability + final price. */
+  function buildFinderPayload(form,user,profile){
+    var manga=String(form.manga||"").trim(),volume=String(form.volume||"").trim();
+    var title=(manga+" — "+volume).slice(0,120);
+    var notes=("Ricerca volume a Brescia. Consegna: "+String(form.delivery||"").trim()+
+      (String(form.notes||"").trim()?". Note: "+String(form.notes||"").trim():"")).slice(0,500);
+    return {
+      schemaVersion:1,source:"web",status:"richiesto",currency:"EUR",
+      uid:user?user.uid:"",username:profile?profile.username:"",
+      email:user?(user.email||""):"",
+      customer:{name:String(form.name||"").trim(),phone:String(form.phone||"").trim(),
+        email:user?(user.email||""):""},
+      shippingAddress:{address:String(form.address||"").trim(),
+        city:String(form.city||"").trim(),cap:String(form.cap||"").trim()},
+      notes:notes,
+      items:[{sku:"richiesta-volume",title:title,type:"richiesta",
+        unitPrice:0,qty:1,lineTotal:0}],
+      subtotal:0,shipping:0,shippingNote:"da confermare",total:0,
+      payment:{method:"da_confermare",status:"non_pagato"}
+    };
+  }
+  var finding=false;
+  async function submitFinder(){
+    if(finding)return;
+    var form={
+      manga:document.getElementById("finderManga").value,
+      volume:document.getElementById("finderVolume").value,
+      name:document.getElementById("finderName").value,
+      phone:document.getElementById("finderPhone").value,
+      delivery:document.getElementById("finderDelivery").value,
+      address:document.getElementById("finderAddress").value,
+      city:document.getElementById("finderCity").value,
+      cap:document.getElementById("finderCap").value,
+      notes:document.getElementById("finderNotes").value
+    };
+    var errBox=document.getElementById("finderError");
+    function fail(msg){errBox.textContent=msg;errBox.hidden=false;toast(msg)}
+    if(!String(form.manga).trim()||!String(form.volume).trim()){
+      fail("Scrivi il manga e il volume che ti manca.");return;
+    }
+    if(!fbUser){
+      toast("Per inviare la richiesta accedi o crea il tuo account AnimeFans gratuito: resta salvata sul tuo account.");
+      openAccount(true);return;
+    }
+    if(!requireFb())return;
+    var payload=buildFinderPayload(form,fbUser,fbProfile);
+    var err=validateOrder(payload);
+    if(err){fail(err);return}
+    errBox.hidden=true;finding=true;
+    var btn=document.getElementById("finderSubmitBtn"),label=btn.textContent;
+    btn.disabled=true;btn.textContent="Invio richiesta…";
+    try{
+      payload.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+      payload.updatedAt=firebase.firestore.FieldValue.serverTimestamp();
+      var ref=await fbDb.collection("orders").add(payload);
+      var shortId=ref.id.slice(0,8).toUpperCase();
+      var done=document.getElementById("finderDone");
+      done.innerHTML="<strong>✅ Richiesta ricevuta: "+esc(shortId)+"</strong><br>"+
+        "Cerco <strong>"+esc(payload.items[0].title)+"</strong> nelle fumetterie di Brescia e ti ricontatto per confermare disponibilità e prezzo finale prima di qualsiasi pagamento. "+
+        "Trovi la richiesta in Account &gt; I miei ordini.";
+      done.hidden=false;
+      document.getElementById("finderForm").reset();
+      toast("✅ Richiesta salvata: "+shortId+" — grazie!");
+      loadMyOrders();
+    }catch(e){
+      fail((e&&e.code==="permission-denied")
+        ?"Richiesta NON salvata: il database non la accetta ancora. Riprova tra poco o scrivici dai contatti in fondo alla pagina."
+        :"Richiesta NON salvata: controlla la connessione e riprova.");
+    }finally{
+      finding=false;btn.disabled=false;btn.textContent=label;
+    }
+  }
+  document.getElementById("finderForm").addEventListener("submit",function(e){e.preventDefault();submitFinder()});
   document.getElementById("checkoutBtn").addEventListener("click",startCheckout);
   document.getElementById("checkoutClose").addEventListener("click",function(){openCheckout(false)});
   document.getElementById("coCancelBtn").addEventListener("click",function(){openCheckout(false)});
@@ -1887,7 +2016,7 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
   document.getElementById("checkoutModal").addEventListener("click",function(e){if(e.target===this)openCheckout(false)});
   document.getElementById("checkoutForm").addEventListener("submit",function(e){e.preventDefault();submitOrder()});
   /* Bridge for headless tests / future admin tooling. */
-  window.AnimeFansOrders={buildOrderPayload:buildOrderPayload,validateOrder:validateOrder,
+  window.AnimeFansOrders={buildOrderPayload:buildOrderPayload,buildFinderPayload:buildFinderPayload,validateOrder:validateOrder,
     orderSlug:orderSlug,orderItemType:orderItemType,ORDER_STATUSES:ORDER_STATUSES,loadMyOrders:loadMyOrders};
   renderVoteOptions();renderCommunity();loadGithubVotes();tickCountdown();setInterval(tickCountdown,1000);
   initFirebase();
