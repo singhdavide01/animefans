@@ -221,6 +221,15 @@ h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0;letter-spacing:-.02em}
 .winner small{color:var(--muted);line-height:1.45;display:block}
 .winner-covers{display:flex;gap:8px;flex:none}.winner-covers img{width:98px;height:142px;object-fit:cover;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .winner-desc{color:var(--ink);line-height:1.55;margin:8px 0 0;font-size:.95rem}
+.podium{display:grid;gap:10px;margin-top:12px;width:100%}
+.podium-row{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.podium-row.first{border:2px solid var(--cyan)}
+.podium-medal{font-size:1.5rem;line-height:1;flex:none;width:38px;text-align:center}
+.podium-row img{width:58px;height:84px;object-fit:cover;border-radius:8px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.podium-row.first img{width:72px;height:104px}
+.podium-row b{display:block}
+.podium-row small{color:var(--muted)}
+@media(max-width:560px){.podium-row img{width:50px;height:72px}.podium-row.first img{width:62px;height:90px}}
 @media(max-width:560px){.winner{flex-wrap:wrap}.winner-covers img{width:80px;height:116px}}
 .comm-grid{display:grid;gap:16px}
 @media(min-width:900px){.comm-grid{grid-template-columns:1fr 1fr}}
@@ -574,12 +583,13 @@ img,video{max-width:100%}
         <span>Membri: <b id="memberCount">0</b></span>
         <span>Voti questa settimana: <b id="voteCount">0</b></span>
       </div>
-      <div class="winner" aria-live="polite">
+      <div class="winner" aria-live="polite" style="flex-wrap:wrap">
         <span class="trophy" aria-hidden="true">🏆</span>
         <div class="winner-covers" id="winnerCovers"></div>
         <div style="flex:1;min-width:220px"><b id="winnerTitle">Manga della Settimana: in attesa dei primi voti</b>
         <small id="winnerSub">Sii il primo membro a votare e a decidere il vincitore.</small>
         <p class="winner-desc" id="winnerDesc"></p></div>
+        <div class="podium" id="podium"></div>
       </div>
       <div class="comm-grid">
         <div class="comm-card">
@@ -1233,10 +1243,12 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
       document.getElementById("winnerSub").textContent=max+(max===1?" voto":" voti")+" finora"+(tied.length>1?" — pareggio in testa, il prossimo voto decide.":" — in testa fino a domenica sera.");
       document.getElementById("winnerCovers").innerHTML=tied.map(function(r){var m=MANGA.filter(function(x){return x[0]===r.manga})[0];return m?'<img src="'+m[1]+'" alt="Copertina di '+esc(r.manga)+'">':""}).join("");
       document.getElementById("winnerDesc").textContent=tied.map(function(r){return (tied.length>1?r.manga+": ":"")+(SYNOPSIS[r.manga]||"Il manga più votato dai membri questa settimana.")}).join(" ");
+      var medals=["🥇","🥈","🥉"];
+      document.getElementById("podium").innerHTML=rank.slice(0,3).map(function(r,i){var m=MANGA.filter(function(x){return x[0]===r.manga})[0];return '<div class="podium-row'+(i===0?" first":"")+'"><span class="podium-medal">'+medals[i]+'</span>'+(m?'<img src="'+m[1]+'" alt="Copertina di '+esc(r.manga)+'">':"")+'<div><b>'+(i+1)+'. '+esc(r.manga)+'</b><small>'+r.total+(r.total===1?" voto":" voti")+(i===0?" — Manga della Settimana":"")+'</small></div></div>'}).join("");
     }else{
       document.getElementById("winnerTitle").textContent="Manga della Settimana: in attesa dei primi voti";
       document.getElementById("winnerSub").textContent="Sii il primo membro a votare e a decidere il vincitore.";
-      document.getElementById("winnerCovers").innerHTML="";document.getElementById("winnerDesc").textContent="";
+      document.getElementById("winnerCovers").innerHTML="";document.getElementById("winnerDesc").textContent="";document.getElementById("podium").innerHTML="";
     }
     var myPick="";
     if(fbUser)myPick=myBallot;
