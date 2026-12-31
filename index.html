@@ -1424,8 +1424,9 @@ mobileMenu.addEventListener("click",function(e){if(e.target.tagName==="A"){mobil
       try{
         var today=new Date(),dayKey=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
         if(localStorage.getItem("af_visit_day")!==dayKey){
-          localStorage.setItem("af_visit_day",dayKey);
-          fbDb.collection("stats").doc(dayKey).set({date:dayKey,count:firebase.firestore.FieldValue.increment(1)},{merge:true}).catch(function(){});
+          fbDb.collection("stats").doc(dayKey).set({date:dayKey,count:firebase.firestore.FieldValue.increment(1)},{merge:true})
+            .then(function(){try{localStorage.setItem("af_visit_day",dayKey)}catch(e){}})
+            .catch(function(){});
         }
       }catch(e){}
     }catch(e){renderCommunity();return}
